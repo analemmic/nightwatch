@@ -49,5 +49,11 @@ android {
 dependencies {
     implementation(libs.wear.complications.data.source.ktx)
     implementation(libs.suncalc)
+    // Pins for outdated transitive deps (see libs.versions.toml).
+    implementation(libs.protolayout.proto)
+    implementation(libs.protolayout.expression)
+    implementation(libs.protolayout.expression.pipeline)
+    implementation(libs.fragment)
+    implementation(libs.activity)
     testImplementation(libs.junit)
 }

@@ -3,10 +3,19 @@ androidGradlePlugin = "9.5.1"
 wearComplicationsDataSource = "1.3.0"
 suncalc = "3.11"
 junit = "4.13.2"
+# Transitive pins: watchface-complications 1.3.0 pulls old versions Play flags (protobuf CVE-2024-7254, outdated SDKs).
+protolayout = "1.4.2"
+fragment = "1.9.1"
+activity = "1.13.0"
 
 [libraries]
 wear-complications-data-source-ktx = { module = "androidx.wear.watchface:watchface-complications-data-source-ktx", version.ref = "wearComplicationsDataSource" }
 suncalc = { module = "org.shredzone.commons:commons-suncalc", version.ref = "suncalc" }
+protolayout-proto = { module = "androidx.wear.protolayout:protolayout-proto", version.ref = "protolayout" }
+protolayout-expression = { module = "androidx.wear.protolayout:protolayout-expression", version.ref = "protolayout" }
+protolayout-expression-pipeline = { module = "androidx.wear.protolayout:protolayout-expression-pipeline", version.ref = "protolayout" }
+fragment = { module = "androidx.fragment:fragment", version.ref = "fragment" }
+activity = { module = "androidx.activity:activity", version.ref = "activity" }
 junit = { module = "junit:junit", version.ref = "junit" }
 
 [plugins]
