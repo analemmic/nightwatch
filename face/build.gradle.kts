@@ -16,8 +16,8 @@ android {
         // WFF v4 requires Wear OS 6 / API 36. Keep minSdk matched to the format version.
         minSdk = 36
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.1.0"
     }
 
     // Release signing: Play upload key, read from keystore.properties at the project root (git-ignored; never commit it).

@@ -46,6 +46,13 @@ Tap the center to browse other days. Times are estimates, not for navigation.
 </en-US>
 ```
 
+### Release notes: version 2 (1.1.0), closed test
+```
+<en-US>
+A cleaner face that's easier to read at a glance: the minutes are a thin arc around the edge instead of a hand, the hour hand is longer and bolder, and solar noon is a quiet dark line. Near noon the hour hand steps around the date.
+</en-US>
+```
+
 ---
 
 ## Nightwatch Companion: `com.analemmic.nightwatch.astro`
@@ -83,5 +90,12 @@ Open it once to allow location (or it uses your time zone's main city). Times ar
 ```
 <en-US>
 Clearer setup: the location explanation and the Allow button are on the first screen, with Continue/Done to return and a Location settings link to change or turn off access. The crown now scrolls setup and the licenses.
+</en-US>
+```
+
+### Release notes: version 3 (1.2.0), closed test
+```
+<en-US>
+The day browser matches the face's cleaner look, and its date turns red at night. Updated libraries, including a security fix.
 </en-US>
 ```
