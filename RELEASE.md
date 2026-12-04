@@ -14,10 +14,10 @@ text and release notes: `play/listing.md`. Listing art and the background-locati
 
 ## Status (2026-12-04)
 - **Closed testing: approved and live** (both apps, Wear OS review opted in 2026-12-04). Installs from Play work.
-- **Closed-test update in review** (sent 2026-12-04 with play/publish.py): face version 2 (1.1.0, the simpler design)
-  and companion version 3 (1.2.0), with new Wear OS screenshots. Stray phone-track drafts removed.
+- **Closed-test update approved** (sent and approved 2026-12-04 with play/publish.py): face version 2 (1.1.0, the
+  simpler design) and companion version 3 (1.2.0), with new Wear OS screenshots. Stray phone-track drafts removed.
 - GitHub `main` = the code under review (local tag `play-closed-3`).
-- Next: when approved, recruit 12+ testers (https://analemmic.com/nightwatch/#get-it) and keep them for 14 days;
+- Next: recruit 12+ testers (https://analemmic.com/nightwatch/#get-it) and keep them for 14 days;
   then apply for production.
 
 ## Play API (play/publish.py)
@@ -113,7 +113,7 @@ text and release notes: `play/listing.md`. Listing art and the background-locati
 - [x] Companion version 2 release on the closed track: sent for review (2026-11-27).
 - [x] Face: version 1 promoted to the closed track; sent for review (2026-11-27).
 - [x] Both closed tests approved and live (2026-12-04); Wear OS review opted in (both).
-- [x] Update on the closed tracks: face 2 (1.1.0), companion 3 (1.2.0), sent for review via play/publish.py.
+- [x] Update on the closed tracks: face 2 (1.1.0), companion 3 (1.2.0), via play/publish.py; approved 2026-12-04.
 - [ ] Testers: join the group, then each app's closed-test link; install the companion, then the face; allow location.
 - [ ] Keep at least 12 opted in for 14 continuous days (recruit 15+ for slack); collect feedback; ship fixes to the
       closed track as needed.
