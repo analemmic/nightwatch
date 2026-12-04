@@ -14,7 +14,9 @@ Auth: a short-lived token for the service account play-publisher, borrowed with 
 """
 import argparse
 import json
+import os
 import pathlib
+import ssl
 import subprocess
 import sys
 import urllib.error
@@ -27,6 +29,8 @@ UPLOAD = "https://androidpublisher.googleapis.com/upload/androidpublisher/v3/app
 APPS = {"face": ("com.analemmic.nightwatch.face", "wear:nightwatch face - closed testing"),
         "astro": ("com.analemmic.nightwatch.astro", "wear:companion closed testing")}
 LANG = "en-US"
+# python.org's macOS Python ships without CA certificates; fall back to the system bundle.
+CTX = ssl.create_default_context(cafile="/etc/ssl/cert.pem" if os.path.exists("/etc/ssl/cert.pem") else None)
 
 
 def token():
@@ -48,7 +52,7 @@ class Play:
         if ctype:
             req.add_header("Content-Type", ctype)
         try:
-            with urllib.request.urlopen(req, timeout=600) as r:
+            with urllib.request.urlopen(req, timeout=600, context=CTX) as r:
                 raw = r.read()
         except urllib.error.HTTPError as e:
             sys.exit(f"{method} {path}: HTTP {e.code}: {e.read().decode()[:800]}")
@@ -105,7 +109,7 @@ def release(a):
                 p.put_track(t["track"], keep)
                 print(f"{t['track']}: stray drafts dropped")
         if a.screenshots:
-            shots = sorted(pathlib.Path(a.screenshots).glob(f"{a.glob}"))
+            shots = sorted(pathlib.Path(a.screenshots).glob(a.glob), key=lambda s: s.stem)   # face-day before face-day-ambient
             if not shots:
                 sys.exit(f"no screenshots matching {a.glob} in {a.screenshots}")
             p.call("DELETE", p.e(f"listings/{LANG}/wearScreenshots"))

@@ -12,14 +12,25 @@ GitHub = github.com/analemmic. `<email>` = dev@analemmic.com (ImprovMX forwardin
 Step-by-step Console guide (written for the companion, same for the face): `play/companion-release.md`. Listing
 text and release notes: `play/listing.md`. Listing art and the background-location demo video: `play/`.
 
-## Status (2026-11-27)
-- Both apps exist in the Play Console with Wear OS dedicated tracks, listings, and content forms.
-- **Internal testing**: both live (version code 1), installed from Play on the owner's watch.
-- **Closed testing: in review** (sent 2026-11-27): companion version 2 (1.1.0, new setup screen, background-location
-  declaration + demo video) and face version 1 (promoted from internal). Tester group added to both closed tracks.
-- GitHub `main` = the code under review (local tag `play-closed-2`).
-- Next: when approved, recruit 12+ testers (join the group, then each app's closed-test link) and keep them for 14
-  days; then apply for production.
+## Status (2026-12-04)
+- **Closed testing: approved and live** (both apps, Wear OS review opted in 2026-12-04). Installs from Play work.
+- **Closed-test update in review** (sent 2026-12-04 with play/publish.py): face version 2 (1.1.0, the simpler design)
+  and companion version 3 (1.2.0), with new Wear OS screenshots. Stray phone-track drafts removed.
+- GitHub `main` = the code under review (local tag `play-closed-3`).
+- Next: when approved, recruit 12+ testers (https://analemmic.com/nightwatch/#get-it) and keep them for 14 days;
+  then apply for production.
+
+## Play API (play/publish.py)
+- `python3 play/publish.py status` (read-only) and `python3 play/publish.py release face|astro --bundle ... --notes
+  ... [--screenshots play/screenshots --glob 'face-*.png'] [--commit]`. Without --commit, Google validates the edit
+  and it is discarded; --commit sends it for review.
+- Auth, no key file: service account `play-publisher` in the Analemmic Cloud project; the owner's gcloud login
+  (configuration `analemmic`, dev@analemmic.com, roles/iam.serviceAccountTokenCreator on the account) borrows a
+  short-lived token. Play Console permissions: view app info, release to testing tracks, manage testing tracks and
+  testers, manage store presence (both apps). No production permission yet.
+- The API can't do the Console-only steps: app creation, content forms, declarations, the Wear OS review opt-in,
+  production access.
+- CI later: Workload Identity Federation for GitHub Actions (no stored key).
 
 ## Lessons (cost hours the first time)
 - **Add the Wear OS form factor with a dedicated track before any upload.** A Wear OS bundle on the phone track is
@@ -101,6 +112,8 @@ text and release notes: `play/listing.md`. Listing art and the background-locati
 - [x] Add the group to both apps' **closed** tracks (Wear OS only), Testers tab.
 - [x] Companion version 2 release on the closed track: sent for review (2026-11-27).
 - [x] Face: version 1 promoted to the closed track; sent for review (2026-11-27).
+- [x] Both closed tests approved and live (2026-12-04); Wear OS review opted in (both).
+- [x] Update on the closed tracks: face 2 (1.1.0), companion 3 (1.2.0), sent for review via play/publish.py.
 - [ ] Testers: join the group, then each app's closed-test link; install the companion, then the face; allow location.
 - [ ] Keep at least 12 opted in for 14 continuous days (recruit 15+ for slack); collect feedback; ship fixes to the
       closed track as needed.
