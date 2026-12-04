@@ -2,7 +2,7 @@
 """Google Play releases through the Play Developer API (no Console clicking).
 
 Auth: a short-lived token for the service account play-publisher, borrowed with the owner's gcloud login in the
-`analemmic` configuration (no key file). See RELEASE.md "Play API".
+`analemmic` configuration (no key file). See CLAUDE.md, Releasing.
 
   play/publish.py status
       Read-only: every track and release of both apps.

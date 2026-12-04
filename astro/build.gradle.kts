@@ -23,7 +23,7 @@ android {
     }
 
     // Release signing: Play upload key, read from keystore.properties at the project root (git-ignored; never commit it).
-    // Without that file, release builds come out unsigned. See RELEASE.md.
+    // Without that file, release builds come out unsigned. See CLAUDE.md, Releasing.
     val ks = rootProject.file("keystore.properties")
     if (ks.exists()) {
         val p = Properties().apply { ks.inputStream().use { load(it) } }

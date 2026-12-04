@@ -60,7 +60,7 @@ pri
 - [ ] **Data safety**: does the app collect or share user data? **No**. Location is processed only on the watch and
       never transmitted, which Play doesn't count as "collected". Encryption in transit: not applicable (no network).
 - [ ] **Sensitive app permissions -> Location**: purpose text from
-      RELEASE.md section 6, plus a video link (≤ 30 s: open the companion -> the explanation -> the "Allow all the
+      the declaration answers (main purpose: the face's times follow you while the app is closed), plus a video link (≤ 30 s: open the companion -> the explanation -> the "Allow all the
       time" prompt -> the face showing times).
 - [ ] Anything else it lists (government app, financial features, health, news): No.
 
