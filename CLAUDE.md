@@ -1,7 +1,7 @@
 # Nightwatch: Wear OS 24-hour sun, moon, and tide watch face + companion app
 
 Published as **Analemmic** (pen name: no real name anywhere in the repo, builds, or pushed history). MIT; free Google
-Play release planned (RELEASE.md). Read DECISIONS.md before changing the design: the owner settled it deliberately.
+Play release in progress (see Releasing). Read DECISIONS.md before changing the design: the owner settled it deliberately.
 The face is feature-complete; new detail goes in the day table.
 
 ## Layout
@@ -96,3 +96,27 @@ Angles are clock positions: local time T sits at 15 * (T - 12) degrees, noon at 
   and the Play listing's `play/screenshots/`. The editor's style previews render live from the face: nothing to update.
 - Verify visual changes with screenshots (emulator first); never present guessed numbers as computed. A change that
   touches both apps (face + day browser/table) needs BOTH APKs reinstalled before the screenshots.
+
+## Releasing (Google Play: personal account "Analemmic", free, Wear OS-only tracks)
+- Status (2026-12-04): closed test live with face 2 (1.1.0) and companion 3 (1.2.0). Next: 12+ testers opted in for
+  14 days in a row (https://analemmic.com/nightwatch/#get-it; group nightwatch-dev-testers@googlegroups.com, owner
+  approves joins), then apply for production access in the Console, promote both, and cross-link the listings.
+- Each release: bump `versionCode`/`versionName` of the changed app; `python3 face/tools/gen_face.py`; both test
+  suites; `./gradlew :face:bundleRelease :astro:bundleRelease` (upload key `../nightwatch-upload.jks` + git-ignored
+  `keystore.properties`; never in git); check the bundles for the real name (`unzip -p X.aab | strings | grep -iE
+  "$REAL_NAME"`, REAL_NAME set only in the shell; the tide gauge "Wolfe Tone Bridge" is a place name); refresh the
+  screenshots; notes in `play/listing.md` (500 characters max, no easter eggs); `python3 play/publish.py release
+  face|astro --bundle .. --name '2 (1.1.0)' --notes .. [--screenshots play/screenshots --glob 'face-*.png']` (a dry
+  run Google validates), then again with `--commit` (sends for review); push `dev`, fast-forward `main` to it, and tag
+  `play-closed-N` locally. `python3 play/publish.py status` lists every track (read-only).
+- publish.py auth, no key file: service account `play-publisher` in the Analemmic Cloud project, impersonated by the
+  owner's gcloud configuration `analemmic` (dev@analemmic.com). Play permissions: testing tracks, testers, store
+  listing; not production yet. Console-only (no API): app creation, content forms, declarations (background
+  location: done, with a demo video), the Wear OS review opt-in, production access. Console walkthrough:
+  `play/companion-release.md`.
+- Lessons: add the Wear OS form factor (dedicated tracks) before any upload; after the first closed release, opt in
+  to the Wear OS review (Advanced settings -> Form factors), or the store says "not compatible" on every watch;
+  WFF stays v4 (test_gen_face.py guards it); testers are per app and per track; Play-signed and sideloaded builds
+  can't replace each other (uninstall; reinstall the face after the companion).
+- CI later: GitHub environment `play` (main only) holds `UPLOAD_KEYSTORE_BASE64`, `UPLOAD_KEYSTORE_PASSWORD`, and
+  variable `UPLOAD_KEY_ALIAS` = `upload`; authenticate to Play with Workload Identity Federation (no stored key).
