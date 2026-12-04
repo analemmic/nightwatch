@@ -50,9 +50,10 @@ Angles are clock positions: local time T sits at 15 * (T - 12) degrees, noon at 
   data = night). Ambient = same palette pre-dimmed, never alpha. Each element is built per palette in two masked
   groups; the editor's Auto preview (frozen clock at PREVIEW_TIME) shows night left, day right.
 - Center tap launches activity alias ScrubberAuto/Day/Night: that's how the scrubber learns the setting.
-- Sky fills (interactive only), sunrise/sunset lines with HHMM labels inside the disc, solar noon line broken around
-  the curved date at 12, 24 ticks, center disc with HH over MM, moon arc with phase sprite at transit, tide dots,
-  24-hour hour hand and a minute hand.
+- Sky fills (interactive only), sunrise/sunset lines with HHMM labels inside the disc, solar noon as a black line
+  over the fill (interactive only) broken around the curved date at 12, 24 ticks, center disc with HH over MM, moon
+  arc with phase sprite at transit, tide dots, a long 24-hour hour hand, and the minutes as a hairline sweep from 12
+  along the rim styled like the moon arc (hidden at :00).
 - Fonts: JetBrains Mono Thin; ExtraLight for time labels and the date; Regular for NO DATA; a 4-glyph Noto Sans
   Symbols subset (`noto_sans_symbols_seasons.ttf`, OFL) for the equinox/solstice signs (the system shows them as emoji).
 - Easter eggs (never mention them publicly), interactive only, no time labels: an amber line at the exact moment,

@@ -198,13 +198,14 @@ class ScrubberView(context: Context) : View(context) {
         centered(canvas, glyph, C + r * sin(th).toFloat(), C - r * cos(th).toFloat(), size, FaceSpec.AMBER, paint)
     }
 
+    /** Black, cut through the sky fill, like the face's (gen_face noon_line). */
     private fun noonLine(canvas: Canvas, s: Snapshot) {
         if (!present(s.solarNoon)) return
         if (abs(wrap180(s.solarNoon)) < FaceSpec.NOON_BREAK_DEG) { // broken around the curved year (gen_face noon_line)
-            radial(canvas, s.solarNoon, FaceSpec.DISC * RF, FaceSpec.NOON_BREAK_IN, p.noon, FaceSpec.NOON_W)
-            radial(canvas, s.solarNoon, FaceSpec.NOON_BREAK_OUT, FaceSpec.TICK_MINOR_R * RF, p.noon, FaceSpec.NOON_W)
+            radial(canvas, s.solarNoon, FaceSpec.DISC * RF, FaceSpec.NOON_BREAK_IN, Color.BLACK, FaceSpec.NOON_W)
+            radial(canvas, s.solarNoon, FaceSpec.NOON_BREAK_OUT, RF, Color.BLACK, FaceSpec.NOON_W)
         } else {
-            radial(canvas, s.solarNoon, FaceSpec.DISC * RF, FaceSpec.TICK_MINOR_R * RF, p.noon, FaceSpec.NOON_W)
+            radial(canvas, s.solarNoon, FaceSpec.DISC * RF, RF, Color.BLACK, FaceSpec.NOON_W)
         }
     }
 

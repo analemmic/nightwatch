@@ -26,6 +26,9 @@ C = W / 2          # center
 R = W / 2          # face radius
 DISC = 0.60        # center disc radius: as large as fits inside the sunrise/sunset labels
 HAND_START = DISC + 0.065   # hands begin just outside the moon ring
+HOUR_HAND_END, HOUR_HAND_W = 0.90, 9   # owner 2026-12-04: reaches almost to the ticks, more prominent
+MOON_RING_W = 2          # the moon ring's stroke; the minute sweep matches it
+MINUTE_ARC_R = R - 2.5   # minute sweep radius: on the rim, 1 px inside the screen's edge so it isn't clipped
 FONT = "jetbrains_mono_thin"      # weight-100 instance of JetBrains Mono (OFL): every text on the face
 FONT_LABEL = "jetbrains_mono_extralight"   # weight-200 instance: the small time labels (thin read too faint)
 FONT_REGULAR = "jetbrains_mono"   # only the tiny NO DATA note (thin would vanish at that size)
@@ -384,18 +387,19 @@ def ticks(p):
 
 
 def noon_line(p):
-    """Solar noon: a quiet NOON_W line from the disc rim to the ticks, no label; broken around the date when it falls
-    within the date's span at 12."""
+    """Solar noon: a black NOON_W line cut through the sky fill from the disc rim to the edge, like sunrise/sunset (owner 2026-12-04: fewer
+    lit lines), no label; broken around the date when it falls within the date's span at 12. Interactive only: none
+    in ambient."""
     th = ref("solarNoon")
     near = f"(abs({wrap180(th)}) < {f(NOON_BREAK_DEG)})"
 
     def make(c, sfx):
-        parts = [("", DISC * R, TICK_MINOR_R * R, f"({near}) ? 0 : ({shown(['solarNoon'])})"),
+        parts = [("", DISC * R, R, f"({near}) ? 0 : ({shown(['solarNoon'])})"),
                  ("_in", DISC * R, NOON_BREAK_IN, f"({near}) ? ({shown(['solarNoon'])}) : 0"),
-                 ("_out", NOON_BREAK_OUT, TICK_MINOR_R * R, f"({near}) ? ({shown(['solarNoon'])}) : 0")]
+                 ("_out", NOON_BREAK_OUT, R, f"({near}) ? ({shown(['solarNoon'])}) : 0")]
         return "\n".join(full_part_draw(f"line_solarNoon{k}{sfx}", radial_line(r0, r1, c, NOON_W), angle_expr=th,
                                         alpha_expr=al) for k, r0, r1, al in parts)
-    return "    <!-- Solar noon. -->\n" + mode_twins(p, "noon", make, "noon")
+    return "    <!-- Solar noon (interactive only). -->\n" + group(f"noon_{p.name}_on", make("#000000", ""), variant=ambient(0))
 
 
 def whiskers(p):
@@ -472,15 +476,22 @@ def sun_labels(p):
 
 
 def hands(p):
-    """24h hour hand and ordinary minute hand: white by day (off-white in ambient), muted gray at night."""
+    """24h hour hand reaching nearly to the ticks (white by day, off-white in ambient, muted gray at night), and the
+    minutes as a hairline sweeping clockwise from 12 along the edge, styled like the moon ring (owner 2026-12-04:
+    fewer lines than a minute hand)."""
     hour, minute = "[HOUR_0_23_MINUTE]*15 - 180", "[MINUTE]*6"
     out = []
-    for suffix, color, alpha, amb in [("", p.on["hand"], 255, 0), ("_amb", p.amb["hand"], 0, 255)]:
-        out.append(full_part_draw(f"hand_hour{suffix}", radial_line(HAND_START * R, 0.80 * R, color, 6, cap="ROUND"),
+    for suffix, pal, alpha, amb in [("", p.on, 255, 0), ("_amb", p.amb, 0, 255)]:
+        out.append(full_part_draw(f"hand_hour{suffix}", radial_line(HAND_START * R, HOUR_HAND_END * R, pal["hand"],
+                                                                    HOUR_HAND_W, cap="ROUND"),
                                   angle_expr=hour, alpha=alpha, ambient_alpha=amb))
-        out.append(full_part_draw(f"hand_minute{suffix}", radial_line(HAND_START * R, 0.91 * R, color, 2, cap="ROUND"),
-                                  angle_expr=minute, alpha=alpha, ambient_alpha=amb))
-    return "    <!-- Hands. -->\n" + "\n".join(out)
+        sweep = (f'<Arc centerX="{f(C)}" centerY="{f(C)}" width="{f(2 * MINUTE_ARC_R)}" height="{f(2 * MINUTE_ARC_R)}" '
+                 f'startAngle="0" endAngle="1"><Transform target="endAngle" value="{a(minute)}" />'
+                 f'<Stroke color="{pal["moon"]}" thickness="{f(MOON_RING_W)}" cap="BUTT" /></Arc>')
+        # At :00 the arc would run 0..0, which draws a full circle: hide it then.
+        out.append(full_part_draw(f"minute_sweep{suffix}", sweep, alpha=alpha, ambient_alpha=amb,
+                                  alpha_expr=f"({minute}) < 1 ? 0 : 255"))
+    return "    <!-- Hands: hour hand, minute sweep. -->\n" + "\n".join(out)
 
 
 def center_disc(p):
@@ -504,7 +515,7 @@ def moon_ring(p):
                 f'startAngle="0" endAngle="1">\n'
                 f'        <Transform target="startAngle" value="{a(rise)}" />\n'
                 f'        <Transform target="endAngle" value="{a(end)}" />\n'
-                f'        <Stroke color="{color}" thickness="2" cap="BUTT" />\n'
+                f'        <Stroke color="{color}" thickness="{f(MOON_RING_W)}" cap="BUTT" />\n'
                 f'      </Arc>\n'
                 f'    </PartDraw>')
     return "    <!-- Moon arc. -->\n" + mode_twins(p, "moonring", make, "moon")

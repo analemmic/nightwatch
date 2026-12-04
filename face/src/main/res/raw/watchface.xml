@@ -406,22 +406,25 @@
     </PartDraw>
     </Group>
 
-    <!-- Solar noon. -->
+    <!-- Solar noon (interactive only). -->
+    <Group name="noon_night_on" x="0" y="0" width="450" height="450">
+      <Variant mode="AMBIENT" target="alpha" value="0" />
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="line_solarNoon" alpha="255">
       <Transform target="angle" value="[REFERENCE.solarNoon]" />
       <Transform target="alpha" value="((abs(((([REFERENCE.solarNoon]) % 360) + 540) % 360 - 180) &lt; 14.285)) ? 0 : ((([REFERENCE.solarNoon] &lt; -500)) ? 0 : 255)" />
-      <Line startX="225" startY="90" endX="225" endY="10.125"><Stroke color="#9d150d" thickness="3" cap="BUTT" /></Line>
+      <Line startX="225" startY="90" endX="225" endY="0"><Stroke color="#000000" thickness="3" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="line_solarNoon_in" alpha="255">
       <Transform target="angle" value="[REFERENCE.solarNoon]" />
       <Transform target="alpha" value="((abs(((([REFERENCE.solarNoon]) % 360) + 540) % 360 - 180) &lt; 14.285)) ? ((([REFERENCE.solarNoon] &lt; -500)) ? 0 : 255) : 0" />
-      <Line startX="225" startY="90" endX="225" endY="59.5"><Stroke color="#9d150d" thickness="3" cap="BUTT" /></Line>
+      <Line startX="225" startY="90" endX="225" endY="59.5"><Stroke color="#000000" thickness="3" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="line_solarNoon_out" alpha="255">
       <Transform target="angle" value="[REFERENCE.solarNoon]" />
       <Transform target="alpha" value="((abs(((([REFERENCE.solarNoon]) % 360) + 540) % 360 - 180) &lt; 14.285)) ? ((([REFERENCE.solarNoon] &lt; -500)) ? 0 : 255) : 0" />
-      <Line startX="225" startY="21.5" endX="225" endY="10.125"><Stroke color="#9d150d" thickness="3" cap="BUTT" /></Line>
+      <Line startX="225" startY="21.5" endX="225" endY="0"><Stroke color="#000000" thickness="3" cap="BUTT" /></Line>
     </PartDraw>
+    </Group>
 
     <!-- Sunrise / sunset lines. -->
     <Group name="whisk_night_on" x="0" y="0" width="450" height="450">
@@ -517,26 +520,26 @@
     </Group>
 
     <!-- hands -->
-    <!-- Hands. -->
+    <!-- Hands: hour hand, minute sweep. -->
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="hand_hour" alpha="255">
       <Transform target="angle" value="[HOUR_0_23_MINUTE]*15 - 180" />
       <Variant mode="AMBIENT" target="alpha" value="0" />
-      <Line startX="225" startY="75.375" endX="225" endY="45"><Stroke color="#7d7873" thickness="6" cap="ROUND" /></Line>
+      <Line startX="225" startY="75.375" endX="225" endY="22.5"><Stroke color="#7d7873" thickness="9" cap="ROUND" /></Line>
     </PartDraw>
-    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="hand_minute" alpha="255">
-      <Transform target="angle" value="[MINUTE]*6" />
+    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="minute_sweep" alpha="255">
+      <Transform target="alpha" value="([MINUTE]*6) &lt; 1 ? 0 : 255" />
       <Variant mode="AMBIENT" target="alpha" value="0" />
-      <Line startX="225" startY="75.375" endX="225" endY="20.25"><Stroke color="#7d7873" thickness="2" cap="ROUND" /></Line>
+      <Arc centerX="225" centerY="225" width="445" height="445" startAngle="0" endAngle="1"><Transform target="endAngle" value="[MINUTE]*6" /><Stroke color="#c41a10" thickness="2" cap="BUTT" /></Arc>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="hand_hour_amb" alpha="0">
       <Transform target="angle" value="[HOUR_0_23_MINUTE]*15 - 180" />
       <Variant mode="AMBIENT" target="alpha" value="255" />
-      <Line startX="225" startY="75.375" endX="225" endY="45"><Stroke color="#7d7873" thickness="6" cap="ROUND" /></Line>
+      <Line startX="225" startY="75.375" endX="225" endY="22.5"><Stroke color="#7d7873" thickness="9" cap="ROUND" /></Line>
     </PartDraw>
-    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="hand_minute_amb" alpha="0">
-      <Transform target="angle" value="[MINUTE]*6" />
+    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="minute_sweep_amb" alpha="0">
+      <Transform target="alpha" value="([MINUTE]*6) &lt; 1 ? 0 : 255" />
       <Variant mode="AMBIENT" target="alpha" value="255" />
-      <Line startX="225" startY="75.375" endX="225" endY="20.25"><Stroke color="#7d7873" thickness="2" cap="ROUND" /></Line>
+      <Arc centerX="225" centerY="225" width="445" height="445" startAngle="0" endAngle="1"><Transform target="endAngle" value="[MINUTE]*6" /><Stroke color="#c41a10" thickness="2" cap="BUTT" /></Arc>
     </PartDraw>
 
     <!-- ring -->
@@ -1145,41 +1148,23 @@
     </PartDraw>
     </Group>
 
-    <!-- Solar noon. -->
+    <!-- Solar noon (interactive only). -->
     <Group name="noon_day_on" x="0" y="0" width="450" height="450">
       <Variant mode="AMBIENT" target="alpha" value="0" />
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="line_solarNoon" alpha="255">
       <Transform target="angle" value="[REFERENCE.solarNoon]" />
       <Transform target="alpha" value="((abs(((([REFERENCE.solarNoon]) % 360) + 540) % 360 - 180) &lt; 14.285)) ? 0 : ((([REFERENCE.solarNoon] &lt; -500)) ? 0 : 255)" />
-      <Line startX="225" startY="90" endX="225" endY="10.125"><Stroke color="#a8823a" thickness="3" cap="BUTT" /></Line>
+      <Line startX="225" startY="90" endX="225" endY="0"><Stroke color="#000000" thickness="3" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="line_solarNoon_in" alpha="255">
       <Transform target="angle" value="[REFERENCE.solarNoon]" />
       <Transform target="alpha" value="((abs(((([REFERENCE.solarNoon]) % 360) + 540) % 360 - 180) &lt; 14.285)) ? ((([REFERENCE.solarNoon] &lt; -500)) ? 0 : 255) : 0" />
-      <Line startX="225" startY="90" endX="225" endY="59.5"><Stroke color="#a8823a" thickness="3" cap="BUTT" /></Line>
+      <Line startX="225" startY="90" endX="225" endY="59.5"><Stroke color="#000000" thickness="3" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="line_solarNoon_out" alpha="255">
       <Transform target="angle" value="[REFERENCE.solarNoon]" />
       <Transform target="alpha" value="((abs(((([REFERENCE.solarNoon]) % 360) + 540) % 360 - 180) &lt; 14.285)) ? ((([REFERENCE.solarNoon] &lt; -500)) ? 0 : 255) : 0" />
-      <Line startX="225" startY="21.5" endX="225" endY="10.125"><Stroke color="#a8823a" thickness="3" cap="BUTT" /></Line>
-    </PartDraw>
-    </Group>
-    <Group name="noon_day_amb" x="0" y="0" width="450" height="450" alpha="0">
-      <Variant mode="AMBIENT" target="alpha" value="255" />
-    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="line_solarNoon_a" alpha="255">
-      <Transform target="angle" value="[REFERENCE.solarNoon]" />
-      <Transform target="alpha" value="((abs(((([REFERENCE.solarNoon]) % 360) + 540) % 360 - 180) &lt; 14.285)) ? 0 : ((([REFERENCE.solarNoon] &lt; -500)) ? 0 : 255)" />
-      <Line startX="225" startY="90" endX="225" endY="10.125"><Stroke color="#84662d" thickness="3" cap="BUTT" /></Line>
-    </PartDraw>
-    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="line_solarNoon_in_a" alpha="255">
-      <Transform target="angle" value="[REFERENCE.solarNoon]" />
-      <Transform target="alpha" value="((abs(((([REFERENCE.solarNoon]) % 360) + 540) % 360 - 180) &lt; 14.285)) ? ((([REFERENCE.solarNoon] &lt; -500)) ? 0 : 255) : 0" />
-      <Line startX="225" startY="90" endX="225" endY="59.5"><Stroke color="#84662d" thickness="3" cap="BUTT" /></Line>
-    </PartDraw>
-    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="line_solarNoon_out_a" alpha="255">
-      <Transform target="angle" value="[REFERENCE.solarNoon]" />
-      <Transform target="alpha" value="((abs(((([REFERENCE.solarNoon]) % 360) + 540) % 360 - 180) &lt; 14.285)) ? ((([REFERENCE.solarNoon] &lt; -500)) ? 0 : 255) : 0" />
-      <Line startX="225" startY="21.5" endX="225" endY="10.125"><Stroke color="#84662d" thickness="3" cap="BUTT" /></Line>
+      <Line startX="225" startY="21.5" endX="225" endY="0"><Stroke color="#000000" thickness="3" cap="BUTT" /></Line>
     </PartDraw>
     </Group>
 
@@ -1277,26 +1262,26 @@
     </Group>
 
     <!-- hands -->
-    <!-- Hands. -->
+    <!-- Hands: hour hand, minute sweep. -->
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="hand_hour" alpha="255">
       <Transform target="angle" value="[HOUR_0_23_MINUTE]*15 - 180" />
       <Variant mode="AMBIENT" target="alpha" value="0" />
-      <Line startX="225" startY="75.375" endX="225" endY="45"><Stroke color="#ffffff" thickness="6" cap="ROUND" /></Line>
+      <Line startX="225" startY="75.375" endX="225" endY="22.5"><Stroke color="#ffffff" thickness="9" cap="ROUND" /></Line>
     </PartDraw>
-    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="hand_minute" alpha="255">
-      <Transform target="angle" value="[MINUTE]*6" />
+    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="minute_sweep" alpha="255">
+      <Transform target="alpha" value="([MINUTE]*6) &lt; 1 ? 0 : 255" />
       <Variant mode="AMBIENT" target="alpha" value="0" />
-      <Line startX="225" startY="75.375" endX="225" endY="20.25"><Stroke color="#ffffff" thickness="2" cap="ROUND" /></Line>
+      <Arc centerX="225" centerY="225" width="445" height="445" startAngle="0" endAngle="1"><Transform target="endAngle" value="[MINUTE]*6" /><Stroke color="#d6dce6" thickness="2" cap="BUTT" /></Arc>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="hand_hour_amb" alpha="0">
       <Transform target="angle" value="[HOUR_0_23_MINUTE]*15 - 180" />
       <Variant mode="AMBIENT" target="alpha" value="255" />
-      <Line startX="225" startY="75.375" endX="225" endY="45"><Stroke color="#aaa29a" thickness="6" cap="ROUND" /></Line>
+      <Line startX="225" startY="75.375" endX="225" endY="22.5"><Stroke color="#aaa29a" thickness="9" cap="ROUND" /></Line>
     </PartDraw>
-    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="hand_minute_amb" alpha="0">
-      <Transform target="angle" value="[MINUTE]*6" />
+    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="minute_sweep_amb" alpha="0">
+      <Transform target="alpha" value="([MINUTE]*6) &lt; 1 ? 0 : 255" />
       <Variant mode="AMBIENT" target="alpha" value="255" />
-      <Line startX="225" startY="75.375" endX="225" endY="20.25"><Stroke color="#aaa29a" thickness="2" cap="ROUND" /></Line>
+      <Arc centerX="225" centerY="225" width="445" height="445" startAngle="0" endAngle="1"><Transform target="endAngle" value="[MINUTE]*6" /><Stroke color="#a8adb4" thickness="2" cap="BUTT" /></Arc>
     </PartDraw>
 
     <!-- ring -->

@@ -40,7 +40,10 @@ Goals, values, and constraints, so changes don't undo something on purpose. The 
 - **Lines only for sunrise and sunset.** Twilight shows as fills; exact times are in the day table.
 - **Times sit inside the disc** at the root of their line, on black, so the sky stays clean.
 - **The date curves along the rim at 12.** The bottom belongs to the system's media and notification icons.
-- **Solar noon is a long, faint line**: it anchors the dial's symmetry and breaks around the date.
+- **Solar noon is a thin black cut through the sky fill** to the edge, interactive only: it anchors the dial's
+  symmetry without adding a lit line, and breaks around the date.
+- **Few lines, for glanceability.** One long, bold 24-hour hand; the minutes are a hairline sweep from 12 along the
+  rim in the moon ring's style (a minute hand or a rim ball competed with the ticks).
 - **The moon is a thin arc while it's up**, with its phase drawn at the transit. **Tides are dots**: high outside the
   moon ring, low inside.
 - **Ticks turn black inside the lit sky** so they don't vanish against the fills.
