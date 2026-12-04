@@ -91,5 +91,8 @@ Angles are clock positions: local time T sits at 15 * (T - 12) degrees, noon at 
   Watch 3) and `nw45` (456 px, 45 mm), Wear OS 6.0 image (the 7.0 image hangs on this Mac). One at a time; unplug its
   virtual charger (`adb emu power ac off`, `adb shell dumpsys battery unplug`). The physical watch is for hardware-only
   checks (ambient offload, Play installs, real location, battery).
+- Screenshots to refresh after a visual change (emulator, simulated location, never the owner's): the face picker
+  thumbnail `face/src/main/res/drawable-nodpi/preview.png` (= `docs/img/day-full.png`), the website's `docs/img/`,
+  and the Play listing's `play/screenshots/`. The editor's style previews render live from the face: nothing to update.
 - Verify visual changes with screenshots (emulator first); never present guessed numbers as computed. A change that
   touches both apps (face + day browser/table) needs BOTH APKs reinstalled before the screenshots.

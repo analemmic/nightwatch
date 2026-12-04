@@ -827,7 +827,7 @@ def main():
     (ASTRO / "res" / "font").mkdir(parents=True, exist_ok=True)
     for ttf in ("jetbrains_mono.ttf", "jetbrains_mono_thin.ttf", "jetbrains_mono_extralight.ttf", f"{FONT_SYMBOLS}.ttf"):
         (ASTRO / "res" / "font" / ttf).write_bytes((RES / "font" / ttf).read_bytes())
-    # preview.png is NOT generated: it is a device screenshot (CLAUDE.md "Picker thumbnail").
+    # preview.png (the picker thumbnail) is NOT generated: it is an emulator screenshot (CLAUDE.md "Screenshots").
     print(f"wrote watchface.xml, {len(sprite_colors) * MOON_DAYS} moon sprites, FaceSpec.kt")
 
 
