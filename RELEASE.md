@@ -82,6 +82,10 @@ text and release notes: `play/listing.md`. Listing art and the background-locati
 - [x] "Nightwatch" (face) and "Nightwatch Companion": free, app.
 - [x] Play App Signing (Google holds the signing key; ours is only the upload key).
 - [x] Form factors: Wear OS with a dedicated track, for both.
+- [x] **Opt in to the Wear OS review, for both** (Test and release -> Advanced settings -> Form factors -> Wear OS ->
+      Opt in), right after the first closed-testing release is published. Until then the store shows the apps as
+      "not compatible" on every watch, with no screenshots, even though the release is published and the device
+      catalog lists the watch as supported. Check its status there before inviting testers.
 - [x] Store listing text (`play/listing.md`, mentions "Wear OS"), icons, feature graphics, Wear OS screenshots.
 - [x] App content forms, both apps: privacy policy URL; ads: none; app access: no restrictions; content rating;
       target audience; data safety (location processed only on the watch, never transmitted).
