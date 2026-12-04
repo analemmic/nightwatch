@@ -478,20 +478,30 @@ def sun_labels(p):
 def hands(p):
     """24h hour hand reaching nearly to the ticks (white by day, off-white in ambient, muted gray at night), and the
     minutes as a hairline sweeping clockwise from 12 along the edge, styled like the moon ring (owner 2026-12-04:
-    fewer lines than a minute hand)."""
+    fewer lines than a minute hand). Within NOON_BREAK_DEG of 12 the hand breaks around the date."""
     hour, minute = "[HOUR_0_23_MINUTE]*15 - 180", "[MINUTE]*6"
-    out = []
-    for suffix, pal, alpha, amb in [("", p.on, 255, 0), ("_amb", p.amb, 0, 255)]:
-        out.append(full_part_draw(f"hand_hour{suffix}", radial_line(HAND_START * R, HOUR_HAND_END * R, pal["hand"],
-                                                                    HOUR_HAND_W, cap="ROUND"),
-                                  angle_expr=hour, alpha=alpha, ambient_alpha=amb))
+    near = f"(abs({wrap180(hour)}) < {f(NOON_BREAK_DEG)})"   # about 11:03 to 12:57
+    cap = HOUR_HAND_W / 2
+
+    def make(pal, sfx):
+        # Parts carry only their own alpha expressions; the ambient switch sits on the wrapping group (mode_twins),
+        # because a part's ambient Variant would override them.
+        parts = []
+        # Near 12 the hand would cross the date: break it there like the noon line (round caps sit outside the gap).
+        for k, r0, r1, al in [("", HAND_START * R, HOUR_HAND_END * R, f"({near}) ? 0 : 255"),
+                              ("_in", HAND_START * R, NOON_BREAK_IN - cap, f"({near}) ? 255 : 0"),
+                              ("_out", NOON_BREAK_OUT + cap, TICK_MINOR_R * R - cap, f"({near}) ? 255 : 0")]:
+            parts.append(full_part_draw(f"hand_hour{k}{sfx}", radial_line(r0, r1, pal["hand"], HOUR_HAND_W, cap="ROUND"),
+                                        angle_expr=hour, alpha_expr=al))
         sweep = (f'<Arc centerX="{f(C)}" centerY="{f(C)}" width="{f(2 * MINUTE_ARC_R)}" height="{f(2 * MINUTE_ARC_R)}" '
                  f'startAngle="0" endAngle="1"><Transform target="endAngle" value="{a(minute)}" />'
                  f'<Stroke color="{pal["moon"]}" thickness="{f(MOON_RING_W)}" cap="BUTT" /></Arc>')
         # At :00 the arc would run 0..0, which draws a full circle: hide it then.
-        out.append(full_part_draw(f"minute_sweep{suffix}", sweep, alpha=alpha, ambient_alpha=amb,
-                                  alpha_expr=f"({minute}) < 1 ? 0 : 255"))
-    return "    <!-- Hands: hour hand, minute sweep. -->\n" + "\n".join(out)
+        parts.append(full_part_draw(f"minute_sweep{sfx}", sweep, alpha_expr=f"({minute}) < 1 ? 0 : 255"))
+        return "\n".join(parts)
+    return ("    <!-- Hands: hour hand, minute sweep. -->\n"
+            + group(f"hands_{p.name}_on", make(p.on, ""), variant=ambient(0)) + "\n"
+            + group(f"hands_{p.name}_amb", make(p.amb, "_a"), alpha=0, variant=ambient(255)))
 
 
 def center_disc(p):

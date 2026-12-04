@@ -521,26 +521,50 @@
 
     <!-- hands -->
     <!-- Hands: hour hand, minute sweep. -->
+    <Group name="hands_night_on" x="0" y="0" width="450" height="450">
+      <Variant mode="AMBIENT" target="alpha" value="0" />
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="hand_hour" alpha="255">
       <Transform target="angle" value="[HOUR_0_23_MINUTE]*15 - 180" />
-      <Variant mode="AMBIENT" target="alpha" value="0" />
+      <Transform target="alpha" value="((abs(((([HOUR_0_23_MINUTE]*15 - 180) % 360) + 540) % 360 - 180) &lt; 14.285)) ? 0 : 255" />
       <Line startX="225" startY="75.375" endX="225" endY="22.5"><Stroke color="#7d7873" thickness="9" cap="ROUND" /></Line>
+    </PartDraw>
+    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="hand_hour_in" alpha="255">
+      <Transform target="angle" value="[HOUR_0_23_MINUTE]*15 - 180" />
+      <Transform target="alpha" value="((abs(((([HOUR_0_23_MINUTE]*15 - 180) % 360) + 540) % 360 - 180) &lt; 14.285)) ? 255 : 0" />
+      <Line startX="225" startY="75.375" endX="225" endY="64"><Stroke color="#7d7873" thickness="9" cap="ROUND" /></Line>
+    </PartDraw>
+    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="hand_hour_out" alpha="255">
+      <Transform target="angle" value="[HOUR_0_23_MINUTE]*15 - 180" />
+      <Transform target="alpha" value="((abs(((([HOUR_0_23_MINUTE]*15 - 180) % 360) + 540) % 360 - 180) &lt; 14.285)) ? 255 : 0" />
+      <Line startX="225" startY="17" endX="225" endY="14.625"><Stroke color="#7d7873" thickness="9" cap="ROUND" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="minute_sweep" alpha="255">
       <Transform target="alpha" value="([MINUTE]*6) &lt; 1 ? 0 : 255" />
-      <Variant mode="AMBIENT" target="alpha" value="0" />
       <Arc centerX="225" centerY="225" width="445" height="445" startAngle="0" endAngle="1"><Transform target="endAngle" value="[MINUTE]*6" /><Stroke color="#c41a10" thickness="2" cap="BUTT" /></Arc>
     </PartDraw>
-    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="hand_hour_amb" alpha="0">
-      <Transform target="angle" value="[HOUR_0_23_MINUTE]*15 - 180" />
+    </Group>
+    <Group name="hands_night_amb" x="0" y="0" width="450" height="450" alpha="0">
       <Variant mode="AMBIENT" target="alpha" value="255" />
+    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="hand_hour_a" alpha="255">
+      <Transform target="angle" value="[HOUR_0_23_MINUTE]*15 - 180" />
+      <Transform target="alpha" value="((abs(((([HOUR_0_23_MINUTE]*15 - 180) % 360) + 540) % 360 - 180) &lt; 14.285)) ? 0 : 255" />
       <Line startX="225" startY="75.375" endX="225" endY="22.5"><Stroke color="#7d7873" thickness="9" cap="ROUND" /></Line>
     </PartDraw>
-    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="minute_sweep_amb" alpha="0">
+    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="hand_hour_in_a" alpha="255">
+      <Transform target="angle" value="[HOUR_0_23_MINUTE]*15 - 180" />
+      <Transform target="alpha" value="((abs(((([HOUR_0_23_MINUTE]*15 - 180) % 360) + 540) % 360 - 180) &lt; 14.285)) ? 255 : 0" />
+      <Line startX="225" startY="75.375" endX="225" endY="64"><Stroke color="#7d7873" thickness="9" cap="ROUND" /></Line>
+    </PartDraw>
+    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="hand_hour_out_a" alpha="255">
+      <Transform target="angle" value="[HOUR_0_23_MINUTE]*15 - 180" />
+      <Transform target="alpha" value="((abs(((([HOUR_0_23_MINUTE]*15 - 180) % 360) + 540) % 360 - 180) &lt; 14.285)) ? 255 : 0" />
+      <Line startX="225" startY="17" endX="225" endY="14.625"><Stroke color="#7d7873" thickness="9" cap="ROUND" /></Line>
+    </PartDraw>
+    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="minute_sweep_a" alpha="255">
       <Transform target="alpha" value="([MINUTE]*6) &lt; 1 ? 0 : 255" />
-      <Variant mode="AMBIENT" target="alpha" value="255" />
       <Arc centerX="225" centerY="225" width="445" height="445" startAngle="0" endAngle="1"><Transform target="endAngle" value="[MINUTE]*6" /><Stroke color="#c41a10" thickness="2" cap="BUTT" /></Arc>
     </PartDraw>
+    </Group>
 
     <!-- ring -->
     <!-- Center disc. -->
@@ -1263,26 +1287,50 @@
 
     <!-- hands -->
     <!-- Hands: hour hand, minute sweep. -->
+    <Group name="hands_day_on" x="0" y="0" width="450" height="450">
+      <Variant mode="AMBIENT" target="alpha" value="0" />
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="hand_hour" alpha="255">
       <Transform target="angle" value="[HOUR_0_23_MINUTE]*15 - 180" />
-      <Variant mode="AMBIENT" target="alpha" value="0" />
+      <Transform target="alpha" value="((abs(((([HOUR_0_23_MINUTE]*15 - 180) % 360) + 540) % 360 - 180) &lt; 14.285)) ? 0 : 255" />
       <Line startX="225" startY="75.375" endX="225" endY="22.5"><Stroke color="#ffffff" thickness="9" cap="ROUND" /></Line>
+    </PartDraw>
+    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="hand_hour_in" alpha="255">
+      <Transform target="angle" value="[HOUR_0_23_MINUTE]*15 - 180" />
+      <Transform target="alpha" value="((abs(((([HOUR_0_23_MINUTE]*15 - 180) % 360) + 540) % 360 - 180) &lt; 14.285)) ? 255 : 0" />
+      <Line startX="225" startY="75.375" endX="225" endY="64"><Stroke color="#ffffff" thickness="9" cap="ROUND" /></Line>
+    </PartDraw>
+    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="hand_hour_out" alpha="255">
+      <Transform target="angle" value="[HOUR_0_23_MINUTE]*15 - 180" />
+      <Transform target="alpha" value="((abs(((([HOUR_0_23_MINUTE]*15 - 180) % 360) + 540) % 360 - 180) &lt; 14.285)) ? 255 : 0" />
+      <Line startX="225" startY="17" endX="225" endY="14.625"><Stroke color="#ffffff" thickness="9" cap="ROUND" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="minute_sweep" alpha="255">
       <Transform target="alpha" value="([MINUTE]*6) &lt; 1 ? 0 : 255" />
-      <Variant mode="AMBIENT" target="alpha" value="0" />
       <Arc centerX="225" centerY="225" width="445" height="445" startAngle="0" endAngle="1"><Transform target="endAngle" value="[MINUTE]*6" /><Stroke color="#d6dce6" thickness="2" cap="BUTT" /></Arc>
     </PartDraw>
-    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="hand_hour_amb" alpha="0">
-      <Transform target="angle" value="[HOUR_0_23_MINUTE]*15 - 180" />
+    </Group>
+    <Group name="hands_day_amb" x="0" y="0" width="450" height="450" alpha="0">
       <Variant mode="AMBIENT" target="alpha" value="255" />
+    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="hand_hour_a" alpha="255">
+      <Transform target="angle" value="[HOUR_0_23_MINUTE]*15 - 180" />
+      <Transform target="alpha" value="((abs(((([HOUR_0_23_MINUTE]*15 - 180) % 360) + 540) % 360 - 180) &lt; 14.285)) ? 0 : 255" />
       <Line startX="225" startY="75.375" endX="225" endY="22.5"><Stroke color="#aaa29a" thickness="9" cap="ROUND" /></Line>
     </PartDraw>
-    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="minute_sweep_amb" alpha="0">
+    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="hand_hour_in_a" alpha="255">
+      <Transform target="angle" value="[HOUR_0_23_MINUTE]*15 - 180" />
+      <Transform target="alpha" value="((abs(((([HOUR_0_23_MINUTE]*15 - 180) % 360) + 540) % 360 - 180) &lt; 14.285)) ? 255 : 0" />
+      <Line startX="225" startY="75.375" endX="225" endY="64"><Stroke color="#aaa29a" thickness="9" cap="ROUND" /></Line>
+    </PartDraw>
+    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="hand_hour_out_a" alpha="255">
+      <Transform target="angle" value="[HOUR_0_23_MINUTE]*15 - 180" />
+      <Transform target="alpha" value="((abs(((([HOUR_0_23_MINUTE]*15 - 180) % 360) + 540) % 360 - 180) &lt; 14.285)) ? 255 : 0" />
+      <Line startX="225" startY="17" endX="225" endY="14.625"><Stroke color="#aaa29a" thickness="9" cap="ROUND" /></Line>
+    </PartDraw>
+    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="minute_sweep_a" alpha="255">
       <Transform target="alpha" value="([MINUTE]*6) &lt; 1 ? 0 : 255" />
-      <Variant mode="AMBIENT" target="alpha" value="255" />
       <Arc centerX="225" centerY="225" width="445" height="445" startAngle="0" endAngle="1"><Transform target="endAngle" value="[MINUTE]*6" /><Stroke color="#a8adb4" thickness="2" cap="BUTT" /></Arc>
     </PartDraw>
+    </Group>
 
     <!-- ring -->
     <!-- Center disc. -->
