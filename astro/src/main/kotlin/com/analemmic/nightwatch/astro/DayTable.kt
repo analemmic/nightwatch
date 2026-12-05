@@ -110,8 +110,8 @@ object DayTable {
     private fun seasonName(e: Seasons.Event) = when (e) {
         Seasons.Event.MARCH_EQUINOX -> "March equinox"
         Seasons.Event.JUNE_SOLSTICE -> "June solstice"
-        Seasons.Event.SEPTEMBER_EQUINOX -> "September equinox"
-        Seasons.Event.DECEMBER_SOLSTICE -> "December solstice"
+        Seasons.Event.SEPTEMBER_EQUINOX -> "Sep equinox"
+        Seasons.Event.DECEMBER_SOLSTICE -> "Dec solstice"
     }
 
 }

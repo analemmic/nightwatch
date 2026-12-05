@@ -1,6 +1,5 @@
 package com.analemmic.nightwatch.astro
 
-import android.app.Activity
 import android.graphics.Color
 import android.graphics.ColorMatrix
 import android.graphics.ColorMatrixColorFilter
@@ -29,7 +28,7 @@ import java.util.Locale
  * Day (sunrise -> sunset right now, owner 2026-11-24): native emoji colors, and each row's text in its
  * element's color on the face (FaceSpec.DAY).
  */
-class TableActivity : Activity() {
+class TableActivity : ChildActivity() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private lateinit var column: LinearLayout
 
@@ -119,7 +118,7 @@ class TableActivity : Activity() {
             gravity = Gravity.CENTER_HORIZONTAL
             setPadding(0, dp(14), 0, dp(10))
             isClickable = true
-            setOnClickListener { startActivity(android.content.Intent(this@TableActivity, SetupActivity::class.java)) }
+            setOnClickListener { openOwn(android.content.Intent(this@TableActivity, SetupActivity::class.java)) }
         })
         nightVision(day == null)
     }

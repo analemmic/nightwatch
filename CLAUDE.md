@@ -71,6 +71,8 @@ Angles are clock positions: local time T sits at 15 * (T - 12) degrees, noon at 
   tap -> day table; swipe right exits; finishes when stopped.
 - Day table: events in time order (emoji | HH:MM | label); tides as "Hi tide +11.7′" / "Lo tide −0.6m" above chart
   datum (`TideDatums.kt`); feet for US-unit locales. Night: red color filter, except the easter-egg rows (amber day and night, the face's symbols). Tap closes; last row opens setup.
+- Table and setup (`ChildActivity`): leaving the app from them (crown, timeout) closes the whole app, so the face's
+  center tap always opens the scrubber on today; closing them (tap, swipe, Done) returns to the screen below.
 
 ## Ops (Mac, watch on Wi-Fi debugging; run gradle/adb via `zsh -lc` for ANDROID_HOME/JAVA_HOME)
 - Build: `python3 face/tools/gen_face.py && ./gradlew :face:assembleDebug :astro:assembleDebug`; `adb install -r`

@@ -45,7 +45,7 @@ class DayTableTest {
     @Test
     fun solsticeRowOnTheDay() {
         val rows = DayTable.rows(40.71, -74.01, ZonedDateTime.parse("2026-12-21T12:00:00-05:00[America/New_York]"), null)
-        assertTrue(rows.any { it.label == "December solstice" && it.emoji == "\u2651" && it.time == "15:50" })
+        assertTrue(rows.any { it.label == "Dec solstice" && it.emoji == "\u2651" && it.time == "15:50" })
     }
 
     @Test
