@@ -73,7 +73,6 @@ object DayTable {
         Seasons.today(now)?.let { (event, t) -> add(event.sign, seasonName(event), t, Kind.SEASON) }
         if (monthFirst && day.monthValue == 3 && day.dayOfMonth == 14) add(PI, "Pi Day", day.withHour(1).withMinute(59), Kind.SEASON)
 
-        rows.sortBy { it.minute }
         // Owner 2026-11-23: the phase goes on the moon's transit ("lunar noon", highest in the sky); on the ~1 day a
         // month with no transit, it stays as an untimed note.
         val transit = moonTransit(lat, lon, day)
@@ -85,6 +84,7 @@ object DayTable {
         } else {
             notes += Row(phase.first, phase.second, null, -1, Kind.MOON)
         }
+        rows.sortBy { it.minute } // the phase row sorts in at its transit time too (owner 2026-12-05)
         return rows + notes
     }
 

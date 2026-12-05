@@ -27,6 +27,17 @@ class DayTableTest {
     }
 
     @Test
+    fun phaseSortsByTransitTime() {
+        // St. John's, 5 Dec 2026: the moon transits mid-morning (09:04), so the phase row sits among the day's events.
+        val now = ZonedDateTime.parse("2026-12-05T15:00:00-03:30[America/St_Johns]")
+        val timed = DayTable.rows(47.5615, -52.7126, now, Tides.nearest(stations, 47.5615, -52.7126)).filter { it.time != null }
+        assertEquals("time order", timed.map { it.minute }.sorted(), timed.map { it.minute })
+        val i = timed.indexOfFirst { it.label == "Waning crescent" }
+        assertTrue("phase row present", i >= 0)
+        assertTrue("phase not last", i < timed.size - 1)
+    }
+
+    @Test
     fun tideHeightFormat() {
         assertEquals("+1.2m", DayTable.tideHeight(1.23, feet = false))
         assertEquals("\u22120.6m", DayTable.tideHeight(-0.61, feet = false))
