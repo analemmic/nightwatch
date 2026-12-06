@@ -58,8 +58,8 @@ Angles are clock positions: local time T sits at 15 * (T - 12) degrees, noon at 
 - Fonts: JetBrains Mono Thin; ExtraLight for time labels and the date; Regular for NO DATA; a 4-glyph Noto Sans
   Symbols subset (`noto_sans_symbols_seasons.ttf`, OFL) for the equinox/solstice signs (the system shows them as emoji).
 - Easter eggs (never mention them publicly), interactive only, no time labels: an amber line at the exact moment,
-  capped on the rim (EGG_R) by an amber symbol; the nearest hour tick is removed. Equinoxes/solstices: the astronomical
-  sign by local month (♈ ♋ ♎ ♑). Pi Day (03.14, MM.DD date order only): π, line at 01:59, 02:00 tick removed. The day
+  capped by an amber symbol at the date's radius (EGG_R), drawn over the hour hand. Equinoxes/solstices: the astronomical
+  sign by local month (♈ ♋ ♎ ♑). Pi Day (03.14, MM.DD date order only): π, line at 01:59. The day
   browser and the day table show the same symbols. Previews: `NW_FORCE_PI_DAY=1` or `NW_FORCE_SEASON_MONTH=3|6|9|12`
   before `python3 face/tools/gen_face.py` (test builds only; regenerate without them before committing), plus a
   simulated event day for the season line.

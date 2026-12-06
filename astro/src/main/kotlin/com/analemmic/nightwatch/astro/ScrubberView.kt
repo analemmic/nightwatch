@@ -172,8 +172,6 @@ class ScrubberView(context: Context) : View(context) {
     private fun ticks(canvas: Canvas, s: Snapshot?) {
         val n = s?.nautical
         for (i in 0 until 24) {
-            if (i == (FaceSpec.PI_TICK + 12) % 24 && isPiDay()) continue // tick i sits at hour 12 + i; piDay draws a pi here
-            if (s != null && i == seasonTick(s)) continue // season draws the equinox/solstice sign here
             val t = 15f * i
             val inside = n != null && present(n.start) && present(n.end) &&
                 (((t - n.start) % 360f + 360f) % 360f) <= n.end - n.start
@@ -186,14 +184,14 @@ class ScrubberView(context: Context) : View(context) {
     /** March 14, only where dates read MM.DD (as 14.03 it isn't pi). */
     private fun isPiDay() = usOrder && date.monthValue == 3 && date.dayOfMonth == 14
 
-    /** Pi Day (03.14, gen_face pi_day): a tiny amber pi in place of the 02:00 tick, an amber line at 01:59. */
+    /** Pi Day (03.14, gen_face pi_day): an amber line at 01:59 capped by a tiny amber pi. */
     private fun piDay(canvas: Canvas) {
         if (!isPiDay()) return
         radial(canvas, 15f * (FaceSpec.PI_LINE_HOURS - 12f), 0f, FaceSpec.EGG_LINE_R * RF, FaceSpec.AMBER, 3f)
         rimSymbol(canvas, 15f * (FaceSpec.PI_LINE_HOURS - 12f), "\u03c0", FaceSpec.PI_SIZE, labelText) // caps the line
     }
 
-    /** An easter-egg symbol, upright, on the rim at [angle], capping its amber line (gen_face EGG_R). */
+    /** An easter-egg symbol, upright, at the date's radius at [angle], capping its amber line (gen_face EGG_R). */
     private fun rimSymbol(canvas: Canvas, angle: Float, glyph: String, size: Float, paint: Paint) {
         val th = Math.toRadians(angle.toDouble())
         val r = FaceSpec.EGG_R * RF
@@ -237,12 +235,7 @@ class ScrubberView(context: Context) : View(context) {
     private fun sunRise(s: Snapshot) = s.sun.start.takeIf { present(it) && s.sun.startReal }
     private fun sunSet(s: Snapshot) = s.sun.end.takeIf { present(it) && s.sun.endReal }
 
-    /** Index (0-23, tick i at 15 i degrees) of the hour tick nearest today's equinox/solstice, or -1 (gen_face season_tick). */
-    private fun seasonTick(s: Snapshot): Int =
-        if (present(s.season)) ((Math.round(s.season / 15f) % 24) + 24) % 24 else -1
-
-    /** Equinox/solstice (gen_face season_marker): amber line at the moment, capped by the event's sign; the nearest
-     *  tick is skipped in [ticks]. */
+    /** Equinox/solstice (gen_face season_marker): amber line at the moment, capped by the event's sign. */
     private fun season(canvas: Canvas, s: Snapshot) {
         if (!present(s.season)) return
         radial(canvas, s.season, 0f, FaceSpec.EGG_LINE_R * RF, FaceSpec.AMBER, 3f)

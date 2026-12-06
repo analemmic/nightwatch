@@ -72,17 +72,16 @@ NIGHT_NOON = "#9d150d"   # RED at 0.8: one step up from RED_DIM, still below the
 NIGHT_DATE = "#ff5038"   # night date on the rim: full red was still faint there (esp. ambient), so a touch warmer
 WHITE = "#ffffff"
 AMBER = "#ff9f0a"        # equinox/solstice line, both palettes
-# Pi Day easter egg (03.14, local date; owner 2026-11-27): the 02:00 tick becomes a tiny amber pi and an amber line
-# marks 01:59 (24-hour clock, committed to the bit). No time label: it would sit against the big digits.
+# Pi Day easter egg (03.14, local date; owner 2026-11-27): a tiny amber pi caps an amber line at 01:59 (24-hour
+# clock, committed to the bit). No time label: it would sit against the big digits.
 # Only where the date reads MM.DD (03.14): as 14.03 it isn't pi. pi_day_expr() adds that condition.
 PI_DAY = "1" if os.environ.get("NW_FORCE_PI_DAY") == "1" else "(([MONTH] == 3) && ([DAY] == 14))"
-PI_TICK = 2                     # the hour whose tick the pi replaces
 PI_LINE_HOURS = 1 + 59 / 60     # 01:59
 PI_SIZE = 24
-# Easter-egg symbols (pi, and the equinox/solstice signs) sit on the rim at the exact moment, capping their amber
-# line; the nearest hour tick is removed so the symbol stands clear (owner 2026-11-27).
-EGG_R = 0.952                   # symbol center radius (x R)
-EGG_LINE_R = 0.885              # amber line outer end (x R)
+# Easter-egg symbols (pi, and the equinox/solstice signs) cap their amber line at the exact moment, at the date's
+# radius (owner 2026-12-06: clear of the sun ring and the ticks), drawn over the hour hand so the line always shows.
+EGG_R = 0.82                    # symbol center radius (x R) = DATE_R
+EGG_LINE_R = EGG_R - 17 / R     # amber line outer end (x R): just short of the symbol
 # Equinoxes and solstices (owner 2026-11-27): the traditional astronomical sign replaces the hour tick nearest the
 # event, amber line at the exact moment, no time label. Glyphs: Noto Sans Symbols subset (OFL), by local month.
 FONT_SYMBOLS = "noto_sans_symbols_seasons"
@@ -382,10 +381,8 @@ def ticks(p):
     for i in range(24):
         t = 15 * i
         inside = f"(({dawn} < -500) || ({dusk} < -500)) ? 0 : (((({t} - {dawn}) % 360 + 360) % 360 <= {dusk} - {dawn}) ? 1 : 0)"
-        pi = f"({pi_day_expr()}) ? 0 : " if i == (PI_TICK - 12) % 24 else ""   # Pi Day: the pi takes this tick's place (tick i = hour 12 + i)
-        pi += f"(({season_today()}) && ({season_tick()}) == {i}) ? 0 : "   # equinox/solstice: its sign takes the nearest tick
-        for name, color, alpha in [(f"tick_{i:02d}", None, f"{pi}(({inside}) > 0.5 ? 0 : 255)"),
-                                   (f"tick_{i:02d}_blk", "#000000", f"{pi}(({inside}) > 0.5 ? 255 : 0)")]:
+        for name, color, alpha in [(f"tick_{i:02d}", None, f"(({inside}) > 0.5 ? 0 : 255)"),
+                                   (f"tick_{i:02d}_blk", "#000000", f"(({inside}) > 0.5 ? 255 : 0)")]:
             line = tick(i, color or p.on["tick_major"], color or p.on["tick_minor"])
             on.append(f'    <PartDraw x="0" y="0" width="{W}" height="{W}" pivotX="0.5" pivotY="0.5" name="{name}" '
                       f'angle="{t}">\n      <Transform target="alpha" value="{a(alpha)}" />\n      {line}\n    </PartDraw>')
@@ -462,15 +459,9 @@ def season_today():
     return f"({ref('seasonEvent')} > -500)"
 
 
-def season_tick():
-    """Index (0-23, tick i at dial angle 15 i) of the hour tick nearest today's equinox/solstice."""
-    return f"(((round({ref('seasonEvent')} / 15) % 24) + 24) % 24)"
-
-
 def season_marker(p):
-    """On the local day of an equinox or solstice: an amber line at the exact moment, capped on the rim by the event's
-    astronomical sign (upright; chosen by the local month); the nearest hour tick is removed (see ticks). No time
-    label. Interactive only."""
+    """On the local day of an equinox or solstice: an amber line at the exact moment, capped at EGG_R by the event's
+    astronomical sign (upright; chosen by the local month). No time label. Interactive only."""
     th = ref("seasonEvent")
     box = SEASON_SIZE + 6
     signs = "\n".join(
@@ -478,7 +469,7 @@ def season_marker(p):
                   template=g, angle_expr=f"-({th})", alpha_expr=f"({SEASON_MONTH} == {m}) ? 255 : 0",
                   font=FONT_SYMBOLS)
         for m, g in SEASON_GLYPHS.items())
-    return ("    <!-- Equinox/solstice (only on that day): line at the moment, sign on the nearest tick. -->\n"
+    return ("    <!-- Equinox/solstice (only on that day): line at the moment, capped by its sign. -->\n"
             + group("season", full_part_draw("line_season", radial_line(0, EGG_LINE_R * R, AMBER, 3), angle_expr=th)
                     + "\n" + group("season_sign", signs, angle_expr=th, pivot=True),
                     alpha_expr=f"({season_today()}) ? 255 : 0", variant=ambient(0)))
@@ -490,12 +481,12 @@ def pi_day_expr():
 
 
 def pi_day(p):
-    """Pi Day (03.14): an amber line at 01:59 capped on the rim by a tiny amber pi, like the equinox/solstice line;
-    the 02:00 tick is removed; no time label. Interactive only."""
+    """Pi Day (03.14): an amber line at 01:59 capped at EGG_R by a tiny amber pi, like the equinox/solstice line; no
+    time label. Interactive only."""
     th = 15 * (PI_LINE_HOURS - 12)
     x, y = C + EGG_R * R * math.sin(math.radians(th)), C - EGG_R * R * math.cos(math.radians(th))
     box = PI_SIZE + 4
-    return ("    <!-- Pi Day (03.14): pi at 02:00, line at 01:59. -->\n"
+    return ("    <!-- Pi Day (03.14): line at 01:59, capped by pi. -->\n"
             + group("pi_day", full_part_draw("line_pi", radial_line(0, EGG_LINE_R * R, AMBER, 3),
                                              static_angle=15 * (PI_LINE_HOURS - 12)) + "\n"
                     + text_part("pi", x - box / 2, y - box / 2, box, box, PI_SIZE, AMBER, [], template="\u03c0",
@@ -712,8 +703,8 @@ def palette_layers(segments):
 def watchface_xml():
     body = "\n\n".join([
         data_block(),
-        palette_layers([("sky", [sky_fills, ticks, twilight_lines, noon_line, whiskers, season_marker, pi_day]),
-                        ("hands", [sun_ring, hands]),
+        palette_layers([("sky", [sky_fills, ticks, twilight_lines, noon_line, whiskers]),
+                        ("hands", [sun_ring, hands, season_marker, pi_day]),   # eggs over the hand (owner 2026-12-06)
                         ("ring", [center_disc, moon_ring, tide_marks, sun_labels]),
                         ("moon", [moon_marker]),
                         ("text", [time_text, date_text, no_data_badge])]),
@@ -809,11 +800,10 @@ object FaceSpec {{
 {pal("NIGHT", NIGHT)}{pal("DAY", DAY)}    const val LABEL_SIZE = {f(LABEL_SIZE)}f
     /** Time labels sit inside the disc, centered at this radius on their line's axis. */
     const val LABEL_R = {f(LABEL_R)}f
-    /** Pi Day (03.14) easter egg: pi in place of the PI_TICK tick, amber line at PI_LINE_HOURS. */
-    const val PI_TICK = {PI_TICK}
+    /** Pi Day (03.14) easter egg: amber line at PI_LINE_HOURS, capped by pi. */
     const val PI_LINE_HOURS = {f(PI_LINE_HOURS)}f
     const val PI_SIZE = {f(PI_SIZE)}f
-    /** Easter-egg symbols sit at EGG_R (x R) in place of an hour tick; their amber line ends at EGG_LINE_R. */
+    /** Easter-egg symbols sit at EGG_R (x R, the date's radius); their amber line ends at EGG_LINE_R. */
     const val EGG_R = {f(EGG_R)}f
     const val EGG_LINE_R = {f(EGG_LINE_R)}f
     const val SEASON_SIZE = {f(SEASON_SIZE)}f
