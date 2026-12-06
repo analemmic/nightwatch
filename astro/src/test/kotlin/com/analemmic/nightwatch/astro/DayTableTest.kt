@@ -27,6 +27,34 @@ class DayTableTest {
     }
 
     @Test
+    fun phaseSortsByTransitTime() {
+        // St. John's, 5 Dec 2026: the moon transits mid-morning (09:04), so the phase row sits among the day's events.
+        val now = ZonedDateTime.parse("2026-12-05T15:00:00-03:30[America/St_Johns]")
+        val timed = DayTable.rows(47.5615, -52.7126, now, Tides.nearest(stations, 47.5615, -52.7126)).filter { it.time != null }
+        assertEquals("time order", timed.map { it.minute }.sorted(), timed.map { it.minute })
+        val i = timed.indexOfFirst { it.label == "Waning crescent" }
+        assertTrue("phase row present", i >= 0)
+        assertTrue("phase not last", i < timed.size - 1)
+    }
+
+    @Test
+    fun noPhaseWhenTheMoonNeverRises() {
+        // Tromsø, 21 Jun 2027: the full moon stays below the horizon all day (midsummer, 69.6 N). No phase row, no
+        // face marker; the day table says the moon is down instead.
+        val now = ZonedDateTime.parse("2027-06-21T13:00:00+02:00[Europe/Oslo]")
+        val rows = DayTable.rows(69.65, 18.96, now, null)
+        val phases = setOf("New moon", "Waxing crescent", "First quarter", "Waxing gibbous", "Full moon",
+            "Waning gibbous", "Last quarter", "Waning crescent")
+        assertTrue("no phase row: ${rows.map { it.label }}", rows.none { it.label in phases })
+        assertTrue("moon down note", rows.any { it.label == "Moon down all day" })
+        assertEquals(ABSENT, Astro.transitAngle(69.65, 18.96, now), 0f)
+        // Same day at a mid latitude: the marker and the phase row are there.
+        val ny = ZonedDateTime.parse("2027-06-21T13:00:00-04:00[America/New_York]")
+        assertTrue(Astro.transitAngle(40.71, -74.01, ny) > -500f)
+        assertTrue(DayTable.rows(40.71, -74.01, ny, null).any { it.label in phases })
+    }
+
+    @Test
     fun tideHeightFormat() {
         assertEquals("+1.2m", DayTable.tideHeight(1.23, feet = false))
         assertEquals("\u22120.6m", DayTable.tideHeight(-0.61, feet = false))
@@ -45,7 +73,7 @@ class DayTableTest {
     @Test
     fun solsticeRowOnTheDay() {
         val rows = DayTable.rows(40.71, -74.01, ZonedDateTime.parse("2026-12-21T12:00:00-05:00[America/New_York]"), null)
-        assertTrue(rows.any { it.label == "December solstice" && it.emoji == "\u2651" && it.time == "15:50" })
+        assertTrue(rows.any { it.label == "Dec solstice" && it.emoji == "\u2651" && it.time == "15:50" })
     }
 
     @Test

@@ -27,12 +27,23 @@ R = W / 2          # face radius
 DISC = 0.60        # center disc radius: as large as fits inside the sunrise/sunset labels
 HAND_START = DISC + 0.065   # hands begin just outside the moon ring
 HOUR_HAND_END, HOUR_HAND_W = 0.90, 9   # owner 2026-12-04: reaches almost to the ticks, more prominent
-MOON_RING_W = 2          # the moon ring's stroke; the minute sweep matches it
-MINUTE_ARC_R = R - 2.5   # minute sweep radius: on the rim, 1 px inside the screen's edge so it isn't clipped
+MINUTE_HAND_W, HAND_OUTLINE = 3, 1.5   # owner 2026-12-06: thin full-length minute hand; both hands outlined in black
+HAND_OUT_END = 0.955     # near 12, the outer piece of the hour hand (broken around the date) ends here
+MOON_RING_W = 2          # the moon ring's stroke; the sun ring matches it
+# Owner 2026-12-06: the rim ring is the sun (sunrise to sunset), twice the moon ring's stroke so the two read apart
+# at night in one red. Sunrise/sunset are bold black cuts, twilight edges hairline cuts (solar noon's NOON_W between).
+SUN_RING_W = 4
+SUN_RING_R = R - SUN_RING_W / 2 - 1.5   # on the rim, inside the screen's edge so it isn't clipped
+SUN_LINE_W = 5           # sunrise/sunset lines
+TWIL_W = 1.5             # twilight edges
+TICK_OUT_R = SUN_RING_R + SUN_RING_W / 2   # ticks start at the sun ring's outer edge, so none pokes out past it
+CIVIL_RING_LEVEL, NAUT_RING_LEVEL = 0.65, 0.30   # the sun ring through civil / nautical twilight: same width, dimmer
+AMB_SUN_LEVEL = 0.75     # ambient's sunrise/sunset dash in the time label's place: the sun color, dimmed...
+AMB_DASH = 43            # ...as long as the 4-digit label
 FONT = "jetbrains_mono_thin"      # weight-100 instance of JetBrains Mono (OFL): every text on the face
 FONT_LABEL = "jetbrains_mono_extralight"   # weight-200 instance: the small time labels (thin read too faint)
 FONT_REGULAR = "jetbrains_mono"   # only the tiny NO DATA note (thin would vanish at that size)
-TICK_MINOR_R, TICK_MAJOR_R = 0.955, 0.927   # inner ends of the hour ticks (lines stop at TICK_MINOR_R)
+TICK_MINOR_R, TICK_MAJOR_R = 0.935, 0.915   # inner ends of the hour ticks (owner 2026-12-06: longer, clear of the sun ring)
 
 # Sunrise/sunset (and season) times sit inside the center disc, on black, on their line's axis where it meets the
 # disc (owner 2026-11-25: the framed tags out in the sky were busy). 4 digits at size 18 are 43 long, centered at
@@ -46,9 +57,10 @@ MOON_DAYS = 29                         # one sprite per started day of the moon'
 SYNODIC = 29.530589
 TIME_SIZE = (DISC - 0.045 - 0.065) * R / 1.02   # center digits: fill the disc, clear of the moon marker
 TIME_DY = 0.45 * TIME_SIZE
-# Date (owner 2026-11-25: off the crowded bottom): curved along the rim at 12, centered at radius DATE_R. Solar noon
+# Date (owner 2026-11-25: off the crowded bottom): curved at 12, centered at radius DATE_R between the moon and sun arcs. Solar noon
 # breaks around it when it falls within the date's span (NOON_BREAK_DEG), pieces below and above the text.
-DATE_SIZE, DATE_R = 24, 0.82 * R
+DATE_SIZE = 28           # owner 2026-12-06: larger once the full-length hands no longer pass under it
+DATE_R = (DISC * R + MOON_RING_W / 2 + SUN_RING_R - SUN_RING_W / 2) / 2   # centered between the moon and sun arcs
 DATE_GAP = 10
 NOON_BREAK_IN = DATE_R - 0.75 * DATE_SIZE / 2 - DATE_GAP    # the lower piece ends here...
 NOON_BREAK_OUT = DATE_R + 0.75 * DATE_SIZE / 2 + DATE_GAP   # ...the upper one starts here
@@ -63,17 +75,16 @@ NIGHT_NOON = "#9d150d"   # RED at 0.8: one step up from RED_DIM, still below the
 NIGHT_DATE = "#ff5038"   # night date on the rim: full red was still faint there (esp. ambient), so a touch warmer
 WHITE = "#ffffff"
 AMBER = "#ff9f0a"        # equinox/solstice line, both palettes
-# Pi Day easter egg (03.14, local date; owner 2026-11-27): the 02:00 tick becomes a tiny amber pi and an amber line
-# marks 01:59 (24-hour clock, committed to the bit). No time label: it would sit against the big digits.
+# Pi Day easter egg (03.14, local date; owner 2026-11-27): a tiny amber pi caps an amber line at 01:59 (24-hour
+# clock, committed to the bit). No time label: it would sit against the big digits.
 # Only where the date reads MM.DD (03.14): as 14.03 it isn't pi. pi_day_expr() adds that condition.
 PI_DAY = "1" if os.environ.get("NW_FORCE_PI_DAY") == "1" else "(([MONTH] == 3) && ([DAY] == 14))"
-PI_TICK = 2                     # the hour whose tick the pi replaces
 PI_LINE_HOURS = 1 + 59 / 60     # 01:59
 PI_SIZE = 24
-# Easter-egg symbols (pi, and the equinox/solstice signs) sit on the rim at the exact moment, capping their amber
-# line; the nearest hour tick is removed so the symbol stands clear (owner 2026-11-27).
-EGG_R = 0.952                   # symbol center radius (x R)
-EGG_LINE_R = 0.885              # amber line outer end (x R)
+# Easter-egg symbols (pi, and the equinox/solstice signs) cap their amber line at the exact moment, at the date's
+# radius (owner 2026-12-06: clear of the sun ring and the ticks), drawn over the hour hand so the line always shows.
+EGG_R = DATE_R / R              # symbol center radius (x R) = the date's
+EGG_LINE_R = EGG_R - 17 / R     # amber line outer end (x R): just short of the symbol
 # Equinoxes and solstices (owner 2026-11-27): the traditional astronomical sign replaces the hour tick nearest the
 # event, amber line at the exact moment, no time label. Glyphs: Noto Sans Symbols subset (OFL), by local month.
 FONT_SYMBOLS = "noto_sans_symbols_seasons"
@@ -98,7 +109,7 @@ NIGHT = dict(name="night", fills=["#260504", "#300705", "#3a0906", "#440a06"],
              whisk=[dim(RED, lv) for lv in (1.0, 0.85, 0.7, 0.55)],
              tick_major=RED, tick_minor=RED_DIM, noon=NIGHT_NOON, label=RED_BRIGHT, moon=RED, tide=RED,
              digits=RED, date=NIGHT_DATE, nodata=RED_DIM, scrub_date=RED,   # scrub_date: the scrubber's date (red like the digits)
-             hand=NIGHT_INK, moon_sprite=NIGHT_INK)
+             hand=NIGHT_INK, moon_sprite=RED)   # owner 2026-12-05: a red moon at night
 NIGHT_AMB = dict(NIGHT, tick_minor=RED)   # ambient has no fills, so minor ticks go up to the main red
 DAY = dict(name="day", fills=["#0b0f24", "#0f1733", "#142145", "#1b2d5c"],
            whisk=["#ffc24a", "#ff8a3d", "#e0507a", "#8a64d6"],
@@ -343,8 +354,8 @@ SKY_BANDS = [("astro", "sunAstroDawn", "sunAstroDusk"), ("nautical", "sunNautica
 def sky_fills(p):
     """Five sky zones: nested annular sectors from the disc rim to the edge, widest/darkest first, interactive only.
     Each is hidden when its band is ABSENT (the sun never gets that high)."""
-    r_in = DISC * R
-    rm, th = (r_in + R) / 2, R - r_in
+    r_in = DISC * R   # to TICK_OUT_R (the sun ring's outer edge), so no sliver of sky shows outside the ring
+    rm, th = (r_in + TICK_OUT_R) / 2, TICK_OUT_R - r_in
     out = ["    <!-- Sky fills (interactive only): astro < nautical < civil < day (sunrise to sunset). -->"]
     for (name, dawn, dusk), color in zip(SKY_BANDS, p.on["fills"]):
         out.append(f'    <PartDraw x="0" y="0" width="{W}" height="{W}" name="fill_{name}">\n'
@@ -366,17 +377,15 @@ def ticks(p):
     dawn, dusk = ref("sunNauticalDawn"), ref("sunNauticalDusk")
 
     def tick(i, color_major, color_minor):
-        return (radial_line(R, TICK_MAJOR_R * R, color_major, 7) if i % 6 == 0
-                else radial_line(R, TICK_MINOR_R * R, color_minor, 4))
+        return (radial_line(TICK_OUT_R, TICK_MAJOR_R * R, color_major, 7) if i % 6 == 0
+                else radial_line(TICK_OUT_R, TICK_MINOR_R * R, color_minor, 4))
 
     on, amb = [], []
     for i in range(24):
         t = 15 * i
         inside = f"(({dawn} < -500) || ({dusk} < -500)) ? 0 : (((({t} - {dawn}) % 360 + 360) % 360 <= {dusk} - {dawn}) ? 1 : 0)"
-        pi = f"({pi_day_expr()}) ? 0 : " if i == (PI_TICK - 12) % 24 else ""   # Pi Day: the pi takes this tick's place (tick i = hour 12 + i)
-        pi += f"(({season_today()}) && ({season_tick()}) == {i}) ? 0 : "   # equinox/solstice: its sign takes the nearest tick
-        for name, color, alpha in [(f"tick_{i:02d}", None, f"{pi}(({inside}) > 0.5 ? 0 : 255)"),
-                                   (f"tick_{i:02d}_blk", "#000000", f"{pi}(({inside}) > 0.5 ? 255 : 0)")]:
+        for name, color, alpha in [(f"tick_{i:02d}", None, f"(({inside}) > 0.5 ? 0 : 255)"),
+                                   (f"tick_{i:02d}_blk", "#000000", f"(({inside}) > 0.5 ? 255 : 0)")]:
             line = tick(i, color or p.on["tick_major"], color or p.on["tick_minor"])
             on.append(f'    <PartDraw x="0" y="0" width="{W}" height="{W}" pivotX="0.5" pivotY="0.5" name="{name}" '
                       f'angle="{t}">\n      <Transform target="alpha" value="{a(alpha)}" />\n      {line}\n    </PartDraw>')
@@ -403,13 +412,52 @@ def noon_line(p):
 
 
 def whiskers(p):
-    """Sunrise and sunset lines only (the twilights show as fills): 3px from the center (under the disc) to the edge."""
-    def make(color, sfx):
-        return "\n".join(full_part_draw(f"line_{key}{sfx}", radial_line(0, R, color, 3), angle_expr=ref(key),
-                                        alpha_expr=shown([key])) for key in ("sunSet", "sunRise"))
-    return ("    <!-- Sunrise / sunset lines. -->\n"
-            + group(f"whisk_{p.name}_on", make(p.on["whisk"][0], ""), variant=ambient(0)) + "\n"
-            + group(f"whisk_{p.name}_amb", make(p.amb["whisk"][0], "_a"), alpha=0, variant=ambient(255)))
+    """Sunrise and sunset lines (the twilights show as fills): bold black SUN_LINE_W cuts through the sky like solar noon
+    (owner 2026-12-05: the sun ring carries the color), from the center (under the disc) to the edge. Interactive
+    only: none in ambient."""
+    lines = "\n".join(full_part_draw(f"line_{key}", radial_line(0, R, "#000000", SUN_LINE_W), angle_expr=ref(key),
+                                     alpha_expr=shown([key])) for key in ("sunSet", "sunRise"))
+    return "    <!-- Sunrise / sunset lines (interactive only). -->\n" + group(f"whisk_{p.name}_on", lines, variant=ambient(0))
+
+
+def twilight_lines(p):
+    """Black NOON_W cuts at each twilight edge (civil, nautical, astronomical dawn and dusk), like solar noon, so the
+    fills read as distinct bands (owner 2026-12-05). Interactive only: no fills in ambient."""
+    keys = [k for _, dawn, dusk in SKY_BANDS[:3] for k in (dawn, dusk)]
+    lines = "\n".join(full_part_draw(f"line_{key}", radial_line(DISC * R, R, "#000000", TWIL_W), angle_expr=ref(key),
+                                     alpha_expr=shown([key])) for key in keys)
+    return "    <!-- Twilight edges (interactive only). -->\n" + group(f"twil_{p.name}_on", lines, variant=ambient(0))
+
+
+def sun_ring(p):
+    """The sun on the rim (owner 2026-12-05: replaces the minute sweep), like the moon's arc on the disc: sunrise
+    clockwise to sunset in the sun color (amber by day, red at night; SUN_RING_W, twice the moon's), continuing through
+    civil and nautical twilight at the same width, dimmer each step (owner 2026-12-06: CIVIL/NAUT_RING_LEVEL), so
+    twilight shows in ambient too. Black cuts at sunrise/sunset (SUN_LINE_W) and at the civil/nautical seams (TWIL_W)
+    run through it in both modes. A polar day draws the full ring; with no twilight at all, nothing."""
+    def arc(name, dawn, dusk, color):
+        end = f"{ref(dusk)} + (({ref(dusk)} < {ref(dawn)}) ? 360 : 0)"
+        return (f'    <PartDraw x="0" y="0" width="{W}" height="{W}" name="{name}">\n'
+                f'      <Transform target="alpha" value="{a(visible([dawn, dusk]))}" />\n'
+                f'      <Arc centerX="{f(C)}" centerY="{f(C)}" width="{f(2 * SUN_RING_R)}" height="{f(2 * SUN_RING_R)}" '
+                f'startAngle="0" endAngle="1">\n'
+                f'        <Transform target="startAngle" value="{a(ref(dawn))}" />\n'
+                f'        <Transform target="endAngle" value="{a(end)}" />\n'
+                f'        <Stroke color="{color}" thickness="{f(SUN_RING_W)}" cap="BUTT" />\n'
+                f'      </Arc>\n    </PartDraw>')
+
+    def make(color, sfx):   # nested bands, widest first, so each brighter one covers the dimmer one beneath
+        return "\n".join([arc(f"ring_naut{sfx}", "sunNauticalDawn", "sunNauticalDusk", dim(color, NAUT_RING_LEVEL)),
+                          arc(f"ring_civil{sfx}", "sunCivilDawn", "sunCivilDusk", dim(color, CIVIL_RING_LEVEL)),
+                          arc(f"sun_arc{sfx}", "sunRise", "sunSet", color)])
+    cuts = "\n".join(full_part_draw(f"ringcut_{k}", radial_line(SUN_RING_R - SUN_RING_W / 2 - 1, R, "#000000", w),
+                                    angle_expr=ref(k), alpha_expr=shown([k]))
+                     for k, w in [("sunRise", SUN_LINE_W), ("sunSet", SUN_LINE_W),
+                                  ("sunCivilDawn", TWIL_W), ("sunCivilDusk", TWIL_W)])
+    return ("    <!-- Sun ring: day, civil, nautical; cuts through it. -->\n"
+            + group(f"sunring_{p.name}_on", make(p.on["whisk"][0], ""), variant=ambient(0)) + "\n"
+            + group(f"sunring_{p.name}_amb", make(p.amb["whisk"][0], "_a"), alpha=0, variant=ambient(255)) + "\n"
+            + cuts)
 
 
 def time_label(p, name, theta, color, alpha_expr):
@@ -424,15 +472,9 @@ def season_today():
     return f"({ref('seasonEvent')} > -500)"
 
 
-def season_tick():
-    """Index (0-23, tick i at dial angle 15 i) of the hour tick nearest today's equinox/solstice."""
-    return f"(((round({ref('seasonEvent')} / 15) % 24) + 24) % 24)"
-
-
 def season_marker(p):
-    """On the local day of an equinox or solstice: an amber line at the exact moment, capped on the rim by the event's
-    astronomical sign (upright; chosen by the local month); the nearest hour tick is removed (see ticks). No time
-    label. Interactive only."""
+    """On the local day of an equinox or solstice: an amber line at the exact moment, capped at EGG_R by the event's
+    astronomical sign (upright; chosen by the local month). No time label. Interactive only."""
     th = ref("seasonEvent")
     box = SEASON_SIZE + 6
     signs = "\n".join(
@@ -440,7 +482,7 @@ def season_marker(p):
                   template=g, angle_expr=f"-({th})", alpha_expr=f"({SEASON_MONTH} == {m}) ? 255 : 0",
                   font=FONT_SYMBOLS)
         for m, g in SEASON_GLYPHS.items())
-    return ("    <!-- Equinox/solstice (only on that day): line at the moment, sign on the nearest tick. -->\n"
+    return ("    <!-- Equinox/solstice (only on that day): line at the moment, capped by its sign. -->\n"
             + group("season", full_part_draw("line_season", radial_line(0, EGG_LINE_R * R, AMBER, 3), angle_expr=th)
                     + "\n" + group("season_sign", signs, angle_expr=th, pivot=True),
                     alpha_expr=f"({season_today()}) ? 255 : 0", variant=ambient(0)))
@@ -452,12 +494,12 @@ def pi_day_expr():
 
 
 def pi_day(p):
-    """Pi Day (03.14): an amber line at 01:59 capped on the rim by a tiny amber pi, like the equinox/solstice line;
-    the 02:00 tick is removed; no time label. Interactive only."""
+    """Pi Day (03.14): an amber line at 01:59 capped at EGG_R by a tiny amber pi, like the equinox/solstice line; no
+    time label. Interactive only."""
     th = 15 * (PI_LINE_HOURS - 12)
     x, y = C + EGG_R * R * math.sin(math.radians(th)), C - EGG_R * R * math.cos(math.radians(th))
     box = PI_SIZE + 4
-    return ("    <!-- Pi Day (03.14): pi at 02:00, line at 01:59. -->\n"
+    return ("    <!-- Pi Day (03.14): line at 01:59, capped by pi. -->\n"
             + group("pi_day", full_part_draw("line_pi", radial_line(0, EGG_LINE_R * R, AMBER, 3),
                                              static_angle=15 * (PI_LINE_HOURS - 12)) + "\n"
                     + text_part("pi", x - box / 2, y - box / 2, box, box, PI_SIZE, AMBER, [], template="\u03c0",
@@ -466,21 +508,28 @@ def pi_day(p):
 
 
 def sun_labels(p):
-    """Sunrise/sunset times inside the disc on their lines' axes. Interactive only."""
+    """Sunrise/sunset times inside the disc on their lines' axes (interactive). Ambient (owner 2026-12-06): a short
+    dash in the sun color in each time's place, so sunrise and sunset still read without the numbers or the lines."""
     out = ["    <!-- Time labels. -->"]
     for key in ("sunSet", "sunRise"):
         th = ref(key)
         label = time_label(p, f"t_{key}", th, p.on["label"], shown([key]))
         out.append(group(f"label_{key}", label, angle_expr=th, pivot=True, variant=ambient(0)))
+        dash = full_part_draw(f"dash_{key}", radial_line(LABEL_R - AMB_DASH / 2, LABEL_R + AMB_DASH / 2,
+                                                         dim(p.amb["whisk"][0], AMB_SUN_LEVEL), 2),
+                              angle_expr=th, alpha_expr=shown([key]))
+        out.append(group(f"dash_{key}_amb", dash, alpha=0, variant=ambient(255)))
     return "\n".join(out)
 
 
 def hands(p):
-    """24h hour hand reaching nearly to the ticks (white by day, off-white in ambient, muted gray at night), and the
-    minutes as a hairline sweeping clockwise from 12 along the edge, styled like the moon ring (owner 2026-12-04:
-    fewer lines than a minute hand). Within NOON_BREAK_DEG of 12 the hand breaks around the date."""
-    hour, minute = "[HOUR_0_23_MINUTE]*15 - 180", "[MINUTE]*6"
+    """24h hour hand reaching nearly to the ticks (white by day, off-white in ambient, muted gray at night), and a thin
+    full-length minute hand over it in the same color (owner 2026-12-06); both outlined in black (HAND_OUTLINE). Each
+    breaks around the date within NOON_BREAK_DEG of 12."""
+    hour = "[HOUR_0_23_MINUTE]*15 - 180"
+    minute = "[MINUTE]*6"
     near = f"(abs({wrap180(hour)}) < {f(NOON_BREAK_DEG)})"   # about 11:03 to 12:57
+    near_m = f"(abs({wrap180(minute)}) < {f(NOON_BREAK_DEG)})"
     cap = HOUR_HAND_W / 2
 
     def make(pal, sfx):
@@ -490,16 +539,25 @@ def hands(p):
         # Near 12 the hand would cross the date: break it there like the noon line (round caps sit outside the gap).
         for k, r0, r1, al in [("", HAND_START * R, HOUR_HAND_END * R, f"({near}) ? 0 : 255"),
                               ("_in", HAND_START * R, NOON_BREAK_IN - cap, f"({near}) ? 255 : 0"),
-                              ("_out", NOON_BREAK_OUT + cap, TICK_MINOR_R * R - cap, f"({near}) ? 255 : 0")]:
-            parts.append(full_part_draw(f"hand_hour{k}{sfx}", radial_line(r0, r1, pal["hand"], HOUR_HAND_W, cap="ROUND"),
-                                        angle_expr=hour, alpha_expr=al))
-        sweep = (f'<Arc centerX="{f(C)}" centerY="{f(C)}" width="{f(2 * MINUTE_ARC_R)}" height="{f(2 * MINUTE_ARC_R)}" '
-                 f'startAngle="0" endAngle="1"><Transform target="endAngle" value="{a(minute)}" />'
-                 f'<Stroke color="{pal["moon"]}" thickness="{f(MOON_RING_W)}" cap="BUTT" /></Arc>')
-        # At :00 the arc would run 0..0, which draws a full circle: hide it then.
-        parts.append(full_part_draw(f"minute_sweep{sfx}", sweep, alpha_expr=f"({minute}) < 1 ? 0 : 255"))
+                              ("_out", NOON_BREAK_OUT + cap, HAND_OUT_END * R - cap, f"({near}) ? 255 : 0")]:
+            if r1 > r0:   # near 12 a big date can leave no room for a piece
+                parts.append(full_part_draw(f"hand_hour_edge{k}{sfx}", radial_line(r0, r1, "#000000",
+                             HOUR_HAND_W + 2 * HAND_OUTLINE, cap="ROUND"), angle_expr=hour, alpha_expr=al))
+                parts.append(full_part_draw(f"hand_hour{k}{sfx}", radial_line(r0, r1, pal["hand"], HOUR_HAND_W, cap="ROUND"),
+                                            angle_expr=hour, alpha_expr=al))
+        # Minute hand over the hour hand: same length and color, thin, with a black outline (a wider black line under
+        # it) so it reads where the two cross; breaks around the date near :00 like the hour hand near 12.
+        mcap = MINUTE_HAND_W / 2 + HAND_OUTLINE
+        for k, r0, r1, al in [("", HAND_START * R, HOUR_HAND_END * R, f"({near_m}) ? 0 : 255"),
+                              ("_in", HAND_START * R, NOON_BREAK_IN - mcap, f"({near_m}) ? 255 : 0"),
+                              ("_out", NOON_BREAK_OUT + mcap, HAND_OUT_END * R - mcap, f"({near_m}) ? 255 : 0")]:
+            if r1 > r0:
+                parts.append(full_part_draw(f"hand_min_edge{k}{sfx}", radial_line(r0, r1, "#000000",
+                             MINUTE_HAND_W + 2 * HAND_OUTLINE, cap="ROUND"), angle_expr=minute, alpha_expr=al))
+                parts.append(full_part_draw(f"hand_min{k}{sfx}", radial_line(r0, r1, pal["hand"], MINUTE_HAND_W, cap="ROUND"),
+                                            angle_expr=minute, alpha_expr=al))
         return "\n".join(parts)
-    return ("    <!-- Hands: hour hand, minute sweep. -->\n"
+    return ("    <!-- Hour and minute hands. -->\n"
             + group(f"hands_{p.name}_on", make(p.on, ""), variant=ambient(0)) + "\n"
             + group(f"hands_{p.name}_amb", make(p.amb, "_a"), alpha=0, variant=ambient(255)))
 
@@ -633,10 +691,11 @@ def date_text(p):
 
 
 def no_data_badge(p):
-    """Only while the companion hasn't delivered (no location yet, slots empty, or placeholder data)."""
+    """Only while the companion hasn't delivered (no location yet, slots empty, or placeholder data). Keyed on the
+    moon age, which the companion always sends (the transit is absent on days the moon never rises)."""
     return ("    <!-- NO DATA. -->\n"
             + text_part("no_data", C - 60, C + 0.88 * R - 8, 120, 16, 11, p.on["nodata"], '"NO DATA"',
-                        alpha_expr=f'({ref("moonTransit")} < -500) ? 255 : 0', font=FONT_REGULAR))
+                        alpha_expr=f'({ref("moonAge")} < 0) ? 255 : 0', font=FONT_REGULAR))
 
 
 # The face editor previews each palette option at PREVIEW_TIME; at 07:40 Auto would look exactly like Day, so the
@@ -675,8 +734,8 @@ def palette_layers(segments):
 def watchface_xml():
     body = "\n\n".join([
         data_block(),
-        palette_layers([("sky", [sky_fills, ticks, noon_line, whiskers, season_marker, pi_day]),
-                        ("hands", [hands]),
+        palette_layers([("sky", [sky_fills, ticks, twilight_lines, noon_line, whiskers]),
+                        ("hands", [sun_ring, hands, season_marker, pi_day]),   # eggs over the hand (owner 2026-12-06)
                         ("ring", [center_disc, moon_ring, tide_marks, sun_labels]),
                         ("moon", [moon_marker]),
                         ("text", [time_text, date_text, no_data_badge])]),
@@ -763,6 +822,7 @@ object FaceSpec {{
     const val C = {f(C)}f
     const val R = {f(R)}f
     const val DISC = {f(DISC)}f
+    const val TICK_OUT_R = {f(TICK_OUT_R)}f
     const val TICK_MINOR_R = {f(TICK_MINOR_R)}f
     const val TICK_MAJOR_R = {f(TICK_MAJOR_R)}f
     const val WHITE = {col(WHITE)}
@@ -771,11 +831,10 @@ object FaceSpec {{
 {pal("NIGHT", NIGHT)}{pal("DAY", DAY)}    const val LABEL_SIZE = {f(LABEL_SIZE)}f
     /** Time labels sit inside the disc, centered at this radius on their line's axis. */
     const val LABEL_R = {f(LABEL_R)}f
-    /** Pi Day (03.14) easter egg: pi in place of the PI_TICK tick, amber line at PI_LINE_HOURS. */
-    const val PI_TICK = {PI_TICK}
+    /** Pi Day (03.14) easter egg: amber line at PI_LINE_HOURS, capped by pi. */
     const val PI_LINE_HOURS = {f(PI_LINE_HOURS)}f
     const val PI_SIZE = {f(PI_SIZE)}f
-    /** Easter-egg symbols sit at EGG_R (x R) in place of an hour tick; their amber line ends at EGG_LINE_R. */
+    /** Easter-egg symbols sit at EGG_R (x R, the date's radius); their amber line ends at EGG_LINE_R. */
     const val EGG_R = {f(EGG_R)}f
     const val EGG_LINE_R = {f(EGG_LINE_R)}f
     const val SEASON_SIZE = {f(SEASON_SIZE)}f
@@ -795,6 +854,14 @@ object FaceSpec {{
     const val NOON_BREAK_OUT = {f(NOON_BREAK_OUT)}f
     const val NOON_BREAK_DEG = {f(NOON_BREAK_DEG)}f
     const val NOON_W = {f(NOON_W)}f
+    /** The sun's rim arc (sunrise to sunset); sunrise/sunset lines; twilight edges (all black cuts but the ring). */
+    const val SUN_RING_W = {f(SUN_RING_W)}f
+    const val SUN_RING_R = {f(SUN_RING_R)}f
+    const val SUN_LINE_W = {f(SUN_LINE_W)}f
+    const val TWIL_W = {f(TWIL_W)}f
+    /** The sun ring through civil and nautical twilight: the sun color at these brightness levels. */
+    const val CIVIL_RING_LEVEL = {f(CIVIL_RING_LEVEL)}f
+    const val NAUT_RING_LEVEL = {f(NAUT_RING_LEVEL)}f
 }}
 """
 

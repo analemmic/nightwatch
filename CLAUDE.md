@@ -10,6 +10,7 @@ The face is feature-complete; new detail goes in the day table.
   Never edit generated files. Smoke test: `python3 face/tools/test_gen_face.py`.
 - `astro/`: companion app (`com.analemmic.nightwatch.astro`).
   - `Astro.kt` sky snapshot; `Tides.kt` harmonic tides (TICON-4: `tools/build_tides.py` -> `res/raw/tide_stations.bin`,
+    coordinates + a US flag per gauge, no names;
     then rebuild datums: `NW_BUILD_DATUMS=1 ./gradlew :astro:testDebugUnitTest --tests '*BuildTideDatums*'`, ~3 min;
     TideDatumsTest fails if stale); `Seasons.kt`.
   - `Sources.kt` 7 complication sources + snapshot cache; `SlotCodec.kt` wire format.
@@ -50,15 +51,18 @@ Angles are clock positions: local time T sits at 15 * (T - 12) degrees, noon at 
   data = night). Ambient = same palette pre-dimmed, never alpha. Each element is built per palette in two masked
   groups; the editor's Auto preview (frozen clock at PREVIEW_TIME) shows night left, day right.
 - Center tap launches activity alias ScrubberAuto/Day/Night: that's how the scrubber learns the setting.
-- Sky fills (interactive only), sunrise/sunset lines with HHMM labels inside the disc, solar noon as a black line
-  over the fill (interactive only) broken around the curved date at 12, 24 ticks, center disc with HH over MM, moon
-  arc with phase sprite at transit, tide dots, a long 24-hour hour hand, and the minutes as a hairline sweep from 12
-  along the rim styled like the moon arc (hidden at :00).
+- Interactive: sky fills cut by black lines (sunrise/sunset bold, solar noon medium and broken around the curved
+  date at 12 (between the moon and sun arcs), twilight edges hairline), HHMM sunrise/sunset labels inside the disc. Always: the sun arc on the rim
+  (sunrise to sunset, 4 px, twice the moon's; then civil and nautical twilight at 65% and 30% brightness, cut by the
+  sunrise/sunset and civil/nautical lines), 24 ticks, center disc with HH over MM, moon arc with phase sprite at
+  transit (red at night; none on a day the moon never rises), tide dots, a long 24-hour hour hand and a thin
+  full-length minute hand over it (both outlined in black). Ambient: no fills or lines; a short dash in each sunrise/sunset
+  label's place.
 - Fonts: JetBrains Mono Thin; ExtraLight for time labels and the date; Regular for NO DATA; a 4-glyph Noto Sans
   Symbols subset (`noto_sans_symbols_seasons.ttf`, OFL) for the equinox/solstice signs (the system shows them as emoji).
 - Easter eggs (never mention them publicly), interactive only, no time labels: an amber line at the exact moment,
-  capped on the rim (EGG_R) by an amber symbol; the nearest hour tick is removed. Equinoxes/solstices: the astronomical
-  sign by local month (♈ ♋ ♎ ♑). Pi Day (03.14, MM.DD date order only): π, line at 01:59, 02:00 tick removed. The day
+  capped by an amber symbol at the date's radius (EGG_R), drawn over the hour hand. Equinoxes/solstices: the astronomical
+  sign by local month (♈ ♋ ♎ ♑). Pi Day (03.14, MM.DD date order only): π, line at 01:59. The day
   browser and the day table show the same symbols. Previews: `NW_FORCE_PI_DAY=1` or `NW_FORCE_SEASON_MONTH=3|6|9|12`
   before `python3 face/tools/gen_face.py` (test builds only; regenerate without them before committing), plus a
   simulated event day for the season line.
@@ -71,6 +75,8 @@ Angles are clock positions: local time T sits at 15 * (T - 12) degrees, noon at 
   tap -> day table; swipe right exits; finishes when stopped.
 - Day table: events in time order (emoji | HH:MM | label); tides as "Hi tide +11.7′" / "Lo tide −0.6m" above chart
   datum (`TideDatums.kt`); feet for US-unit locales. Night: red color filter, except the easter-egg rows (amber day and night, the face's symbols). Tap closes; last row opens setup.
+- Table and setup (`ChildActivity`): leaving the app from them (crown, timeout) closes the whole app, so the face's
+  center tap always opens the scrubber on today; closing them (tap, swipe, Done) returns to the screen below.
 
 ## Ops (Mac, watch on Wi-Fi debugging; run gradle/adb via `zsh -lc` for ANDROID_HOME/JAVA_HOME)
 - Build: `python3 face/tools/gen_face.py && ./gradlew :face:assembleDebug :astro:assembleDebug`; `adb install -r`
@@ -81,6 +87,10 @@ Angles are clock positions: local time T sits at 15 * (T - 12) degrees, noon at 
 - Simulation (debug builds): `adb shell am broadcast -n com.analemmic.nightwatch.astro/.RefreshReceiver --es lat ..
   --es lon .. [--es at '2026-12-21T13:00+01:00[Europe/Oslo]']`; undo with `--ez clear true`. Change the watch's time
   zone with `adb shell service call alarm 3 s16 <Zone>`; restore it and clear the simulation afterwards.
+- Screenshots at a chosen local hour (no root, so the clock can't be set): set the watch zone to one whose local time
+  is that hour now, then simulate the place with `--es at` = now in that zone's clock but the place's offset and zone
+  (e.g. St. John's afternoon from `Europe/Athens` around 12:00 UTC). Send the simulation twice ~30 s apart: the zone
+  change's own refresh can land after the first one.
 - Logs: `adb logcat | grep -E "NightwatchAstro|DWF"`. Screenshot: `adb exec-out screencap -p > shot.png`. Use
   KEYCODE_BACK (HOME toggles the launcher). Buzz the owner: `adb shell cmd vibrator_manager synced oneshot 300`.
 - Git: repo config commits as Analemmic with the GitHub noreply address. Two public branches: `dev` (the default:
@@ -104,7 +114,7 @@ Angles are clock positions: local time T sits at 15 * (T - 12) degrees, noon at 
 - Each release: bump `versionCode`/`versionName` of the changed app; `python3 face/tools/gen_face.py`; both test
   suites; `./gradlew :face:bundleRelease :astro:bundleRelease` (upload key `../nightwatch-upload.jks` + git-ignored
   `keystore.properties`; never in git); check the bundles for the real name (`unzip -p X.aab | strings | grep -iE
-  "$REAL_NAME"`, REAL_NAME set only in the shell; the tide gauge "Wolfe Tone Bridge" is a place name); refresh the
+  "$REAL_NAME"`, REAL_NAME set only in the shell; the tide database carries no gauge names); refresh the
   screenshots; notes in `play/listing.md` (500 characters max, no easter eggs); `python3 play/publish.py release
   face|astro --bundle .. --name '2 (1.1.0)' --notes .. [--screenshots play/screenshots --glob 'face-*.png']` (a dry
   run Google validates), then again with `--commit` (sends for review); push `dev`, fast-forward `main` to it, and tag

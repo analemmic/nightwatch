@@ -1,7 +1,6 @@
 package com.analemmic.nightwatch.astro
 
 import android.Manifest
-import android.app.Activity
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Color
@@ -34,7 +33,7 @@ import kotlinx.coroutines.launch
  * leaving is always finish(): "Not now" / "Continue" (first run) and "Done" (from the table) return to the opener.
  * "Location settings" opens the system page for this app, where access can be raised, lowered, or revoked.
  */
-class SetupActivity : Activity() {
+class SetupActivity : ChildActivity() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private lateinit var column: LinearLayout
     private lateinit var scroll: ScrollView
@@ -118,11 +117,13 @@ class SetupActivity : Activity() {
 
         when {
             !hasForeground() -> button(getString(R.string.setup_allow)) {
+                expectAway()
                 requestPermissions(arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION), REQ_FOREGROUND)
             }
             // Android 11+: background location can't be granted from a dialog; this opens the app's location
             // permission page, where the user picks "Allow all the time".
             !hasBackground() -> button(getString(R.string.setup_allow_always)) {
+                expectAway()
                 requestPermissions(arrayOf(Manifest.permission.ACCESS_BACKGROUND_LOCATION), REQ_BACKGROUND)
             }
         }
@@ -152,8 +153,8 @@ class SetupActivity : Activity() {
         val perms = Intent("android.intent.action.MANAGE_APP_PERMISSIONS")
             .putExtra("android.intent.extra.PACKAGE_NAME", packageName)
         val info = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, pkg)
-        try { startActivity(info) } catch (_: Exception) {
-            try { startActivity(perms) } catch (_: Exception) { }
+        try { openOwn(info) } catch (_: Exception) {
+            try { openOwn(perms) } catch (_: Exception) { }
         }
     }
 

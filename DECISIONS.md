@@ -37,14 +37,22 @@ Goals, values, and constraints, so changes don't undo something on purpose. The 
   non-negotiable on the interactive face. Re-test after system updates: notes/ambient-offload.md.
 
 ## Design rules
-- **Lines only for sunrise and sunset.** Twilight shows as fills; exact times are in the day table.
+- **The sun is an arc on the rim, the moon an arc on the disc**, each from rise to set (2026-12-06). The sun's is
+  twice as thick, so the two read apart at night in one red, and it continues through civil and nautical twilight at
+  the same width, dimmer each step (brightness, not width or dots: distinct beats visible). Ambient keeps both arcs, so
+  twilight shows there too.
+- **Sunrise and sunset are bold black cuts; twilight edges are hairline cuts.** Twilight shows as fills, the cuts
+  separate them; solar noon's line sits between in weight. All black, so no lit lines; none in ambient, where a short
+  dash in each time's place marks sunrise and sunset. Exact times are in the day table.
 - **Times sit inside the disc** at the root of their line, on black, so the sky stays clean.
 - **The date curves along the rim at 12.** The bottom belongs to the system's media and notification icons.
 - **Solar noon is a thin black cut through the sky fill** to the edge, interactive only: it anchors the dial's
   symmetry without adding a lit line, and breaks around the date.
-- **Few lines, for glanceability.** One long, bold 24-hour hand; the minutes are a hairline sweep from 12 along the
-  rim in the moon ring's style (a minute hand or a rim ball competed with the ticks).
-- **The moon is a thin arc while it's up**, with its phase drawn at the transit. **Tides are dots**: high outside the
+- **Few lines, for glanceability.** One long, bold 24-hour hand, and a thin (3 px) full-length minute hand over it,
+  both outlined in black (2026-12-06: once the sun ring and black cuts cleared the dial; a short minute hand, a rim ball, and a
+  minute sweep came and went before). Both break around the date, which sits between the moon and sun arcs.
+- **The moon is a thin arc while it's up**, with its phase drawn at the transit; no phase on a day it never rises
+  (high latitudes), on the face and in the day table alike. **Tides are dots**: high outside the
   moon ring, low inside.
 - **Ticks turn black inside the lit sky** so they don't vanish against the fills.
 - **Date order follows the user's preference**, not a locale list.

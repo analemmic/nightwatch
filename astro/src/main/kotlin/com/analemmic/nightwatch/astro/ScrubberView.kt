@@ -127,10 +127,12 @@ class ScrubberView(context: Context) : View(context) {
         snapshot?.let { s ->
             skyFills(canvas, s)
             ticks(canvas, s)
+            twilightLines(canvas, s)
             noonLine(canvas, s)
             whiskers(canvas, s)
             season(canvas, s)
             piDay(canvas)
+            sunRing(canvas, s)
         } ?: ticks(canvas, null)
         centerDisc(canvas)
         snapshot?.let { s ->
@@ -158,8 +160,8 @@ class ScrubberView(context: Context) : View(context) {
 
     private fun skyFills(canvas: Canvas, s: Snapshot) {
         val rIn = FaceSpec.DISC * RF
-        val rm = (rIn + RF) / 2
-        stroke.strokeWidth = RF - rIn; stroke.strokeCap = Paint.Cap.BUTT
+        val rm = (rIn + FaceSpec.TICK_OUT_R) / 2 // to the sun ring's outer edge, like the face
+        stroke.strokeWidth = FaceSpec.TICK_OUT_R - rIn; stroke.strokeCap = Paint.Cap.BUTT
         listOf(s.astro, s.nautical, s.civil, s.sun).forEachIndexed { i, b ->
             if (!present(b.start) || !present(b.end)) return@forEachIndexed
             stroke.color = p.fills[i]
@@ -170,28 +172,26 @@ class ScrubberView(context: Context) : View(context) {
     private fun ticks(canvas: Canvas, s: Snapshot?) {
         val n = s?.nautical
         for (i in 0 until 24) {
-            if (i == (FaceSpec.PI_TICK + 12) % 24 && isPiDay()) continue // tick i sits at hour 12 + i; piDay draws a pi here
-            if (s != null && i == seasonTick(s)) continue // season draws the equinox/solstice sign here
             val t = 15f * i
             val inside = n != null && present(n.start) && present(n.end) &&
                 (((t - n.start) % 360f + 360f) % 360f) <= n.end - n.start
             val major = i % 6 == 0
             val color = if (inside) Color.BLACK else if (major) p.tickMajor else p.tickMinor
-            if (major) radial(canvas, t, RF, FaceSpec.TICK_MAJOR_R * RF, color, 7f) else radial(canvas, t, RF, FaceSpec.TICK_MINOR_R * RF, color, 4f)
+            if (major) radial(canvas, t, FaceSpec.TICK_OUT_R, FaceSpec.TICK_MAJOR_R * RF, color, 7f) else radial(canvas, t, FaceSpec.TICK_OUT_R, FaceSpec.TICK_MINOR_R * RF, color, 4f)
         }
     }
 
     /** March 14, only where dates read MM.DD (as 14.03 it isn't pi). */
     private fun isPiDay() = usOrder && date.monthValue == 3 && date.dayOfMonth == 14
 
-    /** Pi Day (03.14, gen_face pi_day): a tiny amber pi in place of the 02:00 tick, an amber line at 01:59. */
+    /** Pi Day (03.14, gen_face pi_day): an amber line at 01:59 capped by a tiny amber pi. */
     private fun piDay(canvas: Canvas) {
         if (!isPiDay()) return
         radial(canvas, 15f * (FaceSpec.PI_LINE_HOURS - 12f), 0f, FaceSpec.EGG_LINE_R * RF, FaceSpec.AMBER, 3f)
         rimSymbol(canvas, 15f * (FaceSpec.PI_LINE_HOURS - 12f), "\u03c0", FaceSpec.PI_SIZE, labelText) // caps the line
     }
 
-    /** An easter-egg symbol, upright, on the rim at [angle], capping its amber line (gen_face EGG_R). */
+    /** An easter-egg symbol, upright, at the date's radius at [angle], capping its amber line (gen_face EGG_R). */
     private fun rimSymbol(canvas: Canvas, angle: Float, glyph: String, size: Float, paint: Paint) {
         val th = Math.toRadians(angle.toDouble())
         val r = FaceSpec.EGG_R * RF
@@ -209,22 +209,45 @@ class ScrubberView(context: Context) : View(context) {
         }
     }
 
-    /** Sunrise and sunset lines only (twilights show as fills): center (under the disc) to the dial's edge. */
+    /** Sunrise and sunset: bold black cuts, center (under the disc) to the dial's edge (gen_face whiskers). */
     private fun whiskers(canvas: Canvas, s: Snapshot) {
-        for (a in listOfNotNull(sunSet(s), sunRise(s))) radial(canvas, a, 0f, RF, p.whiskers[0], 3f)
+        for (a in listOfNotNull(sunSet(s), sunRise(s))) radial(canvas, a, 0f, RF, Color.BLACK, FaceSpec.SUN_LINE_W)
     }
+
+    /** Hairline black cuts at each real twilight edge, disc to edge (gen_face twilight_lines). */
+    private fun twilightLines(canvas: Canvas, s: Snapshot) {
+        for (b in listOf(s.astro, s.nautical, s.civil)) {
+            if (present(b.start) && b.startReal) radial(canvas, b.start, FaceSpec.DISC * RF, RF, Color.BLACK, FaceSpec.TWIL_W)
+            if (present(b.end) && b.endReal) radial(canvas, b.end, FaceSpec.DISC * RF, RF, Color.BLACK, FaceSpec.TWIL_W)
+        }
+    }
+
+    /** The sun on the rim (gen_face sun_ring): sunrise to sunset in the sun color, continuing through civil and
+     *  nautical twilight at the same width, dimmer each step; black cuts at sunrise/sunset and the civil seams. */
+    private fun sunRing(canvas: Canvas, s: Snapshot) {
+        stroke.strokeWidth = FaceSpec.SUN_RING_W; stroke.strokeCap = Paint.Cap.BUTT
+        for ((b, level) in listOf(s.nautical to FaceSpec.NAUT_RING_LEVEL, s.civil to FaceSpec.CIVIL_RING_LEVEL, s.sun to 1f)) {
+            if (!present(b.start) || !present(b.end)) continue
+            stroke.color = dim(p.whiskers[0], level)
+            canvas.drawArc(arcRect(FaceSpec.SUN_RING_R), b.start - 90f, b.end - b.start, false, stroke)
+        }
+        val r0 = FaceSpec.SUN_RING_R - FaceSpec.SUN_RING_W / 2 - 1
+        for (a in listOfNotNull(sunRise(s), sunSet(s))) radial(canvas, a, r0, RF, Color.BLACK, FaceSpec.SUN_LINE_W)
+        val c = s.civil
+        if (present(c.start) && c.startReal) radial(canvas, c.start, r0, RF, Color.BLACK, FaceSpec.TWIL_W)
+        if (present(c.end) && c.endReal) radial(canvas, c.end, r0, RF, Color.BLACK, FaceSpec.TWIL_W)
+    }
+
+    /** Opaque [color] at [level] brightness (gen_face dim). */
+    private fun dim(color: Int, level: Float): Int = Color.rgb(
+        (Color.red(color) * level).roundToInt(), (Color.green(color) * level).roundToInt(), (Color.blue(color) * level).roundToInt())
 
     private fun wrap180(x: Float) = (((x % 360f) + 540f) % 360f) - 180f
 
     private fun sunRise(s: Snapshot) = s.sun.start.takeIf { present(it) && s.sun.startReal }
     private fun sunSet(s: Snapshot) = s.sun.end.takeIf { present(it) && s.sun.endReal }
 
-    /** Index (0-23, tick i at 15 i degrees) of the hour tick nearest today's equinox/solstice, or -1 (gen_face season_tick). */
-    private fun seasonTick(s: Snapshot): Int =
-        if (present(s.season)) ((Math.round(s.season / 15f) % 24) + 24) % 24 else -1
-
-    /** Equinox/solstice (gen_face season_marker): amber line at the moment, capped by the event's sign; the nearest
-     *  tick is skipped in [ticks]. */
+    /** Equinox/solstice (gen_face season_marker): amber line at the moment, capped by the event's sign. */
     private fun season(canvas: Canvas, s: Snapshot) {
         if (!present(s.season)) return
         radial(canvas, s.season, 0f, FaceSpec.EGG_LINE_R * RF, FaceSpec.AMBER, 3f)

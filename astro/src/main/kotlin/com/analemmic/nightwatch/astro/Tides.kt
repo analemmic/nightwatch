@@ -49,9 +49,12 @@ object Tides {
         Con("2MS6", "673 555", 0.0, "M2^2"), Con("M8", "855 555", 0.0, "M2^4"),
     )
 
-    /** [datumCm]: chart datum depth below mean sea level (TideDatums), 0 if unknown. */
-    class Station(val lat: Double, val lon: Double, val name: String, val amp: FloatArray, val phase: FloatArray,
-                  val datumCm: Float = 0f)
+    /** [us]: a US gauge (MLLW datum, as NOAA). [datumCm]: chart datum depth below mean sea level (TideDatums), 0 if
+     *  unknown. No names (owner 2026-12-06: they never show; the database is ~18% smaller without them). */
+    class Station(val lat: Double, val lon: Double, val us: Boolean, val amp: FloatArray, val phase: FloatArray,
+                  val datumCm: Float = 0f) {
+        override fun toString() = "%.4f,%.4f".format(java.util.Locale.ROOT, lat, lon)
+    }
 
     /** A day's extremes: minutes after local midnight, and whether the first one is a high. */
     data class Day(val minutes: List<Int>, val firstHigh: Boolean)
@@ -60,20 +63,20 @@ object Tides {
 
     fun parse(input: InputStream): List<Station> = DataInputStream(input.buffered()).use { s ->
         val magic = ByteArray(4).also { s.readFully(it) }
-        require(String(magic) == "NWT1") { "bad tide db" }
+        require(String(magic) == "NWT2") { "bad tide db" }
         val names = List(s.readUnsignedShort()) { s.readUTF() }
         require(names == CONS.map { it.name }) { "tide db constituents don't match Tides.CONS" }
         List(s.readUnsignedShort()) {
             val lat = s.readFloat().toDouble()
             val lon = s.readFloat().toDouble()
-            val name = s.readUTF()
+            val us = s.readUnsignedByte() and 1 == 1
             val amp = FloatArray(names.size)
             val pha = FloatArray(names.size)
             for (i in names.indices) {
                 amp[i] = s.readUnsignedShort() / 10f   // mm -> cm
                 pha[i] = s.readUnsignedShort() / 10f   // decidegrees -> degrees
             }
-            Station(lat, lon, name, amp, pha)
+            Station(lat, lon, us, amp, pha)
         }
     }
 

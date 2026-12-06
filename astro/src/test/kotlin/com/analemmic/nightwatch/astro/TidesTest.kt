@@ -75,7 +75,7 @@ class TidesTest {
                     ?.filter { it.first < 1439 }.orEmpty()
                 val slow = events(Tides.dayEveryMinute(st, day))
                 val fast = events(Tides.day(st, day))
-                val what = "${st.name} ${day.toLocalDate()}: $slow vs $fast"
+                val what = "$st ${day.toLocalDate()}: $slow vs $fast"
                 assertEquals(what, slow.size, fast.size)
                 slow.zip(fast).forEach { (a, b) -> assertTrue(what, a.second == b.second && abs(a.first - b.first) <= 1) }
                 days++
