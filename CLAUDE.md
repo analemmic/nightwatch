@@ -108,7 +108,8 @@ Angles are clock positions: local time T sits at 15 * (T - 12) degrees, noon at 
   touches both apps (face + day browser/table) needs BOTH APKs reinstalled before the screenshots.
 
 ## Releasing (Google Play: personal account "Analemmic", free, Wear OS-only tracks)
-- Status (2026-12-04): closed test live with face 2 (1.1.0) and companion 3 (1.2.0). Next: 12+ testers opted in for
+- Status (2026-12-06): face 3 (1.2.0) and companion 4 (1.3.0) sent to the closed tests for review (`play-closed-4`;
+  the sun-ring redesign). Console still to do: the face's new full description, icon, and both feature graphics. Next: 12+ testers opted in for
   14 days in a row (https://analemmic.com/nightwatch/#get-it; group nightwatch-dev-testers@googlegroups.com, owner
   approves joins), then apply for production access in the Console, promote both, and cross-link the listings.
 - Each release: bump `versionCode`/`versionName` of the changed app; `python3 face/tools/gen_face.py`; both test
