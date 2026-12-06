@@ -222,13 +222,25 @@ class ScrubberView(context: Context) : View(context) {
         }
     }
 
-    /** The sun's arc on the rim, sunrise clockwise to sunset, in the sunrise/sunset color (gen_face sun_ring). */
+    /** The sun on the rim (gen_face sun_ring): sunrise to sunset in the sun color, continuing through civil and
+     *  nautical twilight at the same width, dimmer each step; black cuts at sunrise/sunset and the civil seams. */
     private fun sunRing(canvas: Canvas, s: Snapshot) {
-        val b = s.sun
-        if (!present(b.start) || !present(b.end)) return
-        stroke.color = p.whiskers[0]; stroke.strokeWidth = FaceSpec.SUN_RING_W; stroke.strokeCap = Paint.Cap.BUTT
-        canvas.drawArc(arcRect(FaceSpec.SUN_RING_R), b.start - 90f, b.end - b.start, false, stroke)
+        stroke.strokeWidth = FaceSpec.SUN_RING_W; stroke.strokeCap = Paint.Cap.BUTT
+        for ((b, level) in listOf(s.nautical to FaceSpec.NAUT_RING_LEVEL, s.civil to FaceSpec.CIVIL_RING_LEVEL, s.sun to 1f)) {
+            if (!present(b.start) || !present(b.end)) continue
+            stroke.color = dim(p.whiskers[0], level)
+            canvas.drawArc(arcRect(FaceSpec.SUN_RING_R), b.start - 90f, b.end - b.start, false, stroke)
+        }
+        val r0 = FaceSpec.SUN_RING_R - FaceSpec.SUN_RING_W / 2 - 1
+        for (a in listOfNotNull(sunRise(s), sunSet(s))) radial(canvas, a, r0, RF, Color.BLACK, FaceSpec.SUN_LINE_W)
+        val c = s.civil
+        if (present(c.start) && c.startReal) radial(canvas, c.start, r0, RF, Color.BLACK, FaceSpec.TWIL_W)
+        if (present(c.end) && c.endReal) radial(canvas, c.end, r0, RF, Color.BLACK, FaceSpec.TWIL_W)
     }
+
+    /** Opaque [color] at [level] brightness (gen_face dim). */
+    private fun dim(color: Int, level: Float): Int = Color.rgb(
+        (Color.red(color) * level).roundToInt(), (Color.green(color) * level).roundToInt(), (Color.blue(color) * level).roundToInt())
 
     private fun wrap180(x: Float) = (((x % 360f) + 540f) % 360f) - 180f
 

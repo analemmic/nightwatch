@@ -52,7 +52,8 @@ Angles are clock positions: local time T sits at 15 * (T - 12) degrees, noon at 
 - Center tap launches activity alias ScrubberAuto/Day/Night: that's how the scrubber learns the setting.
 - Interactive: sky fills cut by black lines (sunrise/sunset bold, solar noon medium and broken around the curved
   date at 12 (between the moon and sun arcs), twilight edges hairline), HHMM sunrise/sunset labels inside the disc. Always: the sun arc on the rim
-  (sunrise to sunset, 4 px, twice the moon's), 24 ticks, center disc with HH over MM, moon arc with phase sprite at
+  (sunrise to sunset, 4 px, twice the moon's; then civil and nautical twilight at 65% and 30% brightness, cut by the
+  sunrise/sunset and civil/nautical lines), 24 ticks, center disc with HH over MM, moon arc with phase sprite at
   transit (red at night; none on a day the moon never rises), tide dots, a long 24-hour hour hand and a thin
   full-length minute hand over it (both outlined in black). Ambient: no fills or lines; a short dash in each sunrise/sunset
   label's place.

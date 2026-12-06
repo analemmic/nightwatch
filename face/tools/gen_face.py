@@ -37,6 +37,7 @@ SUN_RING_R = R - SUN_RING_W / 2 - 1.5   # on the rim, inside the screen's edge s
 SUN_LINE_W = 5           # sunrise/sunset lines
 TWIL_W = 1.5             # twilight edges
 TICK_OUT_R = SUN_RING_R + SUN_RING_W / 2   # ticks start at the sun ring's outer edge, so none pokes out past it
+CIVIL_RING_LEVEL, NAUT_RING_LEVEL = 0.65, 0.30   # the sun ring through civil / nautical twilight: same width, dimmer
 AMB_SUN_LEVEL = 0.75     # ambient's sunrise/sunset dash in the time label's place: the sun color, dimmed...
 AMB_DASH = 43            # ...as long as the 4-digit label
 FONT = "jetbrains_mono_thin"      # weight-100 instance of JetBrains Mono (OFL): every text on the face
@@ -429,24 +430,34 @@ def twilight_lines(p):
 
 
 def sun_ring(p):
-    """An arc on the rim from sunrise clockwise to sunset, like the moon's arc on the disc (owner 2026-12-05: replaces
-    the minute sweep): amber by day, red at night (same red as the moon; SUN_RING_W tells them apart); ambient too.
-    A polar day (both edges at the noon window's ends) draws the full ring; a polar night hides it."""
-    def make(color, sfx):
-        rise, set_ = ref("sunRise"), ref("sunSet")
-        end = f"{set_} + (({set_} < {rise}) ? 360 : 0)"
-        return (f'    <PartDraw x="0" y="0" width="{W}" height="{W}" name="sun_arc{sfx}">\n'
-                f'      <Transform target="alpha" value="{a(visible(["sunRise", "sunSet"]))}" />\n'
+    """The sun on the rim (owner 2026-12-05: replaces the minute sweep), like the moon's arc on the disc: sunrise
+    clockwise to sunset in the sun color (amber by day, red at night; SUN_RING_W, twice the moon's), continuing through
+    civil and nautical twilight at the same width, dimmer each step (owner 2026-12-06: CIVIL/NAUT_RING_LEVEL), so
+    twilight shows in ambient too. Black cuts at sunrise/sunset (SUN_LINE_W) and at the civil/nautical seams (TWIL_W)
+    run through it in both modes. A polar day draws the full ring; with no twilight at all, nothing."""
+    def arc(name, dawn, dusk, color):
+        end = f"{ref(dusk)} + (({ref(dusk)} < {ref(dawn)}) ? 360 : 0)"
+        return (f'    <PartDraw x="0" y="0" width="{W}" height="{W}" name="{name}">\n'
+                f'      <Transform target="alpha" value="{a(visible([dawn, dusk]))}" />\n'
                 f'      <Arc centerX="{f(C)}" centerY="{f(C)}" width="{f(2 * SUN_RING_R)}" height="{f(2 * SUN_RING_R)}" '
                 f'startAngle="0" endAngle="1">\n'
-                f'        <Transform target="startAngle" value="{a(rise)}" />\n'
+                f'        <Transform target="startAngle" value="{a(ref(dawn))}" />\n'
                 f'        <Transform target="endAngle" value="{a(end)}" />\n'
                 f'        <Stroke color="{color}" thickness="{f(SUN_RING_W)}" cap="BUTT" />\n'
-                f'      </Arc>\n'
-                f'    </PartDraw>')
-    on, amb = p.on["whisk"][0], p.amb["whisk"][0]
-    return ("    <!-- Sun arc. -->\n" + group(f"sunring_{p.name}_on", make(on, ""), variant=ambient(0)) + "\n"
-            + group(f"sunring_{p.name}_amb", make(amb, "_a"), alpha=0, variant=ambient(255)))
+                f'      </Arc>\n    </PartDraw>')
+
+    def make(color, sfx):   # nested bands, widest first, so each brighter one covers the dimmer one beneath
+        return "\n".join([arc(f"ring_naut{sfx}", "sunNauticalDawn", "sunNauticalDusk", dim(color, NAUT_RING_LEVEL)),
+                          arc(f"ring_civil{sfx}", "sunCivilDawn", "sunCivilDusk", dim(color, CIVIL_RING_LEVEL)),
+                          arc(f"sun_arc{sfx}", "sunRise", "sunSet", color)])
+    cuts = "\n".join(full_part_draw(f"ringcut_{k}", radial_line(SUN_RING_R - SUN_RING_W / 2 - 1, R, "#000000", w),
+                                    angle_expr=ref(k), alpha_expr=shown([k]))
+                     for k, w in [("sunRise", SUN_LINE_W), ("sunSet", SUN_LINE_W),
+                                  ("sunCivilDawn", TWIL_W), ("sunCivilDusk", TWIL_W)])
+    return ("    <!-- Sun ring: day, civil, nautical; cuts through it. -->\n"
+            + group(f"sunring_{p.name}_on", make(p.on["whisk"][0], ""), variant=ambient(0)) + "\n"
+            + group(f"sunring_{p.name}_amb", make(p.amb["whisk"][0], "_a"), alpha=0, variant=ambient(255)) + "\n"
+            + cuts)
 
 
 def time_label(p, name, theta, color, alpha_expr):
@@ -848,6 +859,9 @@ object FaceSpec {{
     const val SUN_RING_R = {f(SUN_RING_R)}f
     const val SUN_LINE_W = {f(SUN_LINE_W)}f
     const val TWIL_W = {f(TWIL_W)}f
+    /** The sun ring through civil and nautical twilight: the sun color at these brightness levels. */
+    const val CIVIL_RING_LEVEL = {f(CIVIL_RING_LEVEL)}f
+    const val NAUT_RING_LEVEL = {f(NAUT_RING_LEVEL)}f
 }}
 """
 

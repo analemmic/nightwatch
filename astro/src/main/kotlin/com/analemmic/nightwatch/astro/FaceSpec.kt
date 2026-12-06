@@ -79,4 +79,7 @@ object FaceSpec {
     const val SUN_RING_R = 221.5f
     const val SUN_LINE_W = 5f
     const val TWIL_W = 1.5f
+    /** The sun ring through civil and nautical twilight: the sun color at these brightness levels. */
+    const val CIVIL_RING_LEVEL = 0.65f
+    const val NAUT_RING_LEVEL = 0.3f
 }

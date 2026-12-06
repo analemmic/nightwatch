@@ -477,9 +477,25 @@
     </Group>
 
     <!-- hands -->
-    <!-- Sun arc. -->
+    <!-- Sun ring: day, civil, nautical; cuts through it. -->
     <Group name="sunring_night_on" x="0" y="0" width="450" height="450">
       <Variant mode="AMBIENT" target="alpha" value="0" />
+    <PartDraw x="0" y="0" width="450" height="450" name="ring_naut">
+      <Transform target="alpha" value="(([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : 255" />
+      <Arc centerX="225" centerY="225" width="443" height="443" startAngle="0" endAngle="1">
+        <Transform target="startAngle" value="[REFERENCE.sunNauticalDawn]" />
+        <Transform target="endAngle" value="[REFERENCE.sunNauticalDusk] + (([REFERENCE.sunNauticalDusk] &lt; [REFERENCE.sunNauticalDawn]) ? 360 : 0)" />
+        <Stroke color="#3b0805" thickness="4" cap="BUTT" />
+      </Arc>
+    </PartDraw>
+    <PartDraw x="0" y="0" width="450" height="450" name="ring_civil">
+      <Transform target="alpha" value="(([REFERENCE.sunCivilDawn] &lt; -500) || ([REFERENCE.sunCivilDusk] &lt; -500)) ? 0 : 255" />
+      <Arc centerX="225" centerY="225" width="443" height="443" startAngle="0" endAngle="1">
+        <Transform target="startAngle" value="[REFERENCE.sunCivilDawn]" />
+        <Transform target="endAngle" value="[REFERENCE.sunCivilDusk] + (([REFERENCE.sunCivilDusk] &lt; [REFERENCE.sunCivilDawn]) ? 360 : 0)" />
+        <Stroke color="#7f110a" thickness="4" cap="BUTT" />
+      </Arc>
+    </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" name="sun_arc">
       <Transform target="alpha" value="(([REFERENCE.sunRise] &lt; -500) || ([REFERENCE.sunSet] &lt; -500)) ? 0 : 255" />
       <Arc centerX="225" centerY="225" width="443" height="443" startAngle="0" endAngle="1">
@@ -491,6 +507,22 @@
     </Group>
     <Group name="sunring_night_amb" x="0" y="0" width="450" height="450" alpha="0">
       <Variant mode="AMBIENT" target="alpha" value="255" />
+    <PartDraw x="0" y="0" width="450" height="450" name="ring_naut_a">
+      <Transform target="alpha" value="(([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : 255" />
+      <Arc centerX="225" centerY="225" width="443" height="443" startAngle="0" endAngle="1">
+        <Transform target="startAngle" value="[REFERENCE.sunNauticalDawn]" />
+        <Transform target="endAngle" value="[REFERENCE.sunNauticalDusk] + (([REFERENCE.sunNauticalDusk] &lt; [REFERENCE.sunNauticalDawn]) ? 360 : 0)" />
+        <Stroke color="#3b0805" thickness="4" cap="BUTT" />
+      </Arc>
+    </PartDraw>
+    <PartDraw x="0" y="0" width="450" height="450" name="ring_civil_a">
+      <Transform target="alpha" value="(([REFERENCE.sunCivilDawn] &lt; -500) || ([REFERENCE.sunCivilDusk] &lt; -500)) ? 0 : 255" />
+      <Arc centerX="225" centerY="225" width="443" height="443" startAngle="0" endAngle="1">
+        <Transform target="startAngle" value="[REFERENCE.sunCivilDawn]" />
+        <Transform target="endAngle" value="[REFERENCE.sunCivilDusk] + (([REFERENCE.sunCivilDusk] &lt; [REFERENCE.sunCivilDawn]) ? 360 : 0)" />
+        <Stroke color="#7f110a" thickness="4" cap="BUTT" />
+      </Arc>
+    </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" name="sun_arc_a">
       <Transform target="alpha" value="(([REFERENCE.sunRise] &lt; -500) || ([REFERENCE.sunSet] &lt; -500)) ? 0 : 255" />
       <Arc centerX="225" centerY="225" width="443" height="443" startAngle="0" endAngle="1">
@@ -500,6 +532,26 @@
       </Arc>
     </PartDraw>
     </Group>
+    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="ringcut_sunRise" alpha="255">
+      <Transform target="angle" value="[REFERENCE.sunRise]" />
+      <Transform target="alpha" value="(([REFERENCE.sunRise] &lt; -500) || ([REFERENCE.sunRiseReal] &lt; 0.5)) ? 0 : 255" />
+      <Line startX="225" startY="6.5" endX="225" endY="0"><Stroke color="#000000" thickness="5" cap="BUTT" /></Line>
+    </PartDraw>
+    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="ringcut_sunSet" alpha="255">
+      <Transform target="angle" value="[REFERENCE.sunSet]" />
+      <Transform target="alpha" value="(([REFERENCE.sunSet] &lt; -500) || ([REFERENCE.sunSetReal] &lt; 0.5)) ? 0 : 255" />
+      <Line startX="225" startY="6.5" endX="225" endY="0"><Stroke color="#000000" thickness="5" cap="BUTT" /></Line>
+    </PartDraw>
+    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="ringcut_sunCivilDawn" alpha="255">
+      <Transform target="angle" value="[REFERENCE.sunCivilDawn]" />
+      <Transform target="alpha" value="(([REFERENCE.sunCivilDawn] &lt; -500) || ([REFERENCE.sunCivilDawnReal] &lt; 0.5)) ? 0 : 255" />
+      <Line startX="225" startY="6.5" endX="225" endY="0"><Stroke color="#000000" thickness="1.5" cap="BUTT" /></Line>
+    </PartDraw>
+    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="ringcut_sunCivilDusk" alpha="255">
+      <Transform target="angle" value="[REFERENCE.sunCivilDusk]" />
+      <Transform target="alpha" value="(([REFERENCE.sunCivilDusk] &lt; -500) || ([REFERENCE.sunCivilDuskReal] &lt; 0.5)) ? 0 : 255" />
+      <Line startX="225" startY="6.5" endX="225" endY="0"><Stroke color="#000000" thickness="1.5" cap="BUTT" /></Line>
+    </PartDraw>
 
     <!-- Hour and minute hands. -->
     <Group name="hands_night_on" x="0" y="0" width="450" height="450">
@@ -1387,9 +1439,25 @@
     </Group>
 
     <!-- hands -->
-    <!-- Sun arc. -->
+    <!-- Sun ring: day, civil, nautical; cuts through it. -->
     <Group name="sunring_day_on" x="0" y="0" width="450" height="450">
       <Variant mode="AMBIENT" target="alpha" value="0" />
+    <PartDraw x="0" y="0" width="450" height="450" name="ring_naut">
+      <Transform target="alpha" value="(([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : 255" />
+      <Arc centerX="225" centerY="225" width="443" height="443" startAngle="0" endAngle="1">
+        <Transform target="startAngle" value="[REFERENCE.sunNauticalDawn]" />
+        <Transform target="endAngle" value="[REFERENCE.sunNauticalDusk] + (([REFERENCE.sunNauticalDusk] &lt; [REFERENCE.sunNauticalDawn]) ? 360 : 0)" />
+        <Stroke color="#4c3a16" thickness="4" cap="BUTT" />
+      </Arc>
+    </PartDraw>
+    <PartDraw x="0" y="0" width="450" height="450" name="ring_civil">
+      <Transform target="alpha" value="(([REFERENCE.sunCivilDawn] &lt; -500) || ([REFERENCE.sunCivilDusk] &lt; -500)) ? 0 : 255" />
+      <Arc centerX="225" centerY="225" width="443" height="443" startAngle="0" endAngle="1">
+        <Transform target="startAngle" value="[REFERENCE.sunCivilDawn]" />
+        <Transform target="endAngle" value="[REFERENCE.sunCivilDusk] + (([REFERENCE.sunCivilDusk] &lt; [REFERENCE.sunCivilDawn]) ? 360 : 0)" />
+        <Stroke color="#a67e30" thickness="4" cap="BUTT" />
+      </Arc>
+    </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" name="sun_arc">
       <Transform target="alpha" value="(([REFERENCE.sunRise] &lt; -500) || ([REFERENCE.sunSet] &lt; -500)) ? 0 : 255" />
       <Arc centerX="225" centerY="225" width="443" height="443" startAngle="0" endAngle="1">
@@ -1401,6 +1469,22 @@
     </Group>
     <Group name="sunring_day_amb" x="0" y="0" width="450" height="450" alpha="0">
       <Variant mode="AMBIENT" target="alpha" value="255" />
+    <PartDraw x="0" y="0" width="450" height="450" name="ring_naut_a">
+      <Transform target="alpha" value="(([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : 255" />
+      <Arc centerX="225" centerY="225" width="443" height="443" startAngle="0" endAngle="1">
+        <Transform target="startAngle" value="[REFERENCE.sunNauticalDawn]" />
+        <Transform target="endAngle" value="[REFERENCE.sunNauticalDusk] + (([REFERENCE.sunNauticalDusk] &lt; [REFERENCE.sunNauticalDawn]) ? 360 : 0)" />
+        <Stroke color="#3c2e11" thickness="4" cap="BUTT" />
+      </Arc>
+    </PartDraw>
+    <PartDraw x="0" y="0" width="450" height="450" name="ring_civil_a">
+      <Transform target="alpha" value="(([REFERENCE.sunCivilDawn] &lt; -500) || ([REFERENCE.sunCivilDusk] &lt; -500)) ? 0 : 255" />
+      <Arc centerX="225" centerY="225" width="443" height="443" startAngle="0" endAngle="1">
+        <Transform target="startAngle" value="[REFERENCE.sunCivilDawn]" />
+        <Transform target="endAngle" value="[REFERENCE.sunCivilDusk] + (([REFERENCE.sunCivilDusk] &lt; [REFERENCE.sunCivilDawn]) ? 360 : 0)" />
+        <Stroke color="#826326" thickness="4" cap="BUTT" />
+      </Arc>
+    </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" name="sun_arc_a">
       <Transform target="alpha" value="(([REFERENCE.sunRise] &lt; -500) || ([REFERENCE.sunSet] &lt; -500)) ? 0 : 255" />
       <Arc centerX="225" centerY="225" width="443" height="443" startAngle="0" endAngle="1">
@@ -1410,6 +1494,26 @@
       </Arc>
     </PartDraw>
     </Group>
+    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="ringcut_sunRise" alpha="255">
+      <Transform target="angle" value="[REFERENCE.sunRise]" />
+      <Transform target="alpha" value="(([REFERENCE.sunRise] &lt; -500) || ([REFERENCE.sunRiseReal] &lt; 0.5)) ? 0 : 255" />
+      <Line startX="225" startY="6.5" endX="225" endY="0"><Stroke color="#000000" thickness="5" cap="BUTT" /></Line>
+    </PartDraw>
+    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="ringcut_sunSet" alpha="255">
+      <Transform target="angle" value="[REFERENCE.sunSet]" />
+      <Transform target="alpha" value="(([REFERENCE.sunSet] &lt; -500) || ([REFERENCE.sunSetReal] &lt; 0.5)) ? 0 : 255" />
+      <Line startX="225" startY="6.5" endX="225" endY="0"><Stroke color="#000000" thickness="5" cap="BUTT" /></Line>
+    </PartDraw>
+    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="ringcut_sunCivilDawn" alpha="255">
+      <Transform target="angle" value="[REFERENCE.sunCivilDawn]" />
+      <Transform target="alpha" value="(([REFERENCE.sunCivilDawn] &lt; -500) || ([REFERENCE.sunCivilDawnReal] &lt; 0.5)) ? 0 : 255" />
+      <Line startX="225" startY="6.5" endX="225" endY="0"><Stroke color="#000000" thickness="1.5" cap="BUTT" /></Line>
+    </PartDraw>
+    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="ringcut_sunCivilDusk" alpha="255">
+      <Transform target="angle" value="[REFERENCE.sunCivilDusk]" />
+      <Transform target="alpha" value="(([REFERENCE.sunCivilDusk] &lt; -500) || ([REFERENCE.sunCivilDuskReal] &lt; 0.5)) ? 0 : 255" />
+      <Line startX="225" startY="6.5" endX="225" endY="0"><Stroke color="#000000" thickness="1.5" cap="BUTT" /></Line>
+    </PartDraw>
 
     <!-- Hour and minute hands. -->
     <Group name="hands_day_on" x="0" y="0" width="450" height="450">

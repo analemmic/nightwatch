@@ -38,7 +38,9 @@ Goals, values, and constraints, so changes don't undo something on purpose. The 
 
 ## Design rules
 - **The sun is an arc on the rim, the moon an arc on the disc**, each from rise to set (2026-12-06). The sun's is
-  twice as thick, so the two read apart at night in one red. Ambient keeps both arcs.
+  twice as thick, so the two read apart at night in one red, and it continues through civil and nautical twilight at
+  the same width, dimmer each step (brightness, not width or dots: distinct beats visible). Ambient keeps both arcs, so
+  twilight shows there too.
 - **Sunrise and sunset are bold black cuts; twilight edges are hairline cuts.** Twilight shows as fills, the cuts
   separate them; solar noon's line sits between in weight. All black, so no lit lines; none in ambient, where a short
   dash in each time's place marks sunrise and sunset. Exact times are in the day table.
