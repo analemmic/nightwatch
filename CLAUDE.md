@@ -10,6 +10,7 @@ The face is feature-complete; new detail goes in the day table.
   Never edit generated files. Smoke test: `python3 face/tools/test_gen_face.py`.
 - `astro/`: companion app (`com.analemmic.nightwatch.astro`).
   - `Astro.kt` sky snapshot; `Tides.kt` harmonic tides (TICON-4: `tools/build_tides.py` -> `res/raw/tide_stations.bin`,
+    coordinates + a US flag per gauge, no names;
     then rebuild datums: `NW_BUILD_DATUMS=1 ./gradlew :astro:testDebugUnitTest --tests '*BuildTideDatums*'`, ~3 min;
     TideDatumsTest fails if stale); `Seasons.kt`.
   - `Sources.kt` 7 complication sources + snapshot cache; `SlotCodec.kt` wire format.
@@ -113,7 +114,7 @@ Angles are clock positions: local time T sits at 15 * (T - 12) degrees, noon at 
 - Each release: bump `versionCode`/`versionName` of the changed app; `python3 face/tools/gen_face.py`; both test
   suites; `./gradlew :face:bundleRelease :astro:bundleRelease` (upload key `../nightwatch-upload.jks` + git-ignored
   `keystore.properties`; never in git); check the bundles for the real name (`unzip -p X.aab | strings | grep -iE
-  "$REAL_NAME"`, REAL_NAME set only in the shell; the tide gauge "Wolfe Tone Bridge" is a place name); refresh the
+  "$REAL_NAME"`, REAL_NAME set only in the shell; the tide database carries no gauge names); refresh the
   screenshots; notes in `play/listing.md` (500 characters max, no easter eggs); `python3 play/publish.py release
   face|astro --bundle .. --name '2 (1.1.0)' --notes .. [--screenshots play/screenshots --glob 'face-*.png']` (a dry
   run Google validates), then again with `--commit` (sends for review); push `dev`, fast-forward `main` to it, and tag

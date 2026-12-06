@@ -10,8 +10,9 @@ CONS kept; amplitudes rounded to 1 mm, phases to 0.1 deg.
 
 Usage: python3 astro/tools/build_tides.py /path/to/TICON_4.csv
 Then rebuild the chart datums (they're tied to this file by checksum): see TideDatums.kt / BuildTideDatums.kt.
-Format (big-endian, read by Tides.kt): "NWT1", u16 nCons, nCons x UTF(name), u16 nStations, then per station:
-f32 lat, f32 lon, UTF(name), nCons x (u16 amp_mm, u16 phase_decideg).
+Format (big-endian, read by Tides.kt): "NWT2", u16 nCons, nCons x UTF(name), u16 nStations, then per station:
+f32 lat, f32 lon, u8 flags (bit 0: US gauge, MLLW datum), nCons x (u16 amp_mm, u16 phase_decideg). No gauge names
+(owner 2026-12-06: never shown; ~18% smaller).
 """
 import csv, struct, sys
 from pathlib import Path
@@ -46,12 +47,12 @@ def main(src, out):
             best[cell] = g
     keep = [g for g in best.values() if sum(g["c"].get(k, (0, 0))[0] for k in ("M2", "S2", "K1", "O1")) >= 10.0]
     keep.sort(key=lambda g: (g["lat"], g["lon"]))
-    buf = bytearray(b"NWT1") + struct.pack(">H", len(CONS))
+    buf = bytearray(b"NWT2") + struct.pack(">H", len(CONS))
     for c in CONS:
         buf += utf(c)
     buf += struct.pack(">H", len(keep))
     for g in keep:
-        buf += struct.pack(">ff", g["lat"], g["lon"]) + utf(g["name"])
+        buf += struct.pack(">ffB", g["lat"], g["lon"], 1 if "-usa-" in g["name"] else 0)
         for c in CONS:
             amp_cm, pha = g["c"].get(c, (0.0, 0.0))
             buf += struct.pack(">HH", min(65535, round(amp_cm * 10)), round(pha * 10) % 3600)

@@ -29,7 +29,7 @@ object SnapshotCache {
             return null
         }
         val s = where.snapshot()
-        Log.i(TAG, "snapshot at ${where.now} via ${where.source}, tide gauge ${where.station?.name ?: "none"}: $s")
+        Log.i(TAG, "snapshot at ${where.now} via ${where.source}, tide gauge ${where.station ?: "none"}: $s")
         snap = s
         at = nowMs
         s

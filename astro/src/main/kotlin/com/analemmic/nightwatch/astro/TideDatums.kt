@@ -14,8 +14,6 @@ import java.util.zip.CRC32
 object TideDatums {
     const val MAGIC = "NWD1"
 
-    fun isUs(stationName: String) = stationName.contains("-usa-")
-
     /** Datum depths (cm) in station order, or null if [datums] wasn't built from [stationDb]. */
     fun parse(datums: InputStream, stationDb: ByteArray): FloatArray? = DataInputStream(datums.buffered()).use { s ->
         val magic = ByteArray(4).also { s.readFully(it) }
@@ -28,5 +26,5 @@ object TideDatums {
     /** The stations with their datums attached (unchanged if [depths] doesn't fit). */
     fun attach(stations: List<Tides.Station>, depths: FloatArray?): List<Tides.Station> =
         if (depths == null || depths.size != stations.size) stations
-        else stations.mapIndexed { i, s -> Tides.Station(s.lat, s.lon, s.name, s.amp, s.phase, depths[i]) }
+        else stations.mapIndexed { i, s -> Tides.Station(s.lat, s.lon, s.us, s.amp, s.phase, depths[i]) }
 }

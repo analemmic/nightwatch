@@ -35,15 +35,16 @@ class BuildTideDatums {
             for (d in out) o.writeShort(Math.round(d).toInt().coerceIn(0, 32767))
         }
         println("datums for ${stations.size} gauges in ${(System.nanoTime() - t0) / 1_000_000_000} s")
+        val spots = listOf(40.7006 to -74.0142, 42.3548 to -71.0534, 50.1 to -5.5333)   // The Battery, Boston, Newlyn
         for ((s, d) in stations.zip(out)) {
-            if (listOf("the_battery-", "boston-8443970", "charles_river_new", "san_francisco-9414290", "newlyn")
-                    .any { s.name.startsWith(it) }) println("DATUM ${s.name}: ${"%.1f".format(d)} cm below MSL")
+            if (spots.any { (la, lo) -> Math.abs(s.lat - la) < 0.005 && Math.abs(s.lon - lo) < 0.005 })
+                println("DATUM $s: ${"%.1f".format(d)} cm below MSL")
         }
     }
 
     /** Chart datum depth below mean sea level, cm (positive). */
     private fun datum(st: Tides.Station): Double {
-        val us = TideDatums.isUs(st.name)
+        val us = st.us
         var day = LocalDate.of(1983, 1, 1)
         val end = LocalDate.of(2002, 1, 1)
         var sumLower = 0.0
