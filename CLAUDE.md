@@ -50,10 +50,11 @@ Angles are clock positions: local time T sits at 15 * (T - 12) degrees, noon at 
   data = night). Ambient = same palette pre-dimmed, never alpha. Each element is built per palette in two masked
   groups; the editor's Auto preview (frozen clock at PREVIEW_TIME) shows night left, day right.
 - Center tap launches activity alias ScrubberAuto/Day/Night: that's how the scrubber learns the setting.
-- Sky fills (interactive only), sunrise/sunset lines with HHMM labels inside the disc, solar noon as a black line
-  over the fill (interactive only) broken around the curved date at 12, 24 ticks, center disc with HH over MM, moon
-  arc with phase sprite at transit, tide dots, a long 24-hour hour hand, and the minutes as a hairline sweep from 12
-  along the rim styled like the moon arc (hidden at :00).
+- Interactive: sky fills cut by black lines (sunrise/sunset bold, solar noon medium and broken around the curved
+  date at 12, twilight edges hairline), HHMM sunrise/sunset labels inside the disc. Always: the sun arc on the rim
+  (sunrise to sunset, 4 px, twice the moon's), 24 ticks, center disc with HH over MM, moon arc with phase sprite at
+  transit (red at night), tide dots, a long 24-hour hour hand; no minute hand. Ambient: no fills or lines; a short
+  dash in each sunrise/sunset label's place.
 - Fonts: JetBrains Mono Thin; ExtraLight for time labels and the date; Regular for NO DATA; a 4-glyph Noto Sans
   Symbols subset (`noto_sans_symbols_seasons.ttf`, OFL) for the equinox/solstice signs (the system shows them as emoji).
 - Easter eggs (never mention them publicly), interactive only, no time labels: an amber line at the exact moment,
@@ -83,6 +84,10 @@ Angles are clock positions: local time T sits at 15 * (T - 12) degrees, noon at 
 - Simulation (debug builds): `adb shell am broadcast -n com.analemmic.nightwatch.astro/.RefreshReceiver --es lat ..
   --es lon .. [--es at '2026-12-21T13:00+01:00[Europe/Oslo]']`; undo with `--ez clear true`. Change the watch's time
   zone with `adb shell service call alarm 3 s16 <Zone>`; restore it and clear the simulation afterwards.
+- Screenshots at a chosen local hour (no root, so the clock can't be set): set the watch zone to one whose local time
+  is that hour now, then simulate the place with `--es at` = now in that zone's clock but the place's offset and zone
+  (e.g. St. John's afternoon from `Europe/Athens` around 12:00 UTC). Send the simulation twice ~30 s apart: the zone
+  change's own refresh can land after the first one.
 - Logs: `adb logcat | grep -E "NightwatchAstro|DWF"`. Screenshot: `adb exec-out screencap -p > shot.png`. Use
   KEYCODE_BACK (HOME toggles the launcher). Buzz the owner: `adb shell cmd vibrator_manager synced oneshot 300`.
 - Git: repo config commits as Analemmic with the GitHub noreply address. Two public branches: `dev` (the default:

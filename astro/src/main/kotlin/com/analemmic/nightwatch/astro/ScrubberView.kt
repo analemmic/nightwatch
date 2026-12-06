@@ -127,10 +127,12 @@ class ScrubberView(context: Context) : View(context) {
         snapshot?.let { s ->
             skyFills(canvas, s)
             ticks(canvas, s)
+            twilightLines(canvas, s)
             noonLine(canvas, s)
             whiskers(canvas, s)
             season(canvas, s)
             piDay(canvas)
+            sunRing(canvas, s)
         } ?: ticks(canvas, null)
         centerDisc(canvas)
         snapshot?.let { s ->
@@ -158,8 +160,8 @@ class ScrubberView(context: Context) : View(context) {
 
     private fun skyFills(canvas: Canvas, s: Snapshot) {
         val rIn = FaceSpec.DISC * RF
-        val rm = (rIn + RF) / 2
-        stroke.strokeWidth = RF - rIn; stroke.strokeCap = Paint.Cap.BUTT
+        val rm = (rIn + FaceSpec.TICK_OUT_R) / 2 // to the sun ring's outer edge, like the face
+        stroke.strokeWidth = FaceSpec.TICK_OUT_R - rIn; stroke.strokeCap = Paint.Cap.BUTT
         listOf(s.astro, s.nautical, s.civil, s.sun).forEachIndexed { i, b ->
             if (!present(b.start) || !present(b.end)) return@forEachIndexed
             stroke.color = p.fills[i]
@@ -177,7 +179,7 @@ class ScrubberView(context: Context) : View(context) {
                 (((t - n.start) % 360f + 360f) % 360f) <= n.end - n.start
             val major = i % 6 == 0
             val color = if (inside) Color.BLACK else if (major) p.tickMajor else p.tickMinor
-            if (major) radial(canvas, t, RF, FaceSpec.TICK_MAJOR_R * RF, color, 7f) else radial(canvas, t, RF, FaceSpec.TICK_MINOR_R * RF, color, 4f)
+            if (major) radial(canvas, t, FaceSpec.TICK_OUT_R, FaceSpec.TICK_MAJOR_R * RF, color, 7f) else radial(canvas, t, FaceSpec.TICK_OUT_R, FaceSpec.TICK_MINOR_R * RF, color, 4f)
         }
     }
 
@@ -209,9 +211,25 @@ class ScrubberView(context: Context) : View(context) {
         }
     }
 
-    /** Sunrise and sunset lines only (twilights show as fills): center (under the disc) to the dial's edge. */
+    /** Sunrise and sunset: bold black cuts, center (under the disc) to the dial's edge (gen_face whiskers). */
     private fun whiskers(canvas: Canvas, s: Snapshot) {
-        for (a in listOfNotNull(sunSet(s), sunRise(s))) radial(canvas, a, 0f, RF, p.whiskers[0], 3f)
+        for (a in listOfNotNull(sunSet(s), sunRise(s))) radial(canvas, a, 0f, RF, Color.BLACK, FaceSpec.SUN_LINE_W)
+    }
+
+    /** Hairline black cuts at each real twilight edge, disc to edge (gen_face twilight_lines). */
+    private fun twilightLines(canvas: Canvas, s: Snapshot) {
+        for (b in listOf(s.astro, s.nautical, s.civil)) {
+            if (present(b.start) && b.startReal) radial(canvas, b.start, FaceSpec.DISC * RF, RF, Color.BLACK, FaceSpec.TWIL_W)
+            if (present(b.end) && b.endReal) radial(canvas, b.end, FaceSpec.DISC * RF, RF, Color.BLACK, FaceSpec.TWIL_W)
+        }
+    }
+
+    /** The sun's arc on the rim, sunrise clockwise to sunset, in the sunrise/sunset color (gen_face sun_ring). */
+    private fun sunRing(canvas: Canvas, s: Snapshot) {
+        val b = s.sun
+        if (!present(b.start) || !present(b.end)) return
+        stroke.color = p.whiskers[0]; stroke.strokeWidth = FaceSpec.SUN_RING_W; stroke.strokeCap = Paint.Cap.BUTT
+        canvas.drawArc(arcRect(FaceSpec.SUN_RING_R), b.start - 90f, b.end - b.start, false, stroke)
     }
 
     private fun wrap180(x: Float) = (((x % 360f) + 540f) % 360f) - 180f

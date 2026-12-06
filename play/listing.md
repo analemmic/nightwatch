@@ -20,7 +20,7 @@ A 24-hour watch face: the sun, moon, and tides at a glance.
 ```
 Nightwatch shows your whole day on one 24-hour dial, with noon at the top and midnight at the bottom.
 
-• Sun: daylight and twilight shading, sunrise and sunset times, and solar noon
+• Sun: an arc around the edge shows when the sun is up, with daylight and twilight shading, sunrise and sunset times, and solar noon
 • Moon: an arc shows when the moon is up, with its current phase
 • Tides: dots mark high and low tide at the nearest tide gauge
 • Day and night: switches at sunrise and sunset; night mode is all red to save your night vision. Or choose Day or Night in the face's settings.
@@ -50,6 +50,13 @@ Tap the center to browse other days. Times are estimates, not for navigation.
 ```
 <en-US>
 A cleaner face that's easier to read at a glance: the minutes are a thin arc around the edge instead of a hand, the hour hand is longer and bolder, and solar noon is a quiet dark line. Near noon the hour hand steps around the date.
+</en-US>
+```
+
+### Release notes: version 3 (1.2.0), draft
+```
+<en-US>
+The ring around the edge is now the sun: it runs from sunrise to sunset, like the moon's arc inside. The minutes are in the center digits only. Sunrise, sunset, and the twilight bands are marked with dark lines, and ambient mode shows a short mark at sunrise and sunset. At night the moon is red, to save your night vision.
 </en-US>
 ```
 

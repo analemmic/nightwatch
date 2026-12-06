@@ -26,8 +26,9 @@ object FaceSpec {
     const val C = 225f
     const val R = 225f
     const val DISC = 0.6f
-    const val TICK_MINOR_R = 0.955f
-    const val TICK_MAJOR_R = 0.927f
+    const val TICK_OUT_R = 223.5f
+    const val TICK_MINOR_R = 0.935f
+    const val TICK_MAJOR_R = 0.915f
     const val WHITE = 0xFFFFFFFF.toInt()
     const val AMBER = 0xFFFF9F0A.toInt()
     /** Night (red, night vision) and day (sunrise -> sunset) palettes. */
@@ -37,7 +38,7 @@ object FaceSpec {
         tickMajor = 0xFFC41A10.toInt(), tickMinor = 0xFF82140C.toInt(), noon = 0xFF9D150D.toInt(),
         label = 0xFFFF2A1A.toInt(), moon = 0xFFC41A10.toInt(), tide = 0xFFC41A10.toInt(),
         digits = 0xFFC41A10.toInt(), date = 0xFFFF5038.toInt(), scrubDate = 0xFFC41A10.toInt(),
-        moonSprite = 0xFF7D7873.toInt(),
+        moonSprite = 0xFFC41A10.toInt(),
     )
     val DAY = Palette(
         fills = intArrayOf(0xFF0B0F24.toInt(), 0xFF0F1733.toInt(), 0xFF142145.toInt(), 0xFF1B2D5C.toInt()),
@@ -74,4 +75,9 @@ object FaceSpec {
     const val NOON_BREAK_OUT = 203.5f
     const val NOON_BREAK_DEG = 14.285f
     const val NOON_W = 3f
+    /** The sun's rim arc (sunrise to sunset); sunrise/sunset lines; twilight edges (all black cuts but the ring). */
+    const val SUN_RING_W = 4f
+    const val SUN_RING_R = 221.5f
+    const val SUN_LINE_W = 5f
+    const val TWIL_W = 1.5f
 }

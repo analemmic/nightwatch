@@ -100,37 +100,37 @@
     <PartDraw x="0" y="0" width="450" height="450" name="fill_astro">
       <Transform target="alpha" value="(([REFERENCE.sunAstroDawn] &lt; -500) || ([REFERENCE.sunAstroDusk] &lt; -500)) ? 0 : 255" />
       <Variant mode="AMBIENT" target="alpha" value="0" />
-      <Arc centerX="225" centerY="225" width="360" height="360" startAngle="0" endAngle="1">
+      <Arc centerX="225" centerY="225" width="358.5" height="358.5" startAngle="0" endAngle="1">
         <Transform target="startAngle" value="[REFERENCE.sunAstroDawn]" />
         <Transform target="endAngle" value="[REFERENCE.sunAstroDusk]" />
-        <Stroke color="#260504" thickness="90" cap="BUTT" />
+        <Stroke color="#260504" thickness="88.5" cap="BUTT" />
       </Arc>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" name="fill_nautical">
       <Transform target="alpha" value="(([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : 255" />
       <Variant mode="AMBIENT" target="alpha" value="0" />
-      <Arc centerX="225" centerY="225" width="360" height="360" startAngle="0" endAngle="1">
+      <Arc centerX="225" centerY="225" width="358.5" height="358.5" startAngle="0" endAngle="1">
         <Transform target="startAngle" value="[REFERENCE.sunNauticalDawn]" />
         <Transform target="endAngle" value="[REFERENCE.sunNauticalDusk]" />
-        <Stroke color="#300705" thickness="90" cap="BUTT" />
+        <Stroke color="#300705" thickness="88.5" cap="BUTT" />
       </Arc>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" name="fill_civil">
       <Transform target="alpha" value="(([REFERENCE.sunCivilDawn] &lt; -500) || ([REFERENCE.sunCivilDusk] &lt; -500)) ? 0 : 255" />
       <Variant mode="AMBIENT" target="alpha" value="0" />
-      <Arc centerX="225" centerY="225" width="360" height="360" startAngle="0" endAngle="1">
+      <Arc centerX="225" centerY="225" width="358.5" height="358.5" startAngle="0" endAngle="1">
         <Transform target="startAngle" value="[REFERENCE.sunCivilDawn]" />
         <Transform target="endAngle" value="[REFERENCE.sunCivilDusk]" />
-        <Stroke color="#3a0906" thickness="90" cap="BUTT" />
+        <Stroke color="#3a0906" thickness="88.5" cap="BUTT" />
       </Arc>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" name="fill_day">
       <Transform target="alpha" value="(([REFERENCE.sunRise] &lt; -500) || ([REFERENCE.sunSet] &lt; -500)) ? 0 : 255" />
       <Variant mode="AMBIENT" target="alpha" value="0" />
-      <Arc centerX="225" centerY="225" width="360" height="360" startAngle="0" endAngle="1">
+      <Arc centerX="225" centerY="225" width="358.5" height="358.5" startAngle="0" endAngle="1">
         <Transform target="startAngle" value="[REFERENCE.sunRise]" />
         <Transform target="endAngle" value="[REFERENCE.sunSet]" />
-        <Stroke color="#440a06" thickness="90" cap="BUTT" />
+        <Stroke color="#440a06" thickness="88.5" cap="BUTT" />
       </Arc>
     </PartDraw>
 
@@ -139,270 +139,305 @@
       <Variant mode="AMBIENT" target="alpha" value="0" />
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_00" angle="0">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 0) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((0 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 0 : 255)" />
-      <Line startX="225" startY="0" endX="225" endY="16.425"><Stroke color="#c41a10" thickness="7" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="19.125"><Stroke color="#c41a10" thickness="7" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_00_blk" angle="0">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 0) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((0 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 255 : 0)" />
-      <Line startX="225" startY="0" endX="225" endY="16.425"><Stroke color="#000000" thickness="7" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="19.125"><Stroke color="#000000" thickness="7" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_01" angle="15">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 1) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((15 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 0 : 255)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#82140c" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#82140c" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_01_blk" angle="15">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 1) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((15 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 255 : 0)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_02" angle="30">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 2) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((30 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 0 : 255)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#82140c" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#82140c" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_02_blk" angle="30">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 2) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((30 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 255 : 0)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_03" angle="45">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 3) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((45 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 0 : 255)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#82140c" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#82140c" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_03_blk" angle="45">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 3) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((45 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 255 : 0)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_04" angle="60">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 4) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((60 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 0 : 255)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#82140c" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#82140c" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_04_blk" angle="60">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 4) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((60 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 255 : 0)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_05" angle="75">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 5) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((75 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 0 : 255)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#82140c" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#82140c" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_05_blk" angle="75">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 5) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((75 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 255 : 0)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_06" angle="90">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 6) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((90 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 0 : 255)" />
-      <Line startX="225" startY="0" endX="225" endY="16.425"><Stroke color="#c41a10" thickness="7" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="19.125"><Stroke color="#c41a10" thickness="7" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_06_blk" angle="90">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 6) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((90 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 255 : 0)" />
-      <Line startX="225" startY="0" endX="225" endY="16.425"><Stroke color="#000000" thickness="7" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="19.125"><Stroke color="#000000" thickness="7" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_07" angle="105">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 7) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((105 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 0 : 255)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#82140c" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#82140c" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_07_blk" angle="105">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 7) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((105 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 255 : 0)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_08" angle="120">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 8) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((120 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 0 : 255)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#82140c" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#82140c" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_08_blk" angle="120">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 8) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((120 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 255 : 0)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_09" angle="135">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 9) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((135 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 0 : 255)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#82140c" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#82140c" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_09_blk" angle="135">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 9) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((135 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 255 : 0)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_10" angle="150">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 10) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((150 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 0 : 255)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#82140c" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#82140c" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_10_blk" angle="150">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 10) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((150 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 255 : 0)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_11" angle="165">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 11) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((165 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 0 : 255)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#82140c" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#82140c" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_11_blk" angle="165">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 11) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((165 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 255 : 0)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_12" angle="180">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 12) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((180 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 0 : 255)" />
-      <Line startX="225" startY="0" endX="225" endY="16.425"><Stroke color="#c41a10" thickness="7" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="19.125"><Stroke color="#c41a10" thickness="7" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_12_blk" angle="180">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 12) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((180 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 255 : 0)" />
-      <Line startX="225" startY="0" endX="225" endY="16.425"><Stroke color="#000000" thickness="7" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="19.125"><Stroke color="#000000" thickness="7" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_13" angle="195">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 13) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((195 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 0 : 255)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#82140c" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#82140c" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_13_blk" angle="195">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 13) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((195 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 255 : 0)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_14" angle="210">
       <Transform target="alpha" value="((((([MONTH] == 3) &amp;&amp; ([DAY] == 14))) &amp;&amp; ((([REFERENCE.dateDayFirst] &gt; -0.5) ? ([REFERENCE.dateDayFirst] &lt; 0.5) : ([LANGUAGE_LOCALE_NAME] == &quot;en_US&quot;))))) ? 0 : ((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 14) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((210 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 0 : 255)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#82140c" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#82140c" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_14_blk" angle="210">
       <Transform target="alpha" value="((((([MONTH] == 3) &amp;&amp; ([DAY] == 14))) &amp;&amp; ((([REFERENCE.dateDayFirst] &gt; -0.5) ? ([REFERENCE.dateDayFirst] &lt; 0.5) : ([LANGUAGE_LOCALE_NAME] == &quot;en_US&quot;))))) ? 0 : ((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 14) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((210 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 255 : 0)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_15" angle="225">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 15) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((225 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 0 : 255)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#82140c" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#82140c" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_15_blk" angle="225">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 15) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((225 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 255 : 0)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_16" angle="240">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 16) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((240 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 0 : 255)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#82140c" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#82140c" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_16_blk" angle="240">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 16) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((240 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 255 : 0)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_17" angle="255">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 17) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((255 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 0 : 255)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#82140c" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#82140c" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_17_blk" angle="255">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 17) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((255 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 255 : 0)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_18" angle="270">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 18) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((270 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 0 : 255)" />
-      <Line startX="225" startY="0" endX="225" endY="16.425"><Stroke color="#c41a10" thickness="7" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="19.125"><Stroke color="#c41a10" thickness="7" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_18_blk" angle="270">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 18) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((270 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 255 : 0)" />
-      <Line startX="225" startY="0" endX="225" endY="16.425"><Stroke color="#000000" thickness="7" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="19.125"><Stroke color="#000000" thickness="7" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_19" angle="285">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 19) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((285 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 0 : 255)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#82140c" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#82140c" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_19_blk" angle="285">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 19) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((285 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 255 : 0)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_20" angle="300">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 20) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((300 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 0 : 255)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#82140c" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#82140c" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_20_blk" angle="300">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 20) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((300 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 255 : 0)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_21" angle="315">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 21) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((315 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 0 : 255)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#82140c" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#82140c" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_21_blk" angle="315">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 21) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((315 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 255 : 0)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_22" angle="330">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 22) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((330 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 0 : 255)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#82140c" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#82140c" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_22_blk" angle="330">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 22) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((330 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 255 : 0)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_23" angle="345">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 23) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((345 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 0 : 255)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#82140c" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#82140c" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_23_blk" angle="345">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 23) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((345 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 255 : 0)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     </Group>
     <Group name="ticks_amb" x="0" y="0" width="450" height="450" alpha="0">
       <Variant mode="AMBIENT" target="alpha" value="255" />
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_00_amb" alpha="255" angle="0">
-      <Line startX="225" startY="0" endX="225" endY="16.425"><Stroke color="#c41a10" thickness="7" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="19.125"><Stroke color="#c41a10" thickness="7" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_01_amb" alpha="255" angle="15">
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#c41a10" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#c41a10" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_02_amb" alpha="255" angle="30">
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#c41a10" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#c41a10" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_03_amb" alpha="255" angle="45">
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#c41a10" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#c41a10" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_04_amb" alpha="255" angle="60">
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#c41a10" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#c41a10" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_05_amb" alpha="255" angle="75">
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#c41a10" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#c41a10" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_06_amb" alpha="255" angle="90">
-      <Line startX="225" startY="0" endX="225" endY="16.425"><Stroke color="#c41a10" thickness="7" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="19.125"><Stroke color="#c41a10" thickness="7" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_07_amb" alpha="255" angle="105">
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#c41a10" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#c41a10" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_08_amb" alpha="255" angle="120">
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#c41a10" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#c41a10" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_09_amb" alpha="255" angle="135">
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#c41a10" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#c41a10" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_10_amb" alpha="255" angle="150">
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#c41a10" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#c41a10" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_11_amb" alpha="255" angle="165">
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#c41a10" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#c41a10" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_12_amb" alpha="255" angle="180">
-      <Line startX="225" startY="0" endX="225" endY="16.425"><Stroke color="#c41a10" thickness="7" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="19.125"><Stroke color="#c41a10" thickness="7" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_13_amb" alpha="255" angle="195">
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#c41a10" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#c41a10" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_14_amb" alpha="255" angle="210">
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#c41a10" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#c41a10" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_15_amb" alpha="255" angle="225">
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#c41a10" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#c41a10" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_16_amb" alpha="255" angle="240">
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#c41a10" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#c41a10" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_17_amb" alpha="255" angle="255">
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#c41a10" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#c41a10" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_18_amb" alpha="255" angle="270">
-      <Line startX="225" startY="0" endX="225" endY="16.425"><Stroke color="#c41a10" thickness="7" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="19.125"><Stroke color="#c41a10" thickness="7" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_19_amb" alpha="255" angle="285">
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#c41a10" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#c41a10" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_20_amb" alpha="255" angle="300">
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#c41a10" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#c41a10" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_21_amb" alpha="255" angle="315">
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#c41a10" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#c41a10" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_22_amb" alpha="255" angle="330">
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#c41a10" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#c41a10" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_23_amb" alpha="255" angle="345">
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#c41a10" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#c41a10" thickness="4" cap="BUTT" /></Line>
+    </PartDraw>
+    </Group>
+
+    <!-- Twilight edges (interactive only). -->
+    <Group name="twil_night_on" x="0" y="0" width="450" height="450">
+      <Variant mode="AMBIENT" target="alpha" value="0" />
+    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="line_sunAstroDawn" alpha="255">
+      <Transform target="angle" value="[REFERENCE.sunAstroDawn]" />
+      <Transform target="alpha" value="(([REFERENCE.sunAstroDawn] &lt; -500) || ([REFERENCE.sunAstroDawnReal] &lt; 0.5)) ? 0 : 255" />
+      <Line startX="225" startY="90" endX="225" endY="0"><Stroke color="#000000" thickness="1.5" cap="BUTT" /></Line>
+    </PartDraw>
+    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="line_sunAstroDusk" alpha="255">
+      <Transform target="angle" value="[REFERENCE.sunAstroDusk]" />
+      <Transform target="alpha" value="(([REFERENCE.sunAstroDusk] &lt; -500) || ([REFERENCE.sunAstroDuskReal] &lt; 0.5)) ? 0 : 255" />
+      <Line startX="225" startY="90" endX="225" endY="0"><Stroke color="#000000" thickness="1.5" cap="BUTT" /></Line>
+    </PartDraw>
+    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="line_sunNauticalDawn" alpha="255">
+      <Transform target="angle" value="[REFERENCE.sunNauticalDawn]" />
+      <Transform target="alpha" value="(([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDawnReal] &lt; 0.5)) ? 0 : 255" />
+      <Line startX="225" startY="90" endX="225" endY="0"><Stroke color="#000000" thickness="1.5" cap="BUTT" /></Line>
+    </PartDraw>
+    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="line_sunNauticalDusk" alpha="255">
+      <Transform target="angle" value="[REFERENCE.sunNauticalDusk]" />
+      <Transform target="alpha" value="(([REFERENCE.sunNauticalDusk] &lt; -500) || ([REFERENCE.sunNauticalDuskReal] &lt; 0.5)) ? 0 : 255" />
+      <Line startX="225" startY="90" endX="225" endY="0"><Stroke color="#000000" thickness="1.5" cap="BUTT" /></Line>
+    </PartDraw>
+    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="line_sunCivilDawn" alpha="255">
+      <Transform target="angle" value="[REFERENCE.sunCivilDawn]" />
+      <Transform target="alpha" value="(([REFERENCE.sunCivilDawn] &lt; -500) || ([REFERENCE.sunCivilDawnReal] &lt; 0.5)) ? 0 : 255" />
+      <Line startX="225" startY="90" endX="225" endY="0"><Stroke color="#000000" thickness="1.5" cap="BUTT" /></Line>
+    </PartDraw>
+    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="line_sunCivilDusk" alpha="255">
+      <Transform target="angle" value="[REFERENCE.sunCivilDusk]" />
+      <Transform target="alpha" value="(([REFERENCE.sunCivilDusk] &lt; -500) || ([REFERENCE.sunCivilDuskReal] &lt; 0.5)) ? 0 : 255" />
+      <Line startX="225" startY="90" endX="225" endY="0"><Stroke color="#000000" thickness="1.5" cap="BUTT" /></Line>
     </PartDraw>
     </Group>
 
@@ -426,31 +461,18 @@
     </PartDraw>
     </Group>
 
-    <!-- Sunrise / sunset lines. -->
+    <!-- Sunrise / sunset lines (interactive only). -->
     <Group name="whisk_night_on" x="0" y="0" width="450" height="450">
       <Variant mode="AMBIENT" target="alpha" value="0" />
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="line_sunSet" alpha="255">
       <Transform target="angle" value="[REFERENCE.sunSet]" />
       <Transform target="alpha" value="(([REFERENCE.sunSet] &lt; -500) || ([REFERENCE.sunSetReal] &lt; 0.5)) ? 0 : 255" />
-      <Line startX="225" startY="225" endX="225" endY="0"><Stroke color="#c41a10" thickness="3" cap="BUTT" /></Line>
+      <Line startX="225" startY="225" endX="225" endY="0"><Stroke color="#000000" thickness="5" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="line_sunRise" alpha="255">
       <Transform target="angle" value="[REFERENCE.sunRise]" />
       <Transform target="alpha" value="(([REFERENCE.sunRise] &lt; -500) || ([REFERENCE.sunRiseReal] &lt; 0.5)) ? 0 : 255" />
-      <Line startX="225" startY="225" endX="225" endY="0"><Stroke color="#c41a10" thickness="3" cap="BUTT" /></Line>
-    </PartDraw>
-    </Group>
-    <Group name="whisk_night_amb" x="0" y="0" width="450" height="450" alpha="0">
-      <Variant mode="AMBIENT" target="alpha" value="255" />
-    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="line_sunSet_a" alpha="255">
-      <Transform target="angle" value="[REFERENCE.sunSet]" />
-      <Transform target="alpha" value="(([REFERENCE.sunSet] &lt; -500) || ([REFERENCE.sunSetReal] &lt; 0.5)) ? 0 : 255" />
-      <Line startX="225" startY="225" endX="225" endY="0"><Stroke color="#c41a10" thickness="3" cap="BUTT" /></Line>
-    </PartDraw>
-    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="line_sunRise_a" alpha="255">
-      <Transform target="angle" value="[REFERENCE.sunRise]" />
-      <Transform target="alpha" value="(([REFERENCE.sunRise] &lt; -500) || ([REFERENCE.sunRiseReal] &lt; 0.5)) ? 0 : 255" />
-      <Line startX="225" startY="225" endX="225" endY="0"><Stroke color="#c41a10" thickness="3" cap="BUTT" /></Line>
+      <Line startX="225" startY="225" endX="225" endY="0"><Stroke color="#000000" thickness="5" cap="BUTT" /></Line>
     </PartDraw>
     </Group>
 
@@ -520,7 +542,31 @@
     </Group>
 
     <!-- hands -->
-    <!-- Hands: hour hand, minute sweep. -->
+    <!-- Sun arc. -->
+    <Group name="sunring_night_on" x="0" y="0" width="450" height="450">
+      <Variant mode="AMBIENT" target="alpha" value="0" />
+    <PartDraw x="0" y="0" width="450" height="450" name="sun_arc">
+      <Transform target="alpha" value="(([REFERENCE.sunRise] &lt; -500) || ([REFERENCE.sunSet] &lt; -500)) ? 0 : 255" />
+      <Arc centerX="225" centerY="225" width="443" height="443" startAngle="0" endAngle="1">
+        <Transform target="startAngle" value="[REFERENCE.sunRise]" />
+        <Transform target="endAngle" value="[REFERENCE.sunSet] + (([REFERENCE.sunSet] &lt; [REFERENCE.sunRise]) ? 360 : 0)" />
+        <Stroke color="#c41a10" thickness="4" cap="BUTT" />
+      </Arc>
+    </PartDraw>
+    </Group>
+    <Group name="sunring_night_amb" x="0" y="0" width="450" height="450" alpha="0">
+      <Variant mode="AMBIENT" target="alpha" value="255" />
+    <PartDraw x="0" y="0" width="450" height="450" name="sun_arc_a">
+      <Transform target="alpha" value="(([REFERENCE.sunRise] &lt; -500) || ([REFERENCE.sunSet] &lt; -500)) ? 0 : 255" />
+      <Arc centerX="225" centerY="225" width="443" height="443" startAngle="0" endAngle="1">
+        <Transform target="startAngle" value="[REFERENCE.sunRise]" />
+        <Transform target="endAngle" value="[REFERENCE.sunSet] + (([REFERENCE.sunSet] &lt; [REFERENCE.sunRise]) ? 360 : 0)" />
+        <Stroke color="#c41a10" thickness="4" cap="BUTT" />
+      </Arc>
+    </PartDraw>
+    </Group>
+
+    <!-- Hour hand. -->
     <Group name="hands_night_on" x="0" y="0" width="450" height="450">
       <Variant mode="AMBIENT" target="alpha" value="0" />
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="hand_hour" alpha="255">
@@ -537,10 +583,6 @@
       <Transform target="angle" value="[HOUR_0_23_MINUTE]*15 - 180" />
       <Transform target="alpha" value="((abs(((([HOUR_0_23_MINUTE]*15 - 180) % 360) + 540) % 360 - 180) &lt; 14.285)) ? 255 : 0" />
       <Line startX="225" startY="17" endX="225" endY="14.625"><Stroke color="#7d7873" thickness="9" cap="ROUND" /></Line>
-    </PartDraw>
-    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="minute_sweep" alpha="255">
-      <Transform target="alpha" value="([MINUTE]*6) &lt; 1 ? 0 : 255" />
-      <Arc centerX="225" centerY="225" width="445" height="445" startAngle="0" endAngle="1"><Transform target="endAngle" value="[MINUTE]*6" /><Stroke color="#c41a10" thickness="2" cap="BUTT" /></Arc>
     </PartDraw>
     </Group>
     <Group name="hands_night_amb" x="0" y="0" width="450" height="450" alpha="0">
@@ -559,10 +601,6 @@
       <Transform target="angle" value="[HOUR_0_23_MINUTE]*15 - 180" />
       <Transform target="alpha" value="((abs(((([HOUR_0_23_MINUTE]*15 - 180) % 360) + 540) % 360 - 180) &lt; 14.285)) ? 255 : 0" />
       <Line startX="225" startY="17" endX="225" endY="14.625"><Stroke color="#7d7873" thickness="9" cap="ROUND" /></Line>
-    </PartDraw>
-    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="minute_sweep_a" alpha="255">
-      <Transform target="alpha" value="([MINUTE]*6) &lt; 1 ? 0 : 255" />
-      <Arc centerX="225" centerY="225" width="445" height="445" startAngle="0" endAngle="1"><Transform target="endAngle" value="[MINUTE]*6" /><Stroke color="#c41a10" thickness="2" cap="BUTT" /></Arc>
     </PartDraw>
     </Group>
 
@@ -648,6 +686,14 @@
         </Text>
       </PartText>
     </Group>
+    <Group name="dash_sunSet_amb" x="0" y="0" width="450" height="450" alpha="0">
+      <Variant mode="AMBIENT" target="alpha" value="255" />
+    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="dash_sunSet" alpha="255">
+      <Transform target="angle" value="[REFERENCE.sunSet]" />
+      <Transform target="alpha" value="(([REFERENCE.sunSet] &lt; -500) || ([REFERENCE.sunSetReal] &lt; 0.5)) ? 0 : 255" />
+      <Line startX="225" startY="145.5" endX="225" endY="102.5"><Stroke color="#93140c" thickness="2" cap="BUTT" /></Line>
+    </PartDraw>
+    </Group>
     <Group name="label_sunRise" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5">
       <Transform target="angle" value="[REFERENCE.sunRise]" />
       <Variant mode="AMBIENT" target="alpha" value="0" />
@@ -660,6 +706,14 @@
           </Font>
         </Text>
       </PartText>
+    </Group>
+    <Group name="dash_sunRise_amb" x="0" y="0" width="450" height="450" alpha="0">
+      <Variant mode="AMBIENT" target="alpha" value="255" />
+    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="dash_sunRise" alpha="255">
+      <Transform target="angle" value="[REFERENCE.sunRise]" />
+      <Transform target="alpha" value="(([REFERENCE.sunRise] &lt; -500) || ([REFERENCE.sunRiseReal] &lt; 0.5)) ? 0 : 255" />
+      <Line startX="225" startY="145.5" endX="225" endY="102.5"><Stroke color="#93140c" thickness="2" cap="BUTT" /></Line>
+    </PartDraw>
     </Group>
 
     <!-- moon -->
@@ -703,35 +757,35 @@
           <Expression name="p27">clamp(floor(([REFERENCE.moonAge] &gt;= 0) ? [REFERENCE.moonAge] : [MOON_PHASE_POSITION]), 0, 28) == 27</Expression>
           <Expression name="p28">clamp(floor(([REFERENCE.moonAge] &gt;= 0) ? [REFERENCE.moonAge] : [MOON_PHASE_POSITION]), 0, 28) == 28</Expression>
           </Expressions>
-          <Compare expression="p0"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_00" /></PartImage></Compare>
-          <Compare expression="p1"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_01" /></PartImage></Compare>
-          <Compare expression="p2"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_02" /></PartImage></Compare>
-          <Compare expression="p3"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_03" /></PartImage></Compare>
-          <Compare expression="p4"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_04" /></PartImage></Compare>
-          <Compare expression="p5"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_05" /></PartImage></Compare>
-          <Compare expression="p6"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_06" /></PartImage></Compare>
-          <Compare expression="p7"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_07" /></PartImage></Compare>
-          <Compare expression="p8"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_08" /></PartImage></Compare>
-          <Compare expression="p9"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_09" /></PartImage></Compare>
-          <Compare expression="p10"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_10" /></PartImage></Compare>
-          <Compare expression="p11"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_11" /></PartImage></Compare>
-          <Compare expression="p12"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_12" /></PartImage></Compare>
-          <Compare expression="p13"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_13" /></PartImage></Compare>
-          <Compare expression="p14"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_14" /></PartImage></Compare>
-          <Compare expression="p15"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_15" /></PartImage></Compare>
-          <Compare expression="p16"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_16" /></PartImage></Compare>
-          <Compare expression="p17"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_17" /></PartImage></Compare>
-          <Compare expression="p18"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_18" /></PartImage></Compare>
-          <Compare expression="p19"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_19" /></PartImage></Compare>
-          <Compare expression="p20"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_20" /></PartImage></Compare>
-          <Compare expression="p21"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_21" /></PartImage></Compare>
-          <Compare expression="p22"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_22" /></PartImage></Compare>
-          <Compare expression="p23"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_23" /></PartImage></Compare>
-          <Compare expression="p24"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_24" /></PartImage></Compare>
-          <Compare expression="p25"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_25" /></PartImage></Compare>
-          <Compare expression="p26"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_26" /></PartImage></Compare>
-          <Compare expression="p27"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_27" /></PartImage></Compare>
-          <Compare expression="p28"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_28" /></PartImage></Compare>
+          <Compare expression="p0"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_00" /></PartImage></Compare>
+          <Compare expression="p1"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_01" /></PartImage></Compare>
+          <Compare expression="p2"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_02" /></PartImage></Compare>
+          <Compare expression="p3"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_03" /></PartImage></Compare>
+          <Compare expression="p4"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_04" /></PartImage></Compare>
+          <Compare expression="p5"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_05" /></PartImage></Compare>
+          <Compare expression="p6"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_06" /></PartImage></Compare>
+          <Compare expression="p7"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_07" /></PartImage></Compare>
+          <Compare expression="p8"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_08" /></PartImage></Compare>
+          <Compare expression="p9"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_09" /></PartImage></Compare>
+          <Compare expression="p10"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_10" /></PartImage></Compare>
+          <Compare expression="p11"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_11" /></PartImage></Compare>
+          <Compare expression="p12"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_12" /></PartImage></Compare>
+          <Compare expression="p13"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_13" /></PartImage></Compare>
+          <Compare expression="p14"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_14" /></PartImage></Compare>
+          <Compare expression="p15"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_15" /></PartImage></Compare>
+          <Compare expression="p16"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_16" /></PartImage></Compare>
+          <Compare expression="p17"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_17" /></PartImage></Compare>
+          <Compare expression="p18"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_18" /></PartImage></Compare>
+          <Compare expression="p19"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_19" /></PartImage></Compare>
+          <Compare expression="p20"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_20" /></PartImage></Compare>
+          <Compare expression="p21"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_21" /></PartImage></Compare>
+          <Compare expression="p22"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_22" /></PartImage></Compare>
+          <Compare expression="p23"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_23" /></PartImage></Compare>
+          <Compare expression="p24"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_24" /></PartImage></Compare>
+          <Compare expression="p25"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_25" /></PartImage></Compare>
+          <Compare expression="p26"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_26" /></PartImage></Compare>
+          <Compare expression="p27"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_27" /></PartImage></Compare>
+          <Compare expression="p28"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_28" /></PartImage></Compare>
         </Condition>
         </Group>
         <Group name="moon_amb" x="0" y="0" width="20" height="20" alpha="0">
@@ -768,35 +822,35 @@
           <Expression name="p27">clamp(floor(([REFERENCE.moonAge] &gt;= 0) ? [REFERENCE.moonAge] : [MOON_PHASE_POSITION]), 0, 28) == 27</Expression>
           <Expression name="p28">clamp(floor(([REFERENCE.moonAge] &gt;= 0) ? [REFERENCE.moonAge] : [MOON_PHASE_POSITION]), 0, 28) == 28</Expression>
           </Expressions>
-          <Compare expression="p0"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_00" /></PartImage></Compare>
-          <Compare expression="p1"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_01" /></PartImage></Compare>
-          <Compare expression="p2"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_02" /></PartImage></Compare>
-          <Compare expression="p3"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_03" /></PartImage></Compare>
-          <Compare expression="p4"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_04" /></PartImage></Compare>
-          <Compare expression="p5"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_05" /></PartImage></Compare>
-          <Compare expression="p6"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_06" /></PartImage></Compare>
-          <Compare expression="p7"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_07" /></PartImage></Compare>
-          <Compare expression="p8"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_08" /></PartImage></Compare>
-          <Compare expression="p9"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_09" /></PartImage></Compare>
-          <Compare expression="p10"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_10" /></PartImage></Compare>
-          <Compare expression="p11"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_11" /></PartImage></Compare>
-          <Compare expression="p12"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_12" /></PartImage></Compare>
-          <Compare expression="p13"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_13" /></PartImage></Compare>
-          <Compare expression="p14"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_14" /></PartImage></Compare>
-          <Compare expression="p15"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_15" /></PartImage></Compare>
-          <Compare expression="p16"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_16" /></PartImage></Compare>
-          <Compare expression="p17"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_17" /></PartImage></Compare>
-          <Compare expression="p18"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_18" /></PartImage></Compare>
-          <Compare expression="p19"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_19" /></PartImage></Compare>
-          <Compare expression="p20"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_20" /></PartImage></Compare>
-          <Compare expression="p21"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_21" /></PartImage></Compare>
-          <Compare expression="p22"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_22" /></PartImage></Compare>
-          <Compare expression="p23"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_23" /></PartImage></Compare>
-          <Compare expression="p24"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_24" /></PartImage></Compare>
-          <Compare expression="p25"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_25" /></PartImage></Compare>
-          <Compare expression="p26"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_26" /></PartImage></Compare>
-          <Compare expression="p27"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_27" /></PartImage></Compare>
-          <Compare expression="p28"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_7d7873_28" /></PartImage></Compare>
+          <Compare expression="p0"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_00" /></PartImage></Compare>
+          <Compare expression="p1"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_01" /></PartImage></Compare>
+          <Compare expression="p2"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_02" /></PartImage></Compare>
+          <Compare expression="p3"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_03" /></PartImage></Compare>
+          <Compare expression="p4"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_04" /></PartImage></Compare>
+          <Compare expression="p5"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_05" /></PartImage></Compare>
+          <Compare expression="p6"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_06" /></PartImage></Compare>
+          <Compare expression="p7"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_07" /></PartImage></Compare>
+          <Compare expression="p8"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_08" /></PartImage></Compare>
+          <Compare expression="p9"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_09" /></PartImage></Compare>
+          <Compare expression="p10"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_10" /></PartImage></Compare>
+          <Compare expression="p11"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_11" /></PartImage></Compare>
+          <Compare expression="p12"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_12" /></PartImage></Compare>
+          <Compare expression="p13"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_13" /></PartImage></Compare>
+          <Compare expression="p14"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_14" /></PartImage></Compare>
+          <Compare expression="p15"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_15" /></PartImage></Compare>
+          <Compare expression="p16"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_16" /></PartImage></Compare>
+          <Compare expression="p17"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_17" /></PartImage></Compare>
+          <Compare expression="p18"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_18" /></PartImage></Compare>
+          <Compare expression="p19"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_19" /></PartImage></Compare>
+          <Compare expression="p20"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_20" /></PartImage></Compare>
+          <Compare expression="p21"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_21" /></PartImage></Compare>
+          <Compare expression="p22"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_22" /></PartImage></Compare>
+          <Compare expression="p23"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_23" /></PartImage></Compare>
+          <Compare expression="p24"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_24" /></PartImage></Compare>
+          <Compare expression="p25"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_25" /></PartImage></Compare>
+          <Compare expression="p26"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_26" /></PartImage></Compare>
+          <Compare expression="p27"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_27" /></PartImage></Compare>
+          <Compare expression="p28"><PartImage x="0" y="0" width="20" height="20"><Image resource="moon_c41a10_28" /></PartImage></Compare>
         </Condition>
         </Group>
       </Group>
@@ -866,37 +920,37 @@
     <PartDraw x="0" y="0" width="450" height="450" name="fill_astro">
       <Transform target="alpha" value="(([REFERENCE.sunAstroDawn] &lt; -500) || ([REFERENCE.sunAstroDusk] &lt; -500)) ? 0 : 255" />
       <Variant mode="AMBIENT" target="alpha" value="0" />
-      <Arc centerX="225" centerY="225" width="360" height="360" startAngle="0" endAngle="1">
+      <Arc centerX="225" centerY="225" width="358.5" height="358.5" startAngle="0" endAngle="1">
         <Transform target="startAngle" value="[REFERENCE.sunAstroDawn]" />
         <Transform target="endAngle" value="[REFERENCE.sunAstroDusk]" />
-        <Stroke color="#0b0f24" thickness="90" cap="BUTT" />
+        <Stroke color="#0b0f24" thickness="88.5" cap="BUTT" />
       </Arc>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" name="fill_nautical">
       <Transform target="alpha" value="(([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : 255" />
       <Variant mode="AMBIENT" target="alpha" value="0" />
-      <Arc centerX="225" centerY="225" width="360" height="360" startAngle="0" endAngle="1">
+      <Arc centerX="225" centerY="225" width="358.5" height="358.5" startAngle="0" endAngle="1">
         <Transform target="startAngle" value="[REFERENCE.sunNauticalDawn]" />
         <Transform target="endAngle" value="[REFERENCE.sunNauticalDusk]" />
-        <Stroke color="#0f1733" thickness="90" cap="BUTT" />
+        <Stroke color="#0f1733" thickness="88.5" cap="BUTT" />
       </Arc>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" name="fill_civil">
       <Transform target="alpha" value="(([REFERENCE.sunCivilDawn] &lt; -500) || ([REFERENCE.sunCivilDusk] &lt; -500)) ? 0 : 255" />
       <Variant mode="AMBIENT" target="alpha" value="0" />
-      <Arc centerX="225" centerY="225" width="360" height="360" startAngle="0" endAngle="1">
+      <Arc centerX="225" centerY="225" width="358.5" height="358.5" startAngle="0" endAngle="1">
         <Transform target="startAngle" value="[REFERENCE.sunCivilDawn]" />
         <Transform target="endAngle" value="[REFERENCE.sunCivilDusk]" />
-        <Stroke color="#142145" thickness="90" cap="BUTT" />
+        <Stroke color="#142145" thickness="88.5" cap="BUTT" />
       </Arc>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" name="fill_day">
       <Transform target="alpha" value="(([REFERENCE.sunRise] &lt; -500) || ([REFERENCE.sunSet] &lt; -500)) ? 0 : 255" />
       <Variant mode="AMBIENT" target="alpha" value="0" />
-      <Arc centerX="225" centerY="225" width="360" height="360" startAngle="0" endAngle="1">
+      <Arc centerX="225" centerY="225" width="358.5" height="358.5" startAngle="0" endAngle="1">
         <Transform target="startAngle" value="[REFERENCE.sunRise]" />
         <Transform target="endAngle" value="[REFERENCE.sunSet]" />
-        <Stroke color="#1b2d5c" thickness="90" cap="BUTT" />
+        <Stroke color="#1b2d5c" thickness="88.5" cap="BUTT" />
       </Arc>
     </PartDraw>
 
@@ -905,270 +959,305 @@
       <Variant mode="AMBIENT" target="alpha" value="0" />
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_00" angle="0">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 0) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((0 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 0 : 255)" />
-      <Line startX="225" startY="0" endX="225" endY="16.425"><Stroke color="#e6e9ee" thickness="7" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="19.125"><Stroke color="#e6e9ee" thickness="7" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_00_blk" angle="0">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 0) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((0 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 255 : 0)" />
-      <Line startX="225" startY="0" endX="225" endY="16.425"><Stroke color="#000000" thickness="7" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="19.125"><Stroke color="#000000" thickness="7" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_01" angle="15">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 1) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((15 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 0 : 255)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#7c8594" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#7c8594" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_01_blk" angle="15">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 1) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((15 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 255 : 0)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_02" angle="30">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 2) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((30 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 0 : 255)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#7c8594" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#7c8594" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_02_blk" angle="30">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 2) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((30 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 255 : 0)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_03" angle="45">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 3) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((45 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 0 : 255)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#7c8594" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#7c8594" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_03_blk" angle="45">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 3) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((45 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 255 : 0)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_04" angle="60">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 4) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((60 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 0 : 255)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#7c8594" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#7c8594" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_04_blk" angle="60">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 4) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((60 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 255 : 0)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_05" angle="75">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 5) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((75 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 0 : 255)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#7c8594" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#7c8594" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_05_blk" angle="75">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 5) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((75 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 255 : 0)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_06" angle="90">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 6) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((90 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 0 : 255)" />
-      <Line startX="225" startY="0" endX="225" endY="16.425"><Stroke color="#e6e9ee" thickness="7" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="19.125"><Stroke color="#e6e9ee" thickness="7" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_06_blk" angle="90">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 6) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((90 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 255 : 0)" />
-      <Line startX="225" startY="0" endX="225" endY="16.425"><Stroke color="#000000" thickness="7" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="19.125"><Stroke color="#000000" thickness="7" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_07" angle="105">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 7) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((105 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 0 : 255)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#7c8594" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#7c8594" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_07_blk" angle="105">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 7) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((105 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 255 : 0)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_08" angle="120">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 8) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((120 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 0 : 255)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#7c8594" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#7c8594" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_08_blk" angle="120">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 8) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((120 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 255 : 0)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_09" angle="135">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 9) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((135 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 0 : 255)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#7c8594" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#7c8594" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_09_blk" angle="135">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 9) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((135 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 255 : 0)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_10" angle="150">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 10) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((150 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 0 : 255)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#7c8594" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#7c8594" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_10_blk" angle="150">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 10) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((150 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 255 : 0)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_11" angle="165">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 11) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((165 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 0 : 255)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#7c8594" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#7c8594" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_11_blk" angle="165">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 11) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((165 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 255 : 0)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_12" angle="180">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 12) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((180 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 0 : 255)" />
-      <Line startX="225" startY="0" endX="225" endY="16.425"><Stroke color="#e6e9ee" thickness="7" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="19.125"><Stroke color="#e6e9ee" thickness="7" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_12_blk" angle="180">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 12) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((180 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 255 : 0)" />
-      <Line startX="225" startY="0" endX="225" endY="16.425"><Stroke color="#000000" thickness="7" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="19.125"><Stroke color="#000000" thickness="7" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_13" angle="195">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 13) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((195 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 0 : 255)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#7c8594" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#7c8594" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_13_blk" angle="195">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 13) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((195 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 255 : 0)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_14" angle="210">
       <Transform target="alpha" value="((((([MONTH] == 3) &amp;&amp; ([DAY] == 14))) &amp;&amp; ((([REFERENCE.dateDayFirst] &gt; -0.5) ? ([REFERENCE.dateDayFirst] &lt; 0.5) : ([LANGUAGE_LOCALE_NAME] == &quot;en_US&quot;))))) ? 0 : ((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 14) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((210 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 0 : 255)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#7c8594" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#7c8594" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_14_blk" angle="210">
       <Transform target="alpha" value="((((([MONTH] == 3) &amp;&amp; ([DAY] == 14))) &amp;&amp; ((([REFERENCE.dateDayFirst] &gt; -0.5) ? ([REFERENCE.dateDayFirst] &lt; 0.5) : ([LANGUAGE_LOCALE_NAME] == &quot;en_US&quot;))))) ? 0 : ((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 14) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((210 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 255 : 0)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_15" angle="225">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 15) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((225 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 0 : 255)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#7c8594" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#7c8594" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_15_blk" angle="225">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 15) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((225 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 255 : 0)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_16" angle="240">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 16) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((240 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 0 : 255)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#7c8594" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#7c8594" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_16_blk" angle="240">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 16) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((240 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 255 : 0)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_17" angle="255">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 17) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((255 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 0 : 255)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#7c8594" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#7c8594" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_17_blk" angle="255">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 17) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((255 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 255 : 0)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_18" angle="270">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 18) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((270 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 0 : 255)" />
-      <Line startX="225" startY="0" endX="225" endY="16.425"><Stroke color="#e6e9ee" thickness="7" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="19.125"><Stroke color="#e6e9ee" thickness="7" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_18_blk" angle="270">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 18) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((270 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 255 : 0)" />
-      <Line startX="225" startY="0" endX="225" endY="16.425"><Stroke color="#000000" thickness="7" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="19.125"><Stroke color="#000000" thickness="7" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_19" angle="285">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 19) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((285 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 0 : 255)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#7c8594" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#7c8594" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_19_blk" angle="285">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 19) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((285 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 255 : 0)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_20" angle="300">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 20) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((300 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 0 : 255)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#7c8594" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#7c8594" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_20_blk" angle="300">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 20) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((300 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 255 : 0)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_21" angle="315">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 21) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((315 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 0 : 255)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#7c8594" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#7c8594" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_21_blk" angle="315">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 21) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((315 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 255 : 0)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_22" angle="330">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 22) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((330 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 0 : 255)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#7c8594" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#7c8594" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_22_blk" angle="330">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 22) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((330 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 255 : 0)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_23" angle="345">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 23) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((345 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 0 : 255)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#7c8594" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#7c8594" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_23_blk" angle="345">
       <Transform target="alpha" value="((([REFERENCE.seasonEvent] &gt; -500)) &amp;&amp; ((((round([REFERENCE.seasonEvent] / 15) % 24) + 24) % 24)) == 23) ? 0 : (((([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDusk] &lt; -500)) ? 0 : ((((345 - [REFERENCE.sunNauticalDawn]) % 360 + 360) % 360 &lt;= [REFERENCE.sunNauticalDusk] - [REFERENCE.sunNauticalDawn]) ? 1 : 0)) &gt; 0.5 ? 255 : 0)" />
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#000000" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     </Group>
     <Group name="ticks_amb" x="0" y="0" width="450" height="450" alpha="0">
       <Variant mode="AMBIENT" target="alpha" value="255" />
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_00_amb" alpha="255" angle="0">
-      <Line startX="225" startY="0" endX="225" endY="16.425"><Stroke color="#b4b7bb" thickness="7" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="19.125"><Stroke color="#b4b7bb" thickness="7" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_01_amb" alpha="255" angle="15">
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#616874" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#616874" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_02_amb" alpha="255" angle="30">
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#616874" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#616874" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_03_amb" alpha="255" angle="45">
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#616874" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#616874" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_04_amb" alpha="255" angle="60">
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#616874" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#616874" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_05_amb" alpha="255" angle="75">
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#616874" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#616874" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_06_amb" alpha="255" angle="90">
-      <Line startX="225" startY="0" endX="225" endY="16.425"><Stroke color="#b4b7bb" thickness="7" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="19.125"><Stroke color="#b4b7bb" thickness="7" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_07_amb" alpha="255" angle="105">
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#616874" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#616874" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_08_amb" alpha="255" angle="120">
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#616874" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#616874" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_09_amb" alpha="255" angle="135">
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#616874" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#616874" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_10_amb" alpha="255" angle="150">
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#616874" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#616874" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_11_amb" alpha="255" angle="165">
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#616874" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#616874" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_12_amb" alpha="255" angle="180">
-      <Line startX="225" startY="0" endX="225" endY="16.425"><Stroke color="#b4b7bb" thickness="7" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="19.125"><Stroke color="#b4b7bb" thickness="7" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_13_amb" alpha="255" angle="195">
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#616874" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#616874" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_14_amb" alpha="255" angle="210">
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#616874" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#616874" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_15_amb" alpha="255" angle="225">
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#616874" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#616874" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_16_amb" alpha="255" angle="240">
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#616874" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#616874" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_17_amb" alpha="255" angle="255">
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#616874" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#616874" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_18_amb" alpha="255" angle="270">
-      <Line startX="225" startY="0" endX="225" endY="16.425"><Stroke color="#b4b7bb" thickness="7" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="19.125"><Stroke color="#b4b7bb" thickness="7" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_19_amb" alpha="255" angle="285">
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#616874" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#616874" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_20_amb" alpha="255" angle="300">
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#616874" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#616874" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_21_amb" alpha="255" angle="315">
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#616874" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#616874" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_22_amb" alpha="255" angle="330">
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#616874" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#616874" thickness="4" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="tick_23_amb" alpha="255" angle="345">
-      <Line startX="225" startY="0" endX="225" endY="10.125"><Stroke color="#616874" thickness="4" cap="BUTT" /></Line>
+      <Line startX="225" startY="1.5" endX="225" endY="14.625"><Stroke color="#616874" thickness="4" cap="BUTT" /></Line>
+    </PartDraw>
+    </Group>
+
+    <!-- Twilight edges (interactive only). -->
+    <Group name="twil_day_on" x="0" y="0" width="450" height="450">
+      <Variant mode="AMBIENT" target="alpha" value="0" />
+    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="line_sunAstroDawn" alpha="255">
+      <Transform target="angle" value="[REFERENCE.sunAstroDawn]" />
+      <Transform target="alpha" value="(([REFERENCE.sunAstroDawn] &lt; -500) || ([REFERENCE.sunAstroDawnReal] &lt; 0.5)) ? 0 : 255" />
+      <Line startX="225" startY="90" endX="225" endY="0"><Stroke color="#000000" thickness="1.5" cap="BUTT" /></Line>
+    </PartDraw>
+    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="line_sunAstroDusk" alpha="255">
+      <Transform target="angle" value="[REFERENCE.sunAstroDusk]" />
+      <Transform target="alpha" value="(([REFERENCE.sunAstroDusk] &lt; -500) || ([REFERENCE.sunAstroDuskReal] &lt; 0.5)) ? 0 : 255" />
+      <Line startX="225" startY="90" endX="225" endY="0"><Stroke color="#000000" thickness="1.5" cap="BUTT" /></Line>
+    </PartDraw>
+    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="line_sunNauticalDawn" alpha="255">
+      <Transform target="angle" value="[REFERENCE.sunNauticalDawn]" />
+      <Transform target="alpha" value="(([REFERENCE.sunNauticalDawn] &lt; -500) || ([REFERENCE.sunNauticalDawnReal] &lt; 0.5)) ? 0 : 255" />
+      <Line startX="225" startY="90" endX="225" endY="0"><Stroke color="#000000" thickness="1.5" cap="BUTT" /></Line>
+    </PartDraw>
+    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="line_sunNauticalDusk" alpha="255">
+      <Transform target="angle" value="[REFERENCE.sunNauticalDusk]" />
+      <Transform target="alpha" value="(([REFERENCE.sunNauticalDusk] &lt; -500) || ([REFERENCE.sunNauticalDuskReal] &lt; 0.5)) ? 0 : 255" />
+      <Line startX="225" startY="90" endX="225" endY="0"><Stroke color="#000000" thickness="1.5" cap="BUTT" /></Line>
+    </PartDraw>
+    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="line_sunCivilDawn" alpha="255">
+      <Transform target="angle" value="[REFERENCE.sunCivilDawn]" />
+      <Transform target="alpha" value="(([REFERENCE.sunCivilDawn] &lt; -500) || ([REFERENCE.sunCivilDawnReal] &lt; 0.5)) ? 0 : 255" />
+      <Line startX="225" startY="90" endX="225" endY="0"><Stroke color="#000000" thickness="1.5" cap="BUTT" /></Line>
+    </PartDraw>
+    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="line_sunCivilDusk" alpha="255">
+      <Transform target="angle" value="[REFERENCE.sunCivilDusk]" />
+      <Transform target="alpha" value="(([REFERENCE.sunCivilDusk] &lt; -500) || ([REFERENCE.sunCivilDuskReal] &lt; 0.5)) ? 0 : 255" />
+      <Line startX="225" startY="90" endX="225" endY="0"><Stroke color="#000000" thickness="1.5" cap="BUTT" /></Line>
     </PartDraw>
     </Group>
 
@@ -1192,31 +1281,18 @@
     </PartDraw>
     </Group>
 
-    <!-- Sunrise / sunset lines. -->
+    <!-- Sunrise / sunset lines (interactive only). -->
     <Group name="whisk_day_on" x="0" y="0" width="450" height="450">
       <Variant mode="AMBIENT" target="alpha" value="0" />
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="line_sunSet" alpha="255">
       <Transform target="angle" value="[REFERENCE.sunSet]" />
       <Transform target="alpha" value="(([REFERENCE.sunSet] &lt; -500) || ([REFERENCE.sunSetReal] &lt; 0.5)) ? 0 : 255" />
-      <Line startX="225" startY="225" endX="225" endY="0"><Stroke color="#ffc24a" thickness="3" cap="BUTT" /></Line>
+      <Line startX="225" startY="225" endX="225" endY="0"><Stroke color="#000000" thickness="5" cap="BUTT" /></Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="line_sunRise" alpha="255">
       <Transform target="angle" value="[REFERENCE.sunRise]" />
       <Transform target="alpha" value="(([REFERENCE.sunRise] &lt; -500) || ([REFERENCE.sunRiseReal] &lt; 0.5)) ? 0 : 255" />
-      <Line startX="225" startY="225" endX="225" endY="0"><Stroke color="#ffc24a" thickness="3" cap="BUTT" /></Line>
-    </PartDraw>
-    </Group>
-    <Group name="whisk_day_amb" x="0" y="0" width="450" height="450" alpha="0">
-      <Variant mode="AMBIENT" target="alpha" value="255" />
-    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="line_sunSet_a" alpha="255">
-      <Transform target="angle" value="[REFERENCE.sunSet]" />
-      <Transform target="alpha" value="(([REFERENCE.sunSet] &lt; -500) || ([REFERENCE.sunSetReal] &lt; 0.5)) ? 0 : 255" />
-      <Line startX="225" startY="225" endX="225" endY="0"><Stroke color="#c8983a" thickness="3" cap="BUTT" /></Line>
-    </PartDraw>
-    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="line_sunRise_a" alpha="255">
-      <Transform target="angle" value="[REFERENCE.sunRise]" />
-      <Transform target="alpha" value="(([REFERENCE.sunRise] &lt; -500) || ([REFERENCE.sunRiseReal] &lt; 0.5)) ? 0 : 255" />
-      <Line startX="225" startY="225" endX="225" endY="0"><Stroke color="#c8983a" thickness="3" cap="BUTT" /></Line>
+      <Line startX="225" startY="225" endX="225" endY="0"><Stroke color="#000000" thickness="5" cap="BUTT" /></Line>
     </PartDraw>
     </Group>
 
@@ -1286,7 +1362,31 @@
     </Group>
 
     <!-- hands -->
-    <!-- Hands: hour hand, minute sweep. -->
+    <!-- Sun arc. -->
+    <Group name="sunring_day_on" x="0" y="0" width="450" height="450">
+      <Variant mode="AMBIENT" target="alpha" value="0" />
+    <PartDraw x="0" y="0" width="450" height="450" name="sun_arc">
+      <Transform target="alpha" value="(([REFERENCE.sunRise] &lt; -500) || ([REFERENCE.sunSet] &lt; -500)) ? 0 : 255" />
+      <Arc centerX="225" centerY="225" width="443" height="443" startAngle="0" endAngle="1">
+        <Transform target="startAngle" value="[REFERENCE.sunRise]" />
+        <Transform target="endAngle" value="[REFERENCE.sunSet] + (([REFERENCE.sunSet] &lt; [REFERENCE.sunRise]) ? 360 : 0)" />
+        <Stroke color="#ffc24a" thickness="4" cap="BUTT" />
+      </Arc>
+    </PartDraw>
+    </Group>
+    <Group name="sunring_day_amb" x="0" y="0" width="450" height="450" alpha="0">
+      <Variant mode="AMBIENT" target="alpha" value="255" />
+    <PartDraw x="0" y="0" width="450" height="450" name="sun_arc_a">
+      <Transform target="alpha" value="(([REFERENCE.sunRise] &lt; -500) || ([REFERENCE.sunSet] &lt; -500)) ? 0 : 255" />
+      <Arc centerX="225" centerY="225" width="443" height="443" startAngle="0" endAngle="1">
+        <Transform target="startAngle" value="[REFERENCE.sunRise]" />
+        <Transform target="endAngle" value="[REFERENCE.sunSet] + (([REFERENCE.sunSet] &lt; [REFERENCE.sunRise]) ? 360 : 0)" />
+        <Stroke color="#c8983a" thickness="4" cap="BUTT" />
+      </Arc>
+    </PartDraw>
+    </Group>
+
+    <!-- Hour hand. -->
     <Group name="hands_day_on" x="0" y="0" width="450" height="450">
       <Variant mode="AMBIENT" target="alpha" value="0" />
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="hand_hour" alpha="255">
@@ -1303,10 +1403,6 @@
       <Transform target="angle" value="[HOUR_0_23_MINUTE]*15 - 180" />
       <Transform target="alpha" value="((abs(((([HOUR_0_23_MINUTE]*15 - 180) % 360) + 540) % 360 - 180) &lt; 14.285)) ? 255 : 0" />
       <Line startX="225" startY="17" endX="225" endY="14.625"><Stroke color="#ffffff" thickness="9" cap="ROUND" /></Line>
-    </PartDraw>
-    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="minute_sweep" alpha="255">
-      <Transform target="alpha" value="([MINUTE]*6) &lt; 1 ? 0 : 255" />
-      <Arc centerX="225" centerY="225" width="445" height="445" startAngle="0" endAngle="1"><Transform target="endAngle" value="[MINUTE]*6" /><Stroke color="#d6dce6" thickness="2" cap="BUTT" /></Arc>
     </PartDraw>
     </Group>
     <Group name="hands_day_amb" x="0" y="0" width="450" height="450" alpha="0">
@@ -1325,10 +1421,6 @@
       <Transform target="angle" value="[HOUR_0_23_MINUTE]*15 - 180" />
       <Transform target="alpha" value="((abs(((([HOUR_0_23_MINUTE]*15 - 180) % 360) + 540) % 360 - 180) &lt; 14.285)) ? 255 : 0" />
       <Line startX="225" startY="17" endX="225" endY="14.625"><Stroke color="#aaa29a" thickness="9" cap="ROUND" /></Line>
-    </PartDraw>
-    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="minute_sweep_a" alpha="255">
-      <Transform target="alpha" value="([MINUTE]*6) &lt; 1 ? 0 : 255" />
-      <Arc centerX="225" centerY="225" width="445" height="445" startAngle="0" endAngle="1"><Transform target="endAngle" value="[MINUTE]*6" /><Stroke color="#a8adb4" thickness="2" cap="BUTT" /></Arc>
     </PartDraw>
     </Group>
 
@@ -1484,6 +1576,14 @@
         </Text>
       </PartText>
     </Group>
+    <Group name="dash_sunSet_amb" x="0" y="0" width="450" height="450" alpha="0">
+      <Variant mode="AMBIENT" target="alpha" value="255" />
+    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="dash_sunSet" alpha="255">
+      <Transform target="angle" value="[REFERENCE.sunSet]" />
+      <Transform target="alpha" value="(([REFERENCE.sunSet] &lt; -500) || ([REFERENCE.sunSetReal] &lt; 0.5)) ? 0 : 255" />
+      <Line startX="225" startY="145.5" endX="225" endY="102.5"><Stroke color="#96722c" thickness="2" cap="BUTT" /></Line>
+    </PartDraw>
+    </Group>
     <Group name="label_sunRise" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5">
       <Transform target="angle" value="[REFERENCE.sunRise]" />
       <Variant mode="AMBIENT" target="alpha" value="0" />
@@ -1496,6 +1596,14 @@
           </Font>
         </Text>
       </PartText>
+    </Group>
+    <Group name="dash_sunRise_amb" x="0" y="0" width="450" height="450" alpha="0">
+      <Variant mode="AMBIENT" target="alpha" value="255" />
+    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" name="dash_sunRise" alpha="255">
+      <Transform target="angle" value="[REFERENCE.sunRise]" />
+      <Transform target="alpha" value="(([REFERENCE.sunRise] &lt; -500) || ([REFERENCE.sunRiseReal] &lt; 0.5)) ? 0 : 255" />
+      <Line startX="225" startY="145.5" endX="225" endY="102.5"><Stroke color="#96722c" thickness="2" cap="BUTT" /></Line>
+    </PartDraw>
     </Group>
 
     <!-- moon -->
