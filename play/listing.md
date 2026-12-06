@@ -20,6 +20,7 @@ A 24-hour watch face: the sun, moon, and tides at a glance.
 ```
 Nightwatch shows your whole day on one 24-hour dial, with noon at the top and midnight at the bottom.
 
+• Time: a 24-hour hand and a minute hand, with the time in large digits
 • Sun: an arc around the edge shows when the sun is up, with daylight and twilight shading, sunrise and sunset times, and solar noon
 • Moon: an arc shows when the moon is up, with its current phase
 • Tides: dots mark high and low tide at the nearest tide gauge
@@ -53,10 +54,10 @@ A cleaner face that's easier to read at a glance: the minutes are a thin arc aro
 </en-US>
 ```
 
-### Release notes: version 3 (1.2.0), draft
+### Release notes: version 3 (1.2.0), closed test
 ```
 <en-US>
-The ring around the edge is now the sun: it runs from sunrise to sunset, like the moon's arc inside. The minutes are in the center digits only. Sunrise, sunset, and the twilight bands are marked with dark lines, and ambient mode shows a short mark at sunrise and sunset. At night the moon is red, to save your night vision.
+The ring around the edge is now the sun: it runs from sunrise to sunset, like the moon's arc inside. A thin minute hand joins the hour hand, and the date is larger. Sunrise, sunset, and the twilight bands are marked with dark lines, and ambient mode shows a short mark at sunrise and sunset. At night the moon is red, to save your night vision.
 </en-US>
 ```
 
@@ -104,5 +105,12 @@ Clearer setup: the location explanation and the Allow button are on the first sc
 ```
 <en-US>
 The day browser matches the face's cleaner look, and its date turns red at night. Updated libraries, including a security fix.
+</en-US>
+```
+
+### Release notes: version 4 (1.3.0), closed test
+```
+<en-US>
+The day browser matches the face's new design: the sun is an arc around the edge, from sunrise to sunset, and the moon is red at night. Tapping the face's center always opens the browser on today. In the day table, the moon phase now sits at its time, and the season names are shorter. On days the moon never rises (far north or south), the moon phase is hidden.
 </en-US>
 ```

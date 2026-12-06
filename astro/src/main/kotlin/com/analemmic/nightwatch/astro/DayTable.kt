@@ -1,6 +1,5 @@
 package com.analemmic.nightwatch.astro
 
-import org.shredzone.commons.suncalc.MoonPosition
 import org.shredzone.commons.suncalc.MoonTimes
 import org.shredzone.commons.suncalc.SunTimes
 import java.time.ZonedDateTime
@@ -74,13 +73,14 @@ object DayTable {
         if (monthFirst && day.monthValue == 3 && day.dayOfMonth == 14) add(PI, "Pi Day", day.withHour(1).withMinute(59), Kind.SEASON)
 
         // Owner 2026-11-23: the phase goes on the moon's transit ("lunar noon", highest in the sky); on the ~1 day a
-        // month with no transit, it stays as an untimed note.
+        // month with no transit, it stays as an untimed note. Owner 2026-12-06: no phase when the transit is below
+        // the horizon (the moon never comes up; high latitudes), like the face.
         val transit = moonTransit(lat, lon, day)
         if (transit != null) {
-            val tAge = Astro.moonAge(transit).toDouble()
-            val tPhase = moonPhase(tAge, lat)
-            val alt = MoonPosition.compute().on(transit).at(lat, lon).execute().altitude
-            add(tPhase.first, tPhase.second + if (alt < 0) " ↓" else "", transit, Kind.MOON) // ↓: transit below the horizon (polar)
+            if (Astro.transitUp(lat, lon, transit)) {
+                val (emoji, name) = moonPhase(Astro.moonAge(transit).toDouble(), lat)
+                add(emoji, name, transit, Kind.MOON)
+            }
         } else {
             notes += Row(phase.first, phase.second, null, -1, Kind.MOON)
         }

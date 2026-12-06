@@ -38,6 +38,23 @@ class DayTableTest {
     }
 
     @Test
+    fun noPhaseWhenTheMoonNeverRises() {
+        // Tromsø, 21 Jun 2027: the full moon stays below the horizon all day (midsummer, 69.6 N). No phase row, no
+        // face marker; the day table says the moon is down instead.
+        val now = ZonedDateTime.parse("2027-06-21T13:00:00+02:00[Europe/Oslo]")
+        val rows = DayTable.rows(69.65, 18.96, now, null)
+        val phases = setOf("New moon", "Waxing crescent", "First quarter", "Waxing gibbous", "Full moon",
+            "Waning gibbous", "Last quarter", "Waning crescent")
+        assertTrue("no phase row: ${rows.map { it.label }}", rows.none { it.label in phases })
+        assertTrue("moon down note", rows.any { it.label == "Moon down all day" })
+        assertEquals(ABSENT, Astro.transitAngle(69.65, 18.96, now), 0f)
+        // Same day at a mid latitude: the marker and the phase row are there.
+        val ny = ZonedDateTime.parse("2027-06-21T13:00:00-04:00[America/New_York]")
+        assertTrue(Astro.transitAngle(40.71, -74.01, ny) > -500f)
+        assertTrue(DayTable.rows(40.71, -74.01, ny, null).any { it.label in phases })
+    }
+
+    @Test
     fun tideHeightFormat() {
         assertEquals("+1.2m", DayTable.tideHeight(1.23, feet = false))
         assertEquals("\u22120.6m", DayTable.tideHeight(-0.61, feet = false))

@@ -46,9 +46,11 @@ Goals, values, and constraints, so changes don't undo something on purpose. The 
 - **The date curves along the rim at 12.** The bottom belongs to the system's media and notification icons.
 - **Solar noon is a thin black cut through the sky fill** to the edge, interactive only: it anchors the dial's
   symmetry without adding a lit line, and breaks around the date.
-- **Few lines, for glanceability.** One long, bold 24-hour hand and no minute hand: the digits carry the minutes (a
-  minute hand, a rim ball, and a minute sweep all came and went).
-- **The moon is a thin arc while it's up**, with its phase drawn at the transit. **Tides are dots**: high outside the
+- **Few lines, for glanceability.** One long, bold 24-hour hand, and a thin (3 px) full-length minute hand over it,
+  both outlined in black (2026-12-06: once the sun ring and black cuts cleared the dial; a short minute hand, a rim ball, and a
+  minute sweep came and went before). Both break around the date, which sits between the moon and sun arcs.
+- **The moon is a thin arc while it's up**, with its phase drawn at the transit; no phase on a day it never rises
+  (high latitudes), on the face and in the day table alike. **Tides are dots**: high outside the
   moon ring, low inside.
 - **Ticks turn black inside the lit sky** so they don't vanish against the fills.
 - **Date order follows the user's preference**, not a locale list.

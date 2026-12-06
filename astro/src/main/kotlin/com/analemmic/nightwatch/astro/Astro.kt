@@ -173,14 +173,20 @@ object Astro {
     /**
      * Dial angle for the face's moon marker (owner 2026-11-23: the marker sits at the moon's transit, "lunar noon").
      * Today's transit; on the ~1 day a month without one, the nearest transit just before or after the date.
+     * ABSENT when that transit is below the horizon (owner 2026-12-06): the moon never comes up, so no phase marker.
      */
     fun transitAngle(lat: Double, lon: Double, now: ZonedDateTime): Float {
         val day = now.truncatedTo(ChronoUnit.DAYS)
         val t = moonTransit(lat, lon, day)
             ?: transitsBetween(lat, lon, day.minusHours(3), day.plusHours(27))
                 .minByOrNull { minOf(Duration.between(it, day).abs(), Duration.between(it, day.plusDays(1)).abs()) }
-        return t?.let { clockAngle(it) } ?: ABSENT
+        return t?.takeIf { transitUp(lat, lon, it) }?.let { clockAngle(it) } ?: ABSENT
     }
+
+    /** Whether the moon is above the horizon at its transit, i.e. at its highest: if not, it never comes up then
+     *  (high latitudes, a few days a month). */
+    fun transitUp(lat: Double, lon: Double, transit: ZonedDateTime): Boolean =
+        MoonPosition.compute().on(transit).at(lat, lon).execute().altitude >= 0
 
     /**
      * Hour angle (degrees, positive west of the meridian) from azimuth (0 = north, 90 = east) and altitude.

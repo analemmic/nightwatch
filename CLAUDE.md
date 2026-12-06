@@ -51,10 +51,11 @@ Angles are clock positions: local time T sits at 15 * (T - 12) degrees, noon at 
   groups; the editor's Auto preview (frozen clock at PREVIEW_TIME) shows night left, day right.
 - Center tap launches activity alias ScrubberAuto/Day/Night: that's how the scrubber learns the setting.
 - Interactive: sky fills cut by black lines (sunrise/sunset bold, solar noon medium and broken around the curved
-  date at 12, twilight edges hairline), HHMM sunrise/sunset labels inside the disc. Always: the sun arc on the rim
+  date at 12 (between the moon and sun arcs), twilight edges hairline), HHMM sunrise/sunset labels inside the disc. Always: the sun arc on the rim
   (sunrise to sunset, 4 px, twice the moon's), 24 ticks, center disc with HH over MM, moon arc with phase sprite at
-  transit (red at night), tide dots, a long 24-hour hour hand; no minute hand. Ambient: no fills or lines; a short
-  dash in each sunrise/sunset label's place.
+  transit (red at night; none on a day the moon never rises), tide dots, a long 24-hour hour hand and a thin
+  full-length minute hand over it (both outlined in black). Ambient: no fills or lines; a short dash in each sunrise/sunset
+  label's place.
 - Fonts: JetBrains Mono Thin; ExtraLight for time labels and the date; Regular for NO DATA; a 4-glyph Noto Sans
   Symbols subset (`noto_sans_symbols_seasons.ttf`, OFL) for the equinox/solstice signs (the system shows them as emoji).
 - Easter eggs (never mention them publicly), interactive only, no time labels: an amber line at the exact moment,

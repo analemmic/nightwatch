@@ -55,8 +55,8 @@ object FaceSpec {
     const val PI_LINE_HOURS = 1.983f
     const val PI_SIZE = 24f
     /** Easter-egg symbols sit at EGG_R (x R, the date's radius); their amber line ends at EGG_LINE_R. */
-    const val EGG_R = 0.82f
-    const val EGG_LINE_R = 0.744f
+    const val EGG_R = 0.79f
+    const val EGG_LINE_R = 0.714f
     const val SEASON_SIZE = 22f
     const val TIDE_DOT_R = 2.6f
     const val TIDE_OFF = 7f
@@ -67,12 +67,12 @@ object FaceSpec {
     const val TIME_SIZE = 108.088f
     const val TIME_DY = 48.64f
     /** Bottom date (the scrubber shows the year here). */
-    const val DATE_SIZE = 24f
+    const val DATE_SIZE = 28f
     /** The date (scrubber: the year) curves along this radius at 12; solar noon breaks around it within NOON_BREAK_DEG. */
-    const val DATE_R = 184.5f
-    const val NOON_BREAK_IN = 165.5f
-    const val NOON_BREAK_OUT = 203.5f
-    const val NOON_BREAK_DEG = 14.285f
+    const val DATE_R = 177.75f
+    const val NOON_BREAK_IN = 157.25f
+    const val NOON_BREAK_OUT = 198.25f
+    const val NOON_BREAK_DEG = 16.762f
     const val NOON_W = 3f
     /** The sun's rim arc (sunrise to sunset); sunrise/sunset lines; twilight edges (all black cuts but the ring). */
     const val SUN_RING_W = 4f

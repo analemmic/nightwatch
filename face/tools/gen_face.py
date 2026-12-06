@@ -27,6 +27,7 @@ R = W / 2          # face radius
 DISC = 0.60        # center disc radius: as large as fits inside the sunrise/sunset labels
 HAND_START = DISC + 0.065   # hands begin just outside the moon ring
 HOUR_HAND_END, HOUR_HAND_W = 0.90, 9   # owner 2026-12-04: reaches almost to the ticks, more prominent
+MINUTE_HAND_W, HAND_OUTLINE = 3, 1.5   # owner 2026-12-06: thin full-length minute hand; both hands outlined in black
 HAND_OUT_END = 0.955     # near 12, the outer piece of the hour hand (broken around the date) ends here
 MOON_RING_W = 2          # the moon ring's stroke; the sun ring matches it
 # Owner 2026-12-06: the rim ring is the sun (sunrise to sunset), twice the moon ring's stroke so the two read apart
@@ -55,9 +56,10 @@ MOON_DAYS = 29                         # one sprite per started day of the moon'
 SYNODIC = 29.530589
 TIME_SIZE = (DISC - 0.045 - 0.065) * R / 1.02   # center digits: fill the disc, clear of the moon marker
 TIME_DY = 0.45 * TIME_SIZE
-# Date (owner 2026-11-25: off the crowded bottom): curved along the rim at 12, centered at radius DATE_R. Solar noon
+# Date (owner 2026-11-25: off the crowded bottom): curved at 12, centered at radius DATE_R between the moon and sun arcs. Solar noon
 # breaks around it when it falls within the date's span (NOON_BREAK_DEG), pieces below and above the text.
-DATE_SIZE, DATE_R = 24, 0.82 * R
+DATE_SIZE = 28           # owner 2026-12-06: larger once the full-length hands no longer pass under it
+DATE_R = (DISC * R + MOON_RING_W / 2 + SUN_RING_R - SUN_RING_W / 2) / 2   # centered between the moon and sun arcs
 DATE_GAP = 10
 NOON_BREAK_IN = DATE_R - 0.75 * DATE_SIZE / 2 - DATE_GAP    # the lower piece ends here...
 NOON_BREAK_OUT = DATE_R + 0.75 * DATE_SIZE / 2 + DATE_GAP   # ...the upper one starts here
@@ -80,7 +82,7 @@ PI_LINE_HOURS = 1 + 59 / 60     # 01:59
 PI_SIZE = 24
 # Easter-egg symbols (pi, and the equinox/solstice signs) cap their amber line at the exact moment, at the date's
 # radius (owner 2026-12-06: clear of the sun ring and the ticks), drawn over the hour hand so the line always shows.
-EGG_R = 0.82                    # symbol center radius (x R) = DATE_R
+EGG_R = DATE_R / R              # symbol center radius (x R) = the date's
 EGG_LINE_R = EGG_R - 17 / R     # amber line outer end (x R): just short of the symbol
 # Equinoxes and solstices (owner 2026-11-27): the traditional astronomical sign replaces the hour tick nearest the
 # event, amber line at the exact moment, no time label. Glyphs: Noto Sans Symbols subset (OFL), by local month.
@@ -510,10 +512,13 @@ def sun_labels(p):
 
 
 def hands(p):
-    """24h hour hand reaching nearly to the ticks (white by day, off-white in ambient, muted gray at night); no minute
-    hand (owner 2026-12-05: the rim ring is the sun now). Within NOON_BREAK_DEG of 12 the hand breaks around the date."""
+    """24h hour hand reaching nearly to the ticks (white by day, off-white in ambient, muted gray at night), and a thin
+    full-length minute hand over it in the same color (owner 2026-12-06); both outlined in black (HAND_OUTLINE). Each
+    breaks around the date within NOON_BREAK_DEG of 12."""
     hour = "[HOUR_0_23_MINUTE]*15 - 180"
+    minute = "[MINUTE]*6"
     near = f"(abs({wrap180(hour)}) < {f(NOON_BREAK_DEG)})"   # about 11:03 to 12:57
+    near_m = f"(abs({wrap180(minute)}) < {f(NOON_BREAK_DEG)})"
     cap = HOUR_HAND_W / 2
 
     def make(pal, sfx):
@@ -524,10 +529,24 @@ def hands(p):
         for k, r0, r1, al in [("", HAND_START * R, HOUR_HAND_END * R, f"({near}) ? 0 : 255"),
                               ("_in", HAND_START * R, NOON_BREAK_IN - cap, f"({near}) ? 255 : 0"),
                               ("_out", NOON_BREAK_OUT + cap, HAND_OUT_END * R - cap, f"({near}) ? 255 : 0")]:
-            parts.append(full_part_draw(f"hand_hour{k}{sfx}", radial_line(r0, r1, pal["hand"], HOUR_HAND_W, cap="ROUND"),
-                                        angle_expr=hour, alpha_expr=al))
+            if r1 > r0:   # near 12 a big date can leave no room for a piece
+                parts.append(full_part_draw(f"hand_hour_edge{k}{sfx}", radial_line(r0, r1, "#000000",
+                             HOUR_HAND_W + 2 * HAND_OUTLINE, cap="ROUND"), angle_expr=hour, alpha_expr=al))
+                parts.append(full_part_draw(f"hand_hour{k}{sfx}", radial_line(r0, r1, pal["hand"], HOUR_HAND_W, cap="ROUND"),
+                                            angle_expr=hour, alpha_expr=al))
+        # Minute hand over the hour hand: same length and color, thin, with a black outline (a wider black line under
+        # it) so it reads where the two cross; breaks around the date near :00 like the hour hand near 12.
+        mcap = MINUTE_HAND_W / 2 + HAND_OUTLINE
+        for k, r0, r1, al in [("", HAND_START * R, HOUR_HAND_END * R, f"({near_m}) ? 0 : 255"),
+                              ("_in", HAND_START * R, NOON_BREAK_IN - mcap, f"({near_m}) ? 255 : 0"),
+                              ("_out", NOON_BREAK_OUT + mcap, HAND_OUT_END * R - mcap, f"({near_m}) ? 255 : 0")]:
+            if r1 > r0:
+                parts.append(full_part_draw(f"hand_min_edge{k}{sfx}", radial_line(r0, r1, "#000000",
+                             MINUTE_HAND_W + 2 * HAND_OUTLINE, cap="ROUND"), angle_expr=minute, alpha_expr=al))
+                parts.append(full_part_draw(f"hand_min{k}{sfx}", radial_line(r0, r1, pal["hand"], MINUTE_HAND_W, cap="ROUND"),
+                                            angle_expr=minute, alpha_expr=al))
         return "\n".join(parts)
-    return ("    <!-- Hour hand. -->\n"
+    return ("    <!-- Hour and minute hands. -->\n"
             + group(f"hands_{p.name}_on", make(p.on, ""), variant=ambient(0)) + "\n"
             + group(f"hands_{p.name}_amb", make(p.amb, "_a"), alpha=0, variant=ambient(255)))
 
@@ -661,10 +680,11 @@ def date_text(p):
 
 
 def no_data_badge(p):
-    """Only while the companion hasn't delivered (no location yet, slots empty, or placeholder data)."""
+    """Only while the companion hasn't delivered (no location yet, slots empty, or placeholder data). Keyed on the
+    moon age, which the companion always sends (the transit is absent on days the moon never rises)."""
     return ("    <!-- NO DATA. -->\n"
             + text_part("no_data", C - 60, C + 0.88 * R - 8, 120, 16, 11, p.on["nodata"], '"NO DATA"',
-                        alpha_expr=f'({ref("moonTransit")} < -500) ? 255 : 0', font=FONT_REGULAR))
+                        alpha_expr=f'({ref("moonAge")} < 0) ? 255 : 0', font=FONT_REGULAR))
 
 
 # The face editor previews each palette option at PREVIEW_TIME; at 07:40 Auto would look exactly like Day, so the
