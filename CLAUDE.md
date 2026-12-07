@@ -108,8 +108,9 @@ Angles are clock positions: local time T sits at 15 * (T - 12) degrees, noon at 
   touches both apps (face + day browser/table) needs BOTH APKs reinstalled before the screenshots.
 
 ## Releasing (Google Play: personal account "Analemmic", free, Wear OS-only tracks)
-- Status (2026-12-06): face 3 (1.2.0) and companion 4 (1.3.0) sent to the closed tests for review (`play-closed-4`;
-  the sun-ring redesign). Console still to do: the face's new full description, icon, and both feature graphics. Next: 12+ testers opted in for
+- Status (2026-12-06): face 3 (1.2.0) and companion 4 (1.3.0) approved on the closed tests (`play-closed-4`; the
+  sun-ring redesign); the face's listing is current, the companion's live description predates listing.md (`play/publish.py
+  listing astro --commit` sends it). Next: 12+ testers opted in for
   14 days in a row (https://analemmic.com/nightwatch/#get-it; group nightwatch-dev-testers@googlegroups.com, owner
   approves joins), then apply for production access in the Console, promote both, and cross-link the listings.
 - Each release: bump `versionCode`/`versionName` of the changed app; `python3 face/tools/gen_face.py`; both test
@@ -118,12 +119,16 @@ Angles are clock positions: local time T sits at 15 * (T - 12) degrees, noon at 
   "$REAL_NAME"`, REAL_NAME set only in the shell; the tide database carries no gauge names); refresh the
   screenshots; notes in `play/listing.md` (500 characters max, no easter eggs); `python3 play/publish.py release
   face|astro --bundle .. --name '2 (1.1.0)' --notes .. [--screenshots play/screenshots --glob 'face-*.png']` (a dry
-  run Google validates), then again with `--commit` (sends for review); push `dev`, fast-forward `main` to it, and tag
+  run Google validates), then again with `--commit` (sends for review); if the descriptions, icon, or feature
+  graphic changed, `python3 play/publish.py listing face|astro` (dry run, then `--commit`); push `dev`, fast-forward `main` to it, and tag
   `play-closed-N` locally. `python3 play/publish.py status` lists every track (read-only).
 - publish.py auth, no key file: service account `play-publisher` in the Analemmic Cloud project, impersonated by the
   owner's gcloud configuration `analemmic` (dev@analemmic.com). Play permissions: testing tracks, testers, store
-  listing; not production yet. Console-only (no API): app creation, content forms, declarations (background
-  location: done, with a demo video), the Wear OS review opt-in, production access. Console walkthrough:
+  listing; not production yet. Everything on the store listing goes through the API: never
+  hand the owner listing text, icons, feature graphics, or screenshots to paste (`listing` sends the descriptions from
+  listing.md, the icon, and the feature graphic, skipping what's already live). Console-only (no API): app creation,
+  content forms, declarations (background location: done, with a demo video), the Wear OS review opt-in, production
+  access. Console walkthrough:
   `play/companion-release.md`.
 - Lessons: add the Wear OS form factor (dedicated tracks) before any upload; after the first closed release, opt in
   to the Wear OS review (Advanced settings -> Form factors), or the store says "not compatible" on every watch;

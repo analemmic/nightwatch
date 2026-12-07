@@ -1,7 +1,8 @@
 # Google Play listing text
 
-Copy-paste source for the Play Console. Limits: short description 80 characters, full description 4,000, release
-notes 500 per language. Plain words, Oxford comma; don't mention the equinox/solstice line.
+Source for the store listings: `python3 play/publish.py listing face|astro [--commit]` sends the short and full
+descriptions below, the icon, and the feature graphic (no Console pasting). Limits: short description 80
+characters, full description 4,000, release notes 500 per language. Plain words, Oxford comma; don't mention the equinox/solstice line.
 
 Assets in this folder: icons `nightwatch-icon-512.png` (make_icon.py) and `companion-icon-512.png`; feature graphics
 `nightwatch-feature-1024x500.png` and `companion-feature-1024x500.png` (make_feature.py); Wear OS screenshots in
