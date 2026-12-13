@@ -35,7 +35,7 @@ The companion publishes 7 RANGED_VALUE complications; the face decodes each into
 | 6 | TideSource | t0 * 1440 + t1 | count * 2 + first-is-high | t2 * 1440 + t3 |
 | 7 | ExtrasSource | t4 + 1440 * date-is-day-first | equinox/solstice | moon age * 100 |
 
-Edge = round((dial angle + 180) * 4) + 3000 for a real event (else a noon-window boundary); 6500 = none. Tide times
+Edge = round((clock angle + 180) * 4) + 3000 for a real event (else a noon-window boundary); 6500 = none. Tide times
 are minutes after local midnight. Anything not shaped like this decodes as ABSENT (-999); the face hides values
 below -500. Slot 8 is free.
 - Slots bind by POSITION and the runtime remembers: after changing SLOTS or renaming a source,
@@ -46,13 +46,16 @@ below -500. Slot 8 is free.
   city and its own nearest city has a different UTC offset). Tides follow it.
 
 ## Dial
-Angles are clock positions: local time T sits at 15 * (T - 12) degrees, noon at the top. Canvas 450, R 225.
+Midnight at the top (owner 2026-12-13; noon was). Clock angle = 15 * (T - 12) for local time T (noon = 0): all the
+companion computes and sends. Dial angle = clock angle + `DIAL_ROT` (180; 0 = noon at the top), applied only by the
+face's decoding (gen_face `dial`, `dial_of_hours`) and the scrubber (`Snapshot.onDial`), always as an expression so it
+can become a face setting. Date, hand breaks, preview split: screen-fixed. Canvas 450, R 225.
 - Palettes NIGHT/DAY from the Palette setting (`[CONFIGURATION.palette]`); Auto = day from sunrise to sunset (no
   data = night). Ambient = same palette pre-dimmed, never alpha. Each element is built per palette in two masked
   groups; the editor's Auto preview (frozen clock at PREVIEW_TIME) shows night left, day right.
 - Center tap launches activity alias ScrubberAuto/Day/Night: that's how the scrubber learns the setting.
 - Interactive: sky fills cut by black lines (sunrise/sunset bold, solar noon medium and broken around the curved
-  date at 12 (between the moon and sun arcs), twilight edges hairline), HHMM sunrise/sunset labels inside the disc. Always: the sun arc on the rim
+  date at the top (between the moon and sun arcs), twilight edges hairline), HHMM sunrise/sunset labels inside the disc. Always: the sun arc on the rim
   (sunrise to sunset, 4 px, twice the moon's; then civil and nautical twilight at 65% and 30% brightness, cut by the
   sunrise/sunset and civil/nautical lines), 24 ticks, center disc with HH over MM, moon arc with phase sprite at
   transit (red at night; none on a day the moon never rises), tide dots, a long 24-hour hour hand and a thin
@@ -108,9 +111,8 @@ Angles are clock positions: local time T sits at 15 * (T - 12) degrees, noon at 
   touches both apps (face + day browser/table) needs BOTH APKs reinstalled before the screenshots.
 
 ## Releasing (Google Play: personal account "Analemmic", free, Wear OS-only tracks)
-- Status (2026-12-06): face 3 (1.2.0) and companion 4 (1.3.0) approved on the closed tests (`play-closed-4`; the
-  sun-ring redesign); the face's listing is current, the companion's live description predates listing.md (`play/publish.py
-  listing astro --commit` sends it). Next: 12+ testers opted in for
+- Status (2026-12-13): face 4 (1.3.0) and companion 5 (1.4.0) sent for review on the closed tests (`play-closed-5`;
+  midnight at the top), with both listings (descriptions, icon, feature graphics, screenshots). Next: 12+ testers opted in for
   14 days in a row (https://analemmic.com/nightwatch/#get-it; group nightwatch-dev-testers@googlegroups.com, owner
   approves joins), then apply for production access in the Console, promote both, and cross-link the listings.
 - Each release: bump `versionCode`/`versionName` of the changed app; `python3 face/tools/gen_face.py`; both test

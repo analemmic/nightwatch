@@ -1,19 +1,24 @@
 """Play listing icon for the Nightwatch face (512x512 PNG): a schematic 24-hour dial in the night palette (owner
-2026-12-06: dark mode, it's called Nightwatch). Sky band on top between sunrise and sunset with a twilight margin, cut
+2026-12-06: dark mode, it's called Nightwatch), oriented like the face. Sky band between sunrise and sunset with a twilight margin, cut
 by black sunrise/sunset lines and hairline twilight edges; the bold sun arc on the rim; hour ticks at 00/06/12/18; the
 center disc; the thin moon arc with the red moon; the 24-hour hand. Run from the repo root: python3 play/make_icon.py"""
 import math
+import sys
+from pathlib import Path
 from PIL import Image, ImageDraw
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "face" / "tools"))
+from gen_face import DIAL_ROT  # noqa: E402  the face's orientation (180: midnight at the top)
+
 B = 2048; C = B / 2; R = B * 0.40          # drawn 4x, downsampled for smooth edges
-SR, SS, HAND = 7.0, 17.0, 15.2             # sunrise, sunset, hour hand (clock hours)
+SR, SS, HAND = 7.0, 17.0, 21.0             # sunrise, sunset, hour hand (clock hours)
 MOONRISE, MOONSET, MOON = 20.5, 30.5, 1.5  # moon arc (wraps past midnight) and its transit
 TW = 1.3                                   # twilight margin (hours)
 DISC = 0.55                                # center disc (x R)
 NIGHT, TWILIGHT, DAY = "#160403", "#3a0b08", "#5e120c"
 SUN, RED, HAND_C = "#ff2a1a", "#c41a10", "#9d9893"
 
-def deg(t): return 15 * (t - 12) - 90       # clock hour -> PIL angle (noon at the top)
+def deg(t): return 15 * (t - 12) + float(DIAL_ROT) - 90   # clock hour -> PIL angle (as on the face)
 def pt(t, r): a = math.radians(deg(t)); return (C + r * math.cos(a), C + r * math.sin(a))
 
 im = Image.new("RGB", (B, B), "#000000"); d = ImageDraw.Draw(im)

@@ -3,7 +3,7 @@
 Goals, values, and constraints, so changes don't undo something on purpose. The current spec is CLAUDE.md and the code.
 
 ## Goals
-- **The whole day at a glance.** A 24-hour dial with noon at the top shows where you are between sunrise and sunset,
+- **The whole day at a glance.** A 24-hour dial with midnight at the top shows where you are between sunrise and sunset,
   how much light is left, when the moon is up, and when the tide turns.
 - **Show what people see on the ground.** True sunrise and sunset (upper limb plus refraction, as weather apps), each
   twilight level on its own, events where they happen on the clock rather than where they are in the sky.
@@ -45,7 +45,9 @@ Goals, values, and constraints, so changes don't undo something on purpose. The 
   separate them; solar noon's line sits between in weight. All black, so no lit lines; none in ambient, where a short
   dash in each time's place marks sunrise and sunset. Exact times are in the day table.
 - **Times sit inside the disc** at the root of their line, on black, so the sky stays clean.
-- **The date curves along the rim at 12.** The bottom belongs to the system's media and notification icons.
+- **Midnight at the top** (2026-12-13), like classic 24-hour watches; noon at the bottom. Noon at the top came first;
+  the orientation is one constant (DIAL_ROT), kept switchable so it can become a setting.
+- **The date curves along the rim at the top.** The bottom belongs to the system's media and notification icons.
 - **Solar noon is a thin black cut through the sky fill** to the edge, interactive only: it anchors the dial's
   symmetry without adding a lit line, and breaks around the date.
 - **Few lines, for glanceability.** One long, bold 24-hour hand, and a thin (3 px) full-length minute hand over it,
@@ -54,7 +56,8 @@ Goals, values, and constraints, so changes don't undo something on purpose. The 
 - **The moon is a thin arc while it's up**, with its phase drawn at the transit; no phase on a day it never rises
   (high latitudes), on the face and in the day table alike. **Tides are dots**: high outside the
   moon ring, low inside.
-- **Ticks turn black inside the lit sky** so they don't vanish against the fills.
+- **Ticks are one color** per palette (red at night, near-white by day), over black or the sky fills, in both modes
+  (2026-12-13: black ticks inside the sky vanished against the sun ring).
 - **Date order follows the user's preference**, not a locale list.
 
 ## Behavior

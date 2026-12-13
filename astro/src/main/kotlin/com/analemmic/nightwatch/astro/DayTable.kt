@@ -7,7 +7,7 @@ import java.time.temporal.ChronoUnit
 
 /**
  * Today's events (local calendar date) as rows for the tap-to-open table (owner 2026-11-23): sun, twilights, solar
- * noon, moon, tides, equinox/solstice, in time order. Clock times like weather apps (not dial angles).
+ * noon, moon, tides, equinox/solstice, in time order. Clock times like weather apps (not angles).
  */
 object DayTable {
     /** Which face element a row belongs to: picks its text color in the day palette (owner 2026-11-24). */

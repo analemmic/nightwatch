@@ -6,7 +6,7 @@ import java.time.ZonedDateTime
 
 /** Day / night palette choice (owner 2026-11-24), shared by the scrubber and the day table. Mirrors gen_face is_day. */
 object Palettes {
-    /** Dial angle of a local clock time (noon at top, clockwise). */
+    /** Clock angle of a local time (noon = 0, clockwise; orientation-free: see Astro). */
     fun angle(t: ZonedDateTime): Float = 15f * (t.hour + t.minute / 60f - 12f)
 
     /** True while [angle] lies between the snapshot's true sunrise and sunset (polar day: always; polar night: never). */

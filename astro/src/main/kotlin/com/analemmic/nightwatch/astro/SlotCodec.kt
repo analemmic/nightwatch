@@ -47,7 +47,7 @@ object SlotCodec {
     fun lo(d: Data) = (-d.min - Codec.OFFSET).roundToInt()
     fun hi(d: Data) = (d.max - Codec.OFFSET).roundToInt()
 
-    /** Dial angle of an edge, or ABSENT. */
+    /** Clock angle of an edge, or ABSENT (the face adds DIAL_ROT when it decodes). */
     fun angle(enc: Int): Float =
         if (enc > Codec.EDGE_NONE - 500 || enc < 0) ABSENT else (enc % Codec.EDGE_REAL) / Codec.EDGE_SCALE.toFloat() - 180f
 

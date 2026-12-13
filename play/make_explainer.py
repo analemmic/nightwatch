@@ -1,6 +1,6 @@
 """Marketing explainer (1200x1200 PNG; the analemmic.com home page and social posts): the day face with six
-callouts. Source: a 1000 px emulator screenshot (AVD nwbig) of the day face at St. John's (47.5615, -52.7126),
-2026-12-06 15:33 local; the callout targets below are measured on that scene, so recapture the same scene after a
+callouts. Source: a 1000 px emulator screenshot (AVD nwbig) of the day face (midnight at the top) at St. John's
+(47.5615, -52.7126), 2026-12-13 09:50 local; the callout targets below are measured on that scene, so recapture the same scene after a
 visual change (CLAUDE.md, screenshots at a chosen hour). Rendered at 2x and downsampled. Leaders run radially from
 the element to just outside the face, then to the label, so no line crosses the dial.
   python3 play/make_explainer.py face-1000.png out.png"""
@@ -31,25 +31,18 @@ def P(angle, r):
     return (500 + 500 * r * math.sin(a), 500 - 500 * r * math.cos(a))
 
 
-T = {  # element targets in screenshot coordinates (1000 px face), checked against the day table
-    "hour": P(19.75, 0.80),
-    "minutes": P(80, 0.989),
-    "sunrise": P(-66.75, 0.86),
-    "sunset": P(62.75, 0.86),
-    "noon": P(-2.25, 0.955),   # the upper piece, above the date
-    "daylight": P(-35, 0.82),
-    "daylight_r": P(42, 0.82),
-    "twilight": P(-86, 0.88),
-    "moon_arc": P(-118, 0.60),
-    "moon": (340, 246),
-    "sun_ring": P(-55, 0.985),
-    "tide_high": (186, 546),
-    "tide_low": (375, 243),
-    "date": (500, 98),
-    "time": (630, 610),
-    "hour_tip": P(53.25, 0.90),   # just past the hand's rounded tip, so the arrow stays visible
-    "center": (655, 560),
-    "night": (545, 880),          # the black night sky at the bottom         # black space right of the digits
+T = {  # element targets in screenshot coordinates (1000 px face), measured on the scene above
+    "sunset": P(242.5, 0.47),      # the 1610 sunset label (16:10) inside the disc: the arrow tip lands on it
+    "moon": (258, 678),
+    "tide_high": (371, 211),
+    "hour_tip": P(147.5, 0.90),    # just past the hand's rounded tip (09:50), so the arrow stays visible
+    "center": (660, 440),          # black space right of the digits
+    "night": P(37.5, 0.78),        # the black night sky at the top, between ticks
+}
+# Leaders leave the face radially from their element, unless listed here: the dial angle (degrees clockwise from the
+# top) where the leader leaves instead, so its label can sit elsewhere and the arrow runs across to the element.
+VIA = {
+    "sunset": 280,                 # above 18:00 in the west, so Sun sits midway between Tides and Moon
 }
 
 
@@ -100,7 +93,7 @@ class Canvas:
 
     def callout(self, key, y, title, desc=(), side=None, col=None, tsize=28, dsize=21, tcolor=INK):
         tx, ty = self.t(key)
-        ang = math.atan2(tx - self.cx, -(ty - self.cy))
+        ang = self.leave_angle(key)
         side = side or ("left" if tx < self.cx else "right")
         ex, ey = self.cx + (self.fr + 22) * math.sin(ang), self.cy - (self.fr + 22) * math.cos(ang)
         if col is None:
@@ -119,10 +112,17 @@ class Canvas:
         base = self.arrow((ex, ey), (tx, ty))
         self.line([(lx, ly), (ex, ey), base])
 
-    def exit_point(self, key):
+    def leave_angle(self, key):
+        """Where the leader leaves the face (radians): radially out from the element, or at VIA[key]."""
+        if key in VIA:
+            return math.radians(VIA[key])
         tx, ty = self.t(key)
-        ang = math.atan2(tx - self.cx, -(ty - self.cy))
-        return self.cx + (self.fr + 22) * math.sin(ang), self.cy - (self.fr + 22) * math.cos(ang), tx < self.cx
+        return math.atan2(tx - self.cx, -(ty - self.cy))
+
+    def exit_point(self, key):
+        ang = self.leave_angle(key)
+        return (self.cx + (self.fr + 22) * math.sin(ang), self.cy - (self.fr + 22) * math.cos(ang),
+                math.sin(ang) < 0)
 
     def layout(self, items, tsize=28, dsize=21, gap=26, top=150, bottom=None):
         """items: (key, title, desc, tcolor). Labels on the side of their element, ordered by where the leader
@@ -185,7 +185,7 @@ class Canvas:
 def explainer():
     c = Canvas(1200, 1200, 520, (340, 350))
     c.title("Sun, moon, and tides at a glance", y=56, size=44)
-    c.layout([("sun_ring", "Sun", ["twilight, sunrise,", "sunset, solar noon"], AMBER),
+    c.layout([("sunset", "Sun", ["twilight, sunrise,", "sunset, solar noon"], AMBER),
               ("moon", "Moon", ["rise, set,", "and phase"], AMBER),
               ("tide_high", "Tides", ["high outside,", "low inside"], AMBER),
               ("hour_tip", "Clock", ["24-hour hand", "and minute hand"], AMBER),

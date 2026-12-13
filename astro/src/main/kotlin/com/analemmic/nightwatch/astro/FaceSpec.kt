@@ -6,7 +6,7 @@ package com.analemmic.nightwatch.astro
 /** One of the face's palettes (interactive mode). fills: astronomical, nautical, civil, day; whiskers: sunrise/sunset,
  *  civil, nautical, astronomical. */
 class Palette(
-    val fills: IntArray, val whiskers: IntArray, val tickMajor: Int, val tickMinor: Int, val noon: Int,
+    val fills: IntArray, val whiskers: IntArray, val tick: Int, val noon: Int,
     val label: Int, val moon: Int, val tide: Int, val digits: Int, val date: Int, val scrubDate: Int,
     val moonSprite: Int,
 )
@@ -23,6 +23,8 @@ object Codec {
 
 object FaceSpec {
     const val W = 450f
+    /** Dial angle = clock angle (local time T -> 15 * (T - 12)) + DIAL_ROT: midnight at the top. */
+    const val DIAL_ROT = 180f
     const val C = 225f
     const val R = 225f
     const val DISC = 0.6f
@@ -35,15 +37,15 @@ object FaceSpec {
     val NIGHT = Palette(
         fills = intArrayOf(0xFF260504.toInt(), 0xFF300705.toInt(), 0xFF3A0906.toInt(), 0xFF440A06.toInt()),
         whiskers = intArrayOf(0xFFC41A10.toInt(), 0xFFA7160E.toInt(), 0xFF89120B.toInt(), 0xFF6C0E09.toInt()),
-        tickMajor = 0xFFC41A10.toInt(), tickMinor = 0xFF82140C.toInt(), noon = 0xFF9D150D.toInt(),
+        tick = 0xFFC41A10.toInt(), noon = 0xFF9D150D.toInt(),
         label = 0xFFFF2A1A.toInt(), moon = 0xFFC41A10.toInt(), tide = 0xFFC41A10.toInt(),
-        digits = 0xFFC41A10.toInt(), date = 0xFFFF5038.toInt(), scrubDate = 0xFFC41A10.toInt(),
+        digits = 0xFFC41A10.toInt(), date = 0xFFFF2A1A.toInt(), scrubDate = 0xFFC41A10.toInt(),
         moonSprite = 0xFFC41A10.toInt(),
     )
     val DAY = Palette(
         fills = intArrayOf(0xFF0B0F24.toInt(), 0xFF0F1733.toInt(), 0xFF142145.toInt(), 0xFF1B2D5C.toInt()),
         whiskers = intArrayOf(0xFFFFC24A.toInt(), 0xFFFF8A3D.toInt(), 0xFFE0507A.toInt(), 0xFF8A64D6.toInt()),
-        tickMajor = 0xFFE6E9EE.toInt(), tickMinor = 0xFF7C8594.toInt(), noon = 0xFFA8823A.toInt(),
+        tick = 0xFFE6E9EE.toInt(), noon = 0xFFA8823A.toInt(),
         label = 0xFFFFC24A.toInt(), moon = 0xFFD6DCE6.toInt(), tide = 0xFF3FC6E0.toInt(),
         digits = 0xFFE8EDF4.toInt(), date = 0xFFAEB7C4.toInt(), scrubDate = 0xFFFFFFFF.toInt(),
         moonSprite = 0xFFFFFFFF.toInt(),
@@ -68,7 +70,7 @@ object FaceSpec {
     const val TIME_DY = 48.64f
     /** Bottom date (the scrubber shows the year here). */
     const val DATE_SIZE = 28f
-    /** The date (scrubber: the year) curves along this radius at 12; solar noon breaks around it within NOON_BREAK_DEG. */
+    /** The date (scrubber: the year) curves along this radius at the top; solar noon breaks around it within NOON_BREAK_DEG. */
     const val DATE_R = 177.75f
     const val NOON_BREAK_IN = 157.25f
     const val NOON_BREAK_OUT = 198.25f

@@ -38,14 +38,15 @@ data class Snapshot(
     val nautical: Band,
     val astro: Band,
     val moon: Band,      // moonrise -> moonset, as marker angles at those instants
-    val season: Float = ABSENT, // dial angle of today's equinox/solstice (local date), else ABSENT
-    val solarNoon: Float = ABSENT, // dial angle of today's solar noon (sun highest), local date
+    val season: Float = ABSENT, // clock angle of today's equinox/solstice (local date), else ABSENT
+    val solarNoon: Float = ABSENT, // clock angle of today's solar noon (sun highest), local date
     val moonAge: Float = ABSENT, // days since new moon, [0, 29.53): picks the face's phase sprite
     val tides: Tides.Day? = null, // today's high/low waters at the nearest gauge within 50 km, else null
-    val moonTransit: Float = ABSENT, // dial angle of today's moon transit ("lunar noon"): the face's moon marker
+    val moonTransit: Float = ABSENT, // clock angle of today's moon transit ("lunar noon"): the face's moon marker
 )
 
-/** All dial angles are clock positions: an event at local clock time T sits at 15 * (T - 12) (noon at the top). */
+/** All angles here are clock angles: an event at local clock time T sits at 15 * (T - 12) (noon = 0, the noon-to-noon
+ *  window's middle). The face and the scrubber turn them onto the dial by FaceSpec.DIAL_ROT (midnight at the top). */
 object Astro {
 
     fun compute(lat: Double, lon: Double, now: ZonedDateTime, tideStation: Tides.Station? = null): Snapshot {
@@ -83,10 +84,10 @@ object Astro {
         else -> Band(sinceNoon(rise!!), 360f, true, false)
     }.also { if (alwaysDown && it != Band.NONE) error("always down but $it") }
 
-    /** Dial angle measured clockwise from the window start (noon at top), in (0, 360]. */
+    /** Clock angle measured clockwise from the window start (noon), in (0, 360]. */
     private fun sinceNoon(angle: Float): Float = ((angle % 360f) + 360f) % 360f
 
-    /** Dial angle of a local clock time, rounded to the whole minute (labels show HHMM). */
+    /** Clock angle of a local clock time, rounded to the whole minute (labels show HHMM). */
     fun clockAngle(t: ZonedDateTime): Float {
         val minutes = (t.hour * 60 + t.minute + t.second / 60.0).roundToInt() % 1440
         return 15f * (minutes / 60f - 12f)
@@ -171,7 +172,7 @@ object Astro {
     private const val LUNAR_DAY_S = 89_428L        // 24.8412 h
 
     /**
-     * Dial angle for the face's moon marker (owner 2026-11-23: the marker sits at the moon's transit, "lunar noon").
+     * Clock angle for the face's moon marker (owner 2026-11-23: the marker sits at the moon's transit, "lunar noon").
      * Today's transit; on the ~1 day a month without one, the nearest transit just before or after the date.
      * ABSENT when that transit is below the horizon (owner 2026-12-06): the moon never comes up, so no phase marker.
      */

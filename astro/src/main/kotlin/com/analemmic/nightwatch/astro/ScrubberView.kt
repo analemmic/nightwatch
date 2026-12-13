@@ -124,18 +124,19 @@ class ScrubberView(context: Context) : View(context) {
     override fun onDraw(canvas: Canvas) {
         canvas.save()
         canvas.scale(width / FaceSpec.W, height / FaceSpec.W)
-        snapshot?.let { s ->
+        val dialSnapshot = snapshot?.onDial()
+        dialSnapshot?.let { s ->
             skyFills(canvas, s)
-            ticks(canvas, s)
+            ticks(canvas)
             twilightLines(canvas, s)
             noonLine(canvas, s)
             whiskers(canvas, s)
             season(canvas, s)
             piDay(canvas)
             sunRing(canvas, s)
-        } ?: ticks(canvas, null)
+        } ?: ticks(canvas)
         centerDisc(canvas)
-        snapshot?.let { s ->
+        dialSnapshot?.let { s ->
             moonRing(canvas, s)
             tides(canvas, s)
             timeLabels(canvas, s)
@@ -147,7 +148,16 @@ class ScrubberView(context: Context) : View(context) {
 
     private fun present(a: Float) = a > -500f // the face hides anything below -500 (ABSENT)
 
-    /** Canvas arc angles start at 3 o'clock; the dial's start at the top (noon). */
+    // Like the face (gen_face dial): the snapshot's clock angles (noon = 0) turned onto the dial by DIAL_ROT, once.
+    // Everything below draws in dial angles (clockwise from the top).
+    private fun dial(clock: Float) = if (present(clock)) clock + FaceSpec.DIAL_ROT else clock
+    private fun Band.onDial() = if (present(start)) copy(start = dial(start), end = dial(end)) else this
+    private fun Snapshot.onDial() = copy(sun = sun.onDial(), civil = civil.onDial(), nautical = nautical.onDial(),
+        astro = astro.onDial(), moon = moon.onDial(), season = dial(season), solarNoon = dial(solarNoon),
+        moonTransit = dial(moonTransit))
+    private fun dialOfHours(h: Float) = 15f * (h - 12f) + FaceSpec.DIAL_ROT
+
+    /** Canvas arc angles start at 3 o'clock; the dial's start at the top. */
     private fun arcRect(r: Float) = RectF(C - r, C - r, C + r, C + r)
 
     private fun radial(canvas: Canvas, angle: Float, r0: Float, r1: Float, color: Int, width: Float, round: Boolean = false) {
@@ -169,15 +179,11 @@ class ScrubberView(context: Context) : View(context) {
         }
     }
 
-    private fun ticks(canvas: Canvas, s: Snapshot?) {
-        val n = s?.nautical
+    /** One color for all 24 ticks, over black or fill (gen_face ticks). */
+    private fun ticks(canvas: Canvas) {
         for (i in 0 until 24) {
-            val t = 15f * i
-            val inside = n != null && present(n.start) && present(n.end) &&
-                (((t - n.start) % 360f + 360f) % 360f) <= n.end - n.start
-            val major = i % 6 == 0
-            val color = if (inside) Color.BLACK else if (major) p.tickMajor else p.tickMinor
-            if (major) radial(canvas, t, FaceSpec.TICK_OUT_R, FaceSpec.TICK_MAJOR_R * RF, color, 7f) else radial(canvas, t, FaceSpec.TICK_OUT_R, FaceSpec.TICK_MINOR_R * RF, color, 4f)
+            if (i % 6 == 0) radial(canvas, 15f * i, FaceSpec.TICK_OUT_R, FaceSpec.TICK_MAJOR_R * RF, p.tick, 7f)
+            else radial(canvas, 15f * i, FaceSpec.TICK_OUT_R, FaceSpec.TICK_MINOR_R * RF, p.tick, 4f)
         }
     }
 
@@ -187,8 +193,9 @@ class ScrubberView(context: Context) : View(context) {
     /** Pi Day (03.14, gen_face pi_day): an amber line at 01:59 capped by a tiny amber pi. */
     private fun piDay(canvas: Canvas) {
         if (!isPiDay()) return
-        radial(canvas, 15f * (FaceSpec.PI_LINE_HOURS - 12f), 0f, FaceSpec.EGG_LINE_R * RF, FaceSpec.AMBER, 3f)
-        rimSymbol(canvas, 15f * (FaceSpec.PI_LINE_HOURS - 12f), "\u03c0", FaceSpec.PI_SIZE, labelText) // caps the line
+        val a = dialOfHours(FaceSpec.PI_LINE_HOURS)
+        radial(canvas, a, 0f, FaceSpec.EGG_LINE_R * RF, FaceSpec.AMBER, 3f)
+        rimSymbol(canvas, a, "\u03c0", FaceSpec.PI_SIZE, labelText) // caps the line
     }
 
     /** An easter-egg symbol, upright, at the date's radius at [angle], capping its amber line (gen_face EGG_R). */
@@ -263,7 +270,7 @@ class ScrubberView(context: Context) : View(context) {
 
     /** HHMM inside the disc on the line's axis at [angle], reading left-to-right on both halves (gen_face time_label). */
     private fun label(canvas: Canvas, angle: Float, color: Int = p.label) {
-        val m = ((angle / 15f + 12f) * 60f).roundToInt()
+        val m = (((angle - FaceSpec.DIAL_ROT) / 15f + 12f) * 60f).roundToInt()
         val mm = ((m % 1440) + 1440) % 1440
         val cy = C - FaceSpec.LABEL_R
         canvas.save()
@@ -273,13 +280,13 @@ class ScrubberView(context: Context) : View(context) {
         canvas.restore()
     }
 
-    /** Text along the rim at 12, centered on radius DATE_R (gen_face curved_text), in the label font. */
+    /** Text along the rim at the top, centered on radius DATE_R (gen_face curved_text), in the label font. */
     private fun curved(canvas: Canvas, s: String, size: Float, color: Int) {
         labelText.textSize = size; labelText.color = color
         val fm = labelText.fontMetrics
         val r = FaceSpec.DATE_R + (fm.ascent + fm.descent) / 2f // glyphs grow outward from the baseline: center them on DATE_R
         val path = android.graphics.Path().apply { addArc(RectF(C - r, C - r, C + r, C + r), 180f, 180f) }
-        canvas.drawTextOnPath(s, path, 0f, 0f, labelText) // CENTER align centers it on the path: at 12
+        canvas.drawTextOnPath(s, path, 0f, 0f, labelText) // CENTER align centers it on the path: at the top
     }
 
     private fun centered(canvas: Canvas, s: String, cx: Float, cy: Float, size: Float, color: Int, paint: Paint = text) {
@@ -310,7 +317,7 @@ class ScrubberView(context: Context) : View(context) {
         fill.color = p.tide
         d.minutes.forEachIndexed { i, t ->
             val high = (i % 2 == 0) == d.firstHigh
-            canvas.save(); canvas.rotate(t / 4f - 180f, C, C)
+            canvas.save(); canvas.rotate(dialOfHours(t / 60f), C, C)
             canvas.drawCircle(C, C - rd + if (high) -FaceSpec.TIDE_OFF else FaceSpec.TIDE_OFF, FaceSpec.TIDE_DOT_R, fill)
             canvas.restore()
         }

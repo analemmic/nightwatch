@@ -77,6 +77,24 @@ class GeneratedFace(unittest.TestCase):
                     if k != "name":
                         self.assertRegex(c, r"^#[0-9a-f]{6}$", f"{pal['name']}.{k}")
 
+    def test_both_orientations_generate(self):
+        # DIAL_ROT is read only inside expressions, so it can become a face setting later; both values must build.
+        saved = g.DIAL_ROT
+        try:
+            for rot in ("0", "180"):
+                g.DIAL_ROT = rot
+                root = ET.fromstring(g.watchface_xml())
+                self.assertTrue(any(f"+ {rot}" in (t.get("value") or "") for t in root.iter("Transform")))
+                self.assertIn(f"const val DIAL_ROT = {rot}f", g.kotlin_spec())
+        finally:
+            g.DIAL_ROT = saved
+
+    def test_no_angle_is_baked_into_the_layout(self):
+        # Only the symmetric hour ticks may use a static angle; everything time-placed rotates through DIAL_ROT.
+        for el in self.root.iter():
+            if el.get("angle") is not None:
+                self.assertRegex(el.get("name") or "", r"^tick_\d\d$", f"{el.tag} {el.get('name')}")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=1)
