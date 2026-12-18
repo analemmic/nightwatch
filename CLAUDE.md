@@ -61,12 +61,14 @@ can become a face setting. Date, hand breaks, preview split: screen-fixed. Canva
   transit (red at night; none on a day the moon never rises), tide dots, a long 24-hour hour hand and a thin
   full-length minute hand over it (both outlined in black). Ambient: no fills or lines; a short dash in each sunrise/sunset
   label's place.
-- Fonts: JetBrains Mono Thin; ExtraLight for time labels and the date; Regular for NO DATA; a 4-glyph Noto Sans
-  Symbols subset (`noto_sans_symbols_seasons.ttf`, OFL) for the equinox/solstice signs (the system shows them as emoji).
+- Fonts: JetBrains Mono Thin; ExtraLight for time labels and the date; Regular for NO DATA; an 8-glyph Noto Sans
+  Symbols subset (`noto_sans_symbols_seasons.ttf`, OFL) for the equinox/solstice and cross-quarter signs (the system shows them as emoji).
 - Easter eggs (never mention them publicly), interactive only, no time labels: an amber line at the exact moment,
   capped by an amber symbol at the date's radius (EGG_R), drawn over the hour hand. Equinoxes/solstices: the astronomical
-  sign by local month (♈ ♋ ♎ ♑). Pi Day (03.14, MM.DD date order only): π, line at 01:59. The day
-  browser and the day table show the same symbols. Previews: `NW_FORCE_PI_DAY=1` or `NW_FORCE_SEASON_MONTH=3|6|9|12`
+  sign by local month (♈ ♋ ♎ ♑); cross-quarters (sun at 315/45/135/225°): the fixed sign it's halfway
+  through (♒ ♉ ♌ ♏; table: "Feb x-quarter"). All eight from one VSOP87 solver (`Seasons.kt`), tested against JPL
+  Horizons. Pi Day (03.14, MM.DD date order only): π, line at 01:59. The day
+  browser and the day table show the same symbols. Previews: `NW_FORCE_PI_DAY=1` or `NW_FORCE_SEASON_MONTH=2|3|5|6|8|9|11|12`
   before `python3 face/tools/gen_face.py` (test builds only; regenerate without them before committing), plus a
   simulated event day for the season line.
 - Corner cases: each twilight level independent; the night is the noon-to-noon window; a missing moonrise/set is

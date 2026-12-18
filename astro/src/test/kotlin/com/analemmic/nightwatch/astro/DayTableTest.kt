@@ -77,6 +77,12 @@ class DayTableTest {
     }
 
     @Test
+    fun crossQuarterRowOnTheDay() {   // JPL Horizons: 2026-02-03 20:02 UT
+        val rows = DayTable.rows(40.71, -74.01, ZonedDateTime.parse("2026-02-03T12:00:00-05:00[America/New_York]"), null)
+        assertTrue(rows.any { it.label == "Feb x-quarter" && it.emoji == "\u2652" && it.time == "15:02" })
+    }
+
+    @Test
     fun piDayRowOnlyWhereDatesReadMonthFirst() {
         val piDay = ZonedDateTime.parse("2027-03-14T12:00:00-04:00[America/New_York]")
         val us = DayTable.rows(40.71, -74.01, piDay, null, monthFirst = true)

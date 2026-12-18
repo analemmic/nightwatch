@@ -17,7 +17,8 @@ Goals, values, and constraints, so changes don't undo something on purpose. The 
 - **The hands stand out.** Only the hands are bright white by day; nothing else may be mistaken for them.
 - **Sleek over explanatory.** No on-face indicators for guesses, sources, or modes. Easter eggs are unadvertised and
   carry no time labels (nothing may crowd the big digits): an amber line at the moment, capped on the rim by an amber
-  symbol where a tick would be. Equinoxes and solstices get their astronomical signs; Pi Day (only where dates read
+  symbol where a tick would be. Equinoxes and solstices get their astronomical signs, and the cross-quarters
+  (2026-12-18) the fixed sign the sun is halfway through, named by month ("Feb x-quarter") to stay hemisphere-agnostic; Pi Day (only where dates read
   MM.DD) gets a pi at 01:59. The day table names them, with the same symbols.
 - **Private and offline.** Everything is computed on the watch; no data leaves it. No network, accounts, or analytics.
 - **Honest numbers.** Predictions are approximate and labeled "not for navigation". Fast paths are tested against

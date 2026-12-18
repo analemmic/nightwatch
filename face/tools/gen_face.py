@@ -107,11 +107,13 @@ PI_SIZE = 24
 # radius (owner 2026-12-06: clear of the sun ring and the ticks), drawn over the hour hand so the line always shows.
 EGG_R = DATE_R / R              # symbol center radius (x R) = the date's
 EGG_LINE_R = EGG_R - 17 / R     # amber line outer end (x R): just short of the symbol
-# Equinoxes and solstices (owner 2026-11-27): the traditional astronomical sign replaces the hour tick nearest the
-# event, amber line at the exact moment, no time label. Glyphs: Noto Sans Symbols subset (OFL), by local month.
+# Equinoxes and solstices (owner 2026-11-27): the traditional astronomical sign of the event, amber line at the exact
+# moment, no time label; cross-quarters too (owner 2026-12-18: sun at 15 deg of a fixed sign, its sign). Glyphs: Noto
+# Sans Symbols subset (OFL), by local month (each event's local date is always in its month).
 FONT_SYMBOLS = "noto_sans_symbols_seasons"
 SEASON_SIZE = 22
-SEASON_GLYPHS = {3: "\u2648", 6: "\u264b", 9: "\u264e", 12: "\u2651"}   # Aries, Cancer, Libra, Capricorn
+SEASON_GLYPHS = {3: "\u2648", 6: "\u264b", 9: "\u264e", 12: "\u2651",    # Aries, Cancer, Libra, Capricorn
+                 2: "\u2652", 5: "\u2649", 8: "\u264c", 11: "\u264f"}    # Aquarius, Taurus, Leo, Scorpio
 SEASON_MONTH = os.environ.get("NW_FORCE_SEASON_MONTH") or "[MONTH]"     # test builds: force the sign shown
 OFF_WHITE = "#d9cfc4"    # day ambient hands and moon sprite
 NIGHT_INK = "#7d7873"    # muted warm gray: the night palette's hands and moon sprite
@@ -479,12 +481,12 @@ def time_label(p, name, theta, color, alpha_expr):
 
 
 def season_today():
-    """True on the local day of an equinox or solstice (the companion sends its clock angle)."""
+    """True on the local day of an equinox, solstice, or cross-quarter (the companion sends its clock angle)."""
     return f"({ref('seasonEvent')} > -500)"
 
 
 def season_marker(p):
-    """On the local day of an equinox or solstice: an amber line at the exact moment, capped at EGG_R by the event's
+    """On the local day of an equinox, solstice, or cross-quarter: an amber line at the exact moment, capped at EGG_R by the event's
     astronomical sign (upright; chosen by the local month). No time label. Interactive only."""
     th = ref("seasonEvent")
     box = SEASON_SIZE + 6
@@ -493,7 +495,7 @@ def season_marker(p):
                   template=g, angle_expr=f"-({th})", alpha_expr=f"({SEASON_MONTH} == {m}) ? 255 : 0",
                   font=FONT_SYMBOLS)
         for m, g in SEASON_GLYPHS.items())
-    return ("    <!-- Equinox/solstice (only on that day): line at the moment, capped by its sign. -->\n"
+    return ("    <!-- Equinox/solstice/cross-quarter (only on that day): line at the moment, capped by its sign. -->\n"
             + group("season", full_part_draw("line_season", radial_line(0, EGG_LINE_R * R, AMBER, 3), angle_expr=th)
                     + "\n" + group("season_sign", signs, angle_expr=th, pivot=True),
                     alpha_expr=f"({season_today()}) ? 255 : 0", variant=ambient(0)))

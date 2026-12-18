@@ -483,7 +483,7 @@
     </PartDraw>
     </Group>
 
-    <!-- Equinox/solstice (only on that day): line at the moment, capped by its sign. -->
+    <!-- Equinox/solstice/cross-quarter (only on that day): line at the moment, capped by its sign. -->
     <Group name="season" x="0" y="0" width="450" height="450">
       <Transform target="alpha" value="(([REFERENCE.seasonEvent] &gt; -500)) ? 255 : 0" />
       <Variant mode="AMBIENT" target="alpha" value="0" />
@@ -526,6 +526,42 @@
         <Text align="CENTER">
           <Font family="noto_sans_symbols_seasons" size="22" color="#ff9f0a">
             <Template>♑</Template>
+          </Font>
+        </Text>
+      </PartText>
+      <PartText x="211" y="33" width="28" height="28" pivotX="0.5" pivotY="0.5" name="season_sign_2">
+        <Transform target="angle" value="-([REFERENCE.seasonEvent])" />
+        <Transform target="alpha" value="([MONTH] == 2) ? 255 : 0" />
+        <Text align="CENTER">
+          <Font family="noto_sans_symbols_seasons" size="22" color="#ff9f0a">
+            <Template>♒</Template>
+          </Font>
+        </Text>
+      </PartText>
+      <PartText x="211" y="33" width="28" height="28" pivotX="0.5" pivotY="0.5" name="season_sign_5">
+        <Transform target="angle" value="-([REFERENCE.seasonEvent])" />
+        <Transform target="alpha" value="([MONTH] == 5) ? 255 : 0" />
+        <Text align="CENTER">
+          <Font family="noto_sans_symbols_seasons" size="22" color="#ff9f0a">
+            <Template>♉</Template>
+          </Font>
+        </Text>
+      </PartText>
+      <PartText x="211" y="33" width="28" height="28" pivotX="0.5" pivotY="0.5" name="season_sign_8">
+        <Transform target="angle" value="-([REFERENCE.seasonEvent])" />
+        <Transform target="alpha" value="([MONTH] == 8) ? 255 : 0" />
+        <Text align="CENTER">
+          <Font family="noto_sans_symbols_seasons" size="22" color="#ff9f0a">
+            <Template>♌</Template>
+          </Font>
+        </Text>
+      </PartText>
+      <PartText x="211" y="33" width="28" height="28" pivotX="0.5" pivotY="0.5" name="season_sign_11">
+        <Transform target="angle" value="-([REFERENCE.seasonEvent])" />
+        <Transform target="alpha" value="([MONTH] == 11) ? 255 : 0" />
+        <Text align="CENTER">
+          <Font family="noto_sans_symbols_seasons" size="22" color="#ff9f0a">
+            <Template>♏</Template>
           </Font>
         </Text>
       </PartText>
@@ -1252,7 +1288,7 @@
     </PartDraw>
     </Group>
 
-    <!-- Equinox/solstice (only on that day): line at the moment, capped by its sign. -->
+    <!-- Equinox/solstice/cross-quarter (only on that day): line at the moment, capped by its sign. -->
     <Group name="season" x="0" y="0" width="450" height="450">
       <Transform target="alpha" value="(([REFERENCE.seasonEvent] &gt; -500)) ? 255 : 0" />
       <Variant mode="AMBIENT" target="alpha" value="0" />
@@ -1295,6 +1331,42 @@
         <Text align="CENTER">
           <Font family="noto_sans_symbols_seasons" size="22" color="#ff9f0a">
             <Template>♑</Template>
+          </Font>
+        </Text>
+      </PartText>
+      <PartText x="211" y="33" width="28" height="28" pivotX="0.5" pivotY="0.5" name="season_sign_2">
+        <Transform target="angle" value="-([REFERENCE.seasonEvent])" />
+        <Transform target="alpha" value="([MONTH] == 2) ? 255 : 0" />
+        <Text align="CENTER">
+          <Font family="noto_sans_symbols_seasons" size="22" color="#ff9f0a">
+            <Template>♒</Template>
+          </Font>
+        </Text>
+      </PartText>
+      <PartText x="211" y="33" width="28" height="28" pivotX="0.5" pivotY="0.5" name="season_sign_5">
+        <Transform target="angle" value="-([REFERENCE.seasonEvent])" />
+        <Transform target="alpha" value="([MONTH] == 5) ? 255 : 0" />
+        <Text align="CENTER">
+          <Font family="noto_sans_symbols_seasons" size="22" color="#ff9f0a">
+            <Template>♉</Template>
+          </Font>
+        </Text>
+      </PartText>
+      <PartText x="211" y="33" width="28" height="28" pivotX="0.5" pivotY="0.5" name="season_sign_8">
+        <Transform target="angle" value="-([REFERENCE.seasonEvent])" />
+        <Transform target="alpha" value="([MONTH] == 8) ? 255 : 0" />
+        <Text align="CENTER">
+          <Font family="noto_sans_symbols_seasons" size="22" color="#ff9f0a">
+            <Template>♌</Template>
+          </Font>
+        </Text>
+      </PartText>
+      <PartText x="211" y="33" width="28" height="28" pivotX="0.5" pivotY="0.5" name="season_sign_11">
+        <Transform target="angle" value="-([REFERENCE.seasonEvent])" />
+        <Transform target="alpha" value="([MONTH] == 11) ? 255 : 0" />
+        <Text align="CENTER">
+          <Font family="noto_sans_symbols_seasons" size="22" color="#ff9f0a">
+            <Template>♏</Template>
           </Font>
         </Text>
       </PartText>

@@ -7,7 +7,7 @@ import java.time.temporal.ChronoUnit
 
 /**
  * Today's events (local calendar date) as rows for the tap-to-open table (owner 2026-11-23): sun, twilights, solar
- * noon, moon, tides, equinox/solstice, in time order. Clock times like weather apps (not angles).
+ * noon, moon, tides, equinox/solstice/cross-quarter, in time order. Clock times like weather apps (not angles).
  */
 object DayTable {
     /** Which face element a row belongs to: picks its text color in the day palette (owner 2026-11-24). */
@@ -69,7 +69,7 @@ object DayTable {
         }
 
         // The easter eggs, with the same amber symbols as the face (owner 2026-11-27).
-        Seasons.today(now)?.let { (event, t) -> add(event.sign, seasonName(event), t, Kind.SEASON) }
+        Seasons.today(now)?.let { (event, t) -> add(event.sign, event.label, t, Kind.SEASON) }
         if (monthFirst && day.monthValue == 3 && day.dayOfMonth == 14) add(PI, "Pi Day", day.withHour(1).withMinute(59), Kind.SEASON)
 
         // Owner 2026-11-23: the phase goes on the moon's transit ("lunar noon", highest in the sky); on the ~1 day a
@@ -106,12 +106,4 @@ object DayTable {
         val emoji = if (lat >= 0) north[i] else north[(8 - i) % 8]
         return emoji to names[i]
     }
-
-    private fun seasonName(e: Seasons.Event) = when (e) {
-        Seasons.Event.MARCH_EQUINOX -> "March equinox"
-        Seasons.Event.JUNE_SOLSTICE -> "June solstice"
-        Seasons.Event.SEPTEMBER_EQUINOX -> "Sep equinox"
-        Seasons.Event.DECEMBER_SOLSTICE -> "Dec solstice"
-    }
-
 }
